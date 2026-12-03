@@ -1,0 +1,18 @@
+{
+  "chain_id": 31337,
+  "contract_address": "0x1000000000000000000000000000000000000001",
+  "block_number": 1000,
+  "block_hash": "0xb8c6f33f1780d30977c5e964f62e7959102a3694f1c28ae0834ab12f98a3dcb0",
+  "transaction_hash": "0x91f0e7159da2067f58409cc8129457d810bf124dfaa3646a4551c1ca6048362a",
+  "transaction_index": 0,
+  "log_index": 0,
+  "removed": false,
+  "lc_id": "LC-LIFECYCLE-001",
+  "event_name": "issue",
+  "from_state": "DRAFT",
+  "to_state": "ISSUED",
+  "actor_role": "ISSUING_BANK",
+  "timestamp": "2026-06-10T12:01:00Z",
+  "rationale": "Synthetic fixture: issue",
+  "payload": {}
+}

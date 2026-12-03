@@ -1,0 +1,312 @@
+{
+  "case_id": "TRN-003",
+  "recommended_decision": "DISPUTE",
+  "discrepancy_codes": [
+    "AMOUNT_EXCEEDS_TOLERANCE"
+  ],
+  "extracted_fields": {
+    "commercial_invoice": {
+      "document_id": "TRN003-INV",
+      "lc_number": "TC2600003",
+      "issue_date": "2026-02-13",
+      "invoice_number": "INV-TRN003",
+      "seller": "Sakura Diagnostics K.K.",
+      "buyer": "Atlas Medical Supplies Ltd.",
+      "currency": "GBP",
+      "goods_description": "Portable ultrasound diagnostic systems, model U7",
+      "hs_code": "901812",
+      "quantity": 65,
+      "unit": "units",
+      "unit_price": 18477.35,
+      "subtotal": 1201027.75,
+      "adjustment_amount": 24020.57,
+      "total_amount": 1225048.32,
+      "incoterm": "CFR"
+    },
+    "packing_list": {
+      "document_id": "TRN003-PKL",
+      "lc_number": "TC2600003",
+      "issue_date": "2026-02-13",
+      "packing_list_number": "PKL-TRN003",
+      "exporter": "Sakura Diagnostics K.K.",
+      "consignee": "Atlas Medical Supplies Ltd.",
+      "goods_description": "Portable ultrasound diagnostic systems, model U7",
+      "quantity": 65,
+      "unit": "units",
+      "packages": 4,
+      "net_weight_kg": 546,
+      "gross_weight_kg": 578.5
+    },
+    "bill_of_lading": {
+      "document_id": "TRN003-BOL",
+      "lc_number": "TC2600003",
+      "issue_date": "2026-02-15",
+      "bl_number": "MBL-TRN003",
+      "carrier": "OceanArc Lines Ltd.",
+      "vessel_voyage": "MV Northstar / V103",
+      "shipper": "Sakura Diagnostics K.K.",
+      "consignee": "Atlas Medical Supplies Ltd.",
+      "port_of_loading": "Yokohama, Japan",
+      "port_of_discharge": "Mombasa, Kenya",
+      "shipped_on_board_date": "2026-02-15",
+      "originals_issued": 3,
+      "freight_terms": "FREIGHT PREPAID",
+      "goods_description": "Portable ultrasound diagnostic systems, model U7",
+      "is_partial": false
+    },
+    "certificate_of_origin": {
+      "document_id": "TRN003-COO",
+      "lc_number": "TC2600003",
+      "issue_date": "2026-02-16",
+      "certificate_number": "COO-TRN003",
+      "exporter": "Sakura Diagnostics K.K.",
+      "consignee": "Atlas Medical Supplies Ltd.",
+      "country_of_origin": "Japan",
+      "goods_description": "Portable ultrasound diagnostic systems, model U7",
+      "quantity": 65,
+      "unit": "units",
+      "issuing_authority": "Synthetic Chamber of Commerce"
+    }
+  },
+  "checks": [
+    {
+      "rule_id": "DOC-001",
+      "field": "required_documents",
+      "expected": [
+        {
+          "document_type": "commercial_invoice",
+          "minimum_count": 1
+        },
+        {
+          "document_type": "packing_list",
+          "minimum_count": 1
+        },
+        {
+          "document_type": "bill_of_lading",
+          "minimum_count": 1,
+          "minimum_originals": 3
+        },
+        {
+          "document_type": "certificate_of_origin",
+          "minimum_count": 1
+        }
+      ],
+      "actual": [
+        "commercial_invoice",
+        "packing_list",
+        "bill_of_lading",
+        "certificate_of_origin"
+      ],
+      "outcome": "PASS",
+      "severity": "NONE",
+      "discrepancy_code": null,
+      "explanation": "Requirement satisfied."
+    },
+    {
+      "rule_id": "AMT-001",
+      "field": "commercial_invoice.total_amount",
+      "expected": {
+        "maximum": 1225048.31,
+        "currency": "GBP"
+      },
+      "actual": 1225048.32,
+      "outcome": "FAIL",
+      "severity": "MAJOR",
+      "discrepancy_code": "AMOUNT_EXCEEDS_TOLERANCE",
+      "explanation": "Invoice amount is above the LC amount tolerance."
+    },
+    {
+      "rule_id": "CUR-001",
+      "field": "commercial_invoice.currency",
+      "expected": "GBP",
+      "actual": "GBP",
+      "outcome": "PASS",
+      "severity": "NONE",
+      "discrepancy_code": null,
+      "explanation": "Requirement satisfied."
+    },
+    {
+      "rule_id": "QTY-001",
+      "field": "commercial_invoice.quantity",
+      "expected": {
+        "minimum": 65,
+        "maximum": 65,
+        "unit": "units"
+      },
+      "actual": 65,
+      "outcome": "PASS",
+      "severity": "NONE",
+      "discrepancy_code": null,
+      "explanation": "Requirement satisfied."
+    },
+    {
+      "rule_id": "GDS-001",
+      "field": "commercial_invoice.goods_description",
+      "expected": {
+        "primary": "Portable ultrasound diagnostic systems, model U7",
+        "aliases": [
+          "Ultrasound systems U-7"
+        ]
+      },
+      "actual": "Portable ultrasound diagnostic systems, model U7",
+      "outcome": "PASS",
+      "severity": "NONE",
+      "discrepancy_code": null,
+      "explanation": "Requirement satisfied."
+    },
+    {
+      "rule_id": "SHP-001",
+      "field": "bill_of_lading.shipped_on_board_date",
+      "expected": {
+        "on_or_before": "2026-02-20"
+      },
+      "actual": "2026-02-15",
+      "outcome": "PASS",
+      "severity": "NONE",
+      "discrepancy_code": null,
+      "explanation": "Requirement satisfied."
+    },
+    {
+      "rule_id": "PRT-001",
+      "field": "bill_of_lading.port_of_loading",
+      "expected": "Yokohama, Japan",
+      "actual": "Yokohama, Japan",
+      "outcome": "PASS",
+      "severity": "NONE",
+      "discrepancy_code": null,
+      "explanation": "Requirement satisfied."
+    },
+    {
+      "rule_id": "PRT-002",
+      "field": "bill_of_lading.port_of_discharge",
+      "expected": "Mombasa, Kenya",
+      "actual": "Mombasa, Kenya",
+      "outcome": "PASS",
+      "severity": "NONE",
+      "discrepancy_code": null,
+      "explanation": "Requirement satisfied."
+    },
+    {
+      "rule_id": "PTY-001",
+      "field": "beneficiary",
+      "expected": "Sakura Diagnostics K.K.",
+      "actual": "Sakura Diagnostics K.K.",
+      "outcome": "PASS",
+      "severity": "NONE",
+      "discrepancy_code": null,
+      "explanation": "Requirement satisfied."
+    },
+    {
+      "rule_id": "PTY-002",
+      "field": "applicant",
+      "expected": "Atlas Medical Supplies Ltd.",
+      "actual": "Atlas Medical Supplies Ltd.",
+      "outcome": "PASS",
+      "severity": "NONE",
+      "discrepancy_code": null,
+      "explanation": "Requirement satisfied."
+    },
+    {
+      "rule_id": "BL-001",
+      "field": "bill_of_lading.originals_issued",
+      "expected": 3,
+      "actual": 3,
+      "outcome": "PASS",
+      "severity": "NONE",
+      "discrepancy_code": null,
+      "explanation": "Requirement satisfied."
+    },
+    {
+      "rule_id": "COO-001",
+      "field": "certificate_of_origin.country_of_origin",
+      "expected": "Japan",
+      "actual": "Japan",
+      "outcome": "PASS",
+      "severity": "NONE",
+      "discrepancy_code": null,
+      "explanation": "Requirement satisfied."
+    },
+    {
+      "rule_id": "PRE-001",
+      "field": "submission_date",
+      "expected": {
+        "within_days_after_shipment": 21
+      },
+      "actual": "2026-02-23",
+      "outcome": "PASS",
+      "severity": "NONE",
+      "discrepancy_code": null,
+      "explanation": "Requirement satisfied."
+    },
+    {
+      "rule_id": "EXP-001",
+      "field": "submission_date",
+      "expected": {
+        "on_or_before": "2026-03-20"
+      },
+      "actual": "2026-02-23",
+      "outcome": "PASS",
+      "severity": "NONE",
+      "discrepancy_code": null,
+      "explanation": "Requirement satisfied."
+    },
+    {
+      "rule_id": "PAR-001",
+      "field": "bill_of_lading.is_partial",
+      "expected": "NOT_ALLOWED",
+      "actual": false,
+      "outcome": "PASS",
+      "severity": "NONE",
+      "discrepancy_code": null,
+      "explanation": "Requirement satisfied."
+    },
+    {
+      "rule_id": "REF-001",
+      "field": "documents.lc_number",
+      "expected": "TC2600003",
+      "actual": [
+        "TC2600003",
+        "TC2600003",
+        "TC2600003",
+        "TC2600003"
+      ],
+      "outcome": "PASS",
+      "severity": "NONE",
+      "discrepancy_code": null,
+      "explanation": "Requirement satisfied."
+    },
+    {
+      "rule_id": "ARI-001",
+      "field": "commercial_invoice.total_amount",
+      "expected": 1225048.32,
+      "actual": 1225048.32,
+      "outcome": "PASS",
+      "severity": "NONE",
+      "discrepancy_code": null,
+      "explanation": "Requirement satisfied."
+    },
+    {
+      "rule_id": "QLT-001",
+      "field": "image_dimensions",
+      "expected": {
+        "minimum_width_px": 900,
+        "minimum_height_px": 1200
+      },
+      "actual": [],
+      "outcome": "PASS",
+      "severity": "NONE",
+      "discrepancy_code": null,
+      "explanation": "Requirement satisfied."
+    },
+    {
+      "rule_id": "DUP-001",
+      "field": "document_uniqueness",
+      "expected": "One current document per document ID",
+      "actual": [],
+      "outcome": "PASS",
+      "severity": "NONE",
+      "discrepancy_code": null,
+      "explanation": "Requirement satisfied."
+    }
+  ]
+}

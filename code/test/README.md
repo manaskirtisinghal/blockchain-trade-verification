@@ -1,4 +1,11 @@
-## Delete this file — put your test code here instead.
+# Verification tests
 
-A test directory that still only contains this placeholder file scores
-zero on the "tests_present" check, same as having no test directory at all.
+Run the unit and API tests from `code` in Windows CMD:
+
+```cmd
+set PYTHONPATH=src
+python -m unittest discover -s test\verification -p "test_*.py" -v
+```
+
+The suite covers deterministic rule boundaries, cross-document checks,
+report hashing, API validation, and all labeled public training cases.

@@ -128,6 +128,11 @@ class BillOfLadingFields(StrictModel):
     bl_number: str | None = None
     carrier: str | None = None
     vessel_voyage: str | None = None
+    vessel: str | None = None
+    place_of_receipt: str | None = None
+    place_of_delivery: str | None = None
+    packages: float | None = None
+    gross_weight_kg: float | None = None
     shipper: str | None = None
     consignee: str | None = None
     port_of_loading: str | None = None

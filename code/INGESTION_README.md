@@ -184,7 +184,8 @@ Final test command, from repository root PowerShell:
 $env:PYTHONPATH='code/src'
 $env:TESSERACT_CMD='C:\Program Files\Tesseract-OCR\tesseract.exe'
 New-Item -ItemType Directory -Force .test-tmp | Out-Null
-.venv/Scripts/python.exe -m pytest -q --basetemp=(Join-Path '.test-tmp' ([guid]::NewGuid().ToString()))
+$integrationTemp = Join-Path '.test-tmp' ([guid]::NewGuid().ToString())
+.venv/Scripts/python.exe -m pytest code/test extraction -q --basetemp $integrationTemp
 .venv/Scripts/python.exe -m ingestion.smoke_test_ingestion --case TRN-003
 ```
 
@@ -216,5 +217,14 @@ The fetched integration base 8e5aeaf does not contain Member 3's verification
 modules or entry point; those exist on origin/feature/member-3-verification.
 Full GenAI verification remains blocked until that contribution is integrated
 and model credentials are configured. No compliance approval is inferred from
-ingestion SUCCESS. The feature branch must not be pushed while these blockers
-remain, per the integration request.
+ingestion SUCCESS.
+
+Subsequent local integration: Member 3's existing branch was merged without
+conflicts. Adapter party names now match the verifier (exporter/consignee), and
+the API accepts the existing bill-of-lading vessel, location, package and weight
+fields. Combined tests: 104 passed, 1 Windows symlink permission skip.
+TRN-003 passed ingestion and the /verify API returned HTTP 200, MANUAL_REVIEW,
+36 checks and four passing hash checks with missing model credentials. This
+exercises the failure path, not successful live GenAI extraction. Configure a
+valid OPENAI_API_KEY privately before attempting live extraction; do not commit
+the .env file. The local integration changes have not been published to main.

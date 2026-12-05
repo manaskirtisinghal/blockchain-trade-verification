@@ -383,8 +383,8 @@ _MEMBER3_FIELD_MAP: dict[str, dict[str, str]] = {
     },
     "packing_list": {
         "packing_list_number": "packing_list_number",
-        "exporter": "seller",
-        "importer": "buyer",
+        "exporter": "exporter",
+        "importer": "consignee",
         "goods_description": "goods_description",
         "quantity": "quantity",
         "package_count": "packages",
@@ -414,8 +414,8 @@ _MEMBER3_FIELD_MAP: dict[str, dict[str, str]] = {
     },
     "certificate_of_origin": {
         "certificate_number": "certificate_number",
-        "exporter": "seller",
-        "importer": "buyer",
+        "exporter": "exporter",
+        "importer": "consignee",
         "country_of_origin": "country_of_origin",
         "goods_description": "goods_description",
         "quantity": "quantity",

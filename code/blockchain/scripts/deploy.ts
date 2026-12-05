@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { network } from "hardhat";
-import type { Address } from "viem";
+import { isAddress, type Address } from "viem";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -17,6 +17,21 @@ const ActorRole = {
   VERIFIER: 5,
 } as const;
 
+function resolveRoleAddress(
+  envValue: string | undefined,
+  fallback: Address,
+  label: string,
+): Address {
+  const trimmed = envValue?.trim();
+  if (!trimmed) {
+    return fallback;
+  }
+  if (!isAddress(trimmed)) {
+    throw new Error(`Invalid ${label} address in environment: '${trimmed}'`);
+  }
+  return trimmed;
+}
+
 async function main() {
   const conn = await network.getOrCreate();
   const { viem, networkName } = conn;
@@ -27,26 +42,31 @@ async function main() {
   const chainId = await publicClient.getChainId();
   const faucetEnabled = process.env.ENABLE_DEMO_FAUCET !== "false";
 
-  const importerAddr =
-    (process.env.IMPORTER_ADDRESS as Address | undefined) ??
-    walletClients[1]?.account.address ??
-    admin.account.address;
-  const exporterAddr =
-    (process.env.EXPORTER_ADDRESS as Address | undefined) ??
-    walletClients[2]?.account.address ??
-    admin.account.address;
-  const issuingBankAddr =
-    (process.env.ISSUING_BANK_ADDRESS as Address | undefined) ??
-    walletClients[3]?.account.address ??
-    admin.account.address;
-  const advisingBankAddr =
-    (process.env.ADVISING_BANK_ADDRESS as Address | undefined) ??
-    walletClients[4]?.account.address ??
-    admin.account.address;
-  const verifierAddr =
-    (process.env.VERIFIER_ADDRESS as Address | undefined) ??
-    walletClients[5]?.account.address ??
-    admin.account.address;
+  const importerAddr = resolveRoleAddress(
+    process.env.IMPORTER_ADDRESS,
+    walletClients[1]?.account.address ?? admin.account.address,
+    "IMPORTER_ADDRESS",
+  );
+  const exporterAddr = resolveRoleAddress(
+    process.env.EXPORTER_ADDRESS,
+    walletClients[2]?.account.address ?? admin.account.address,
+    "EXPORTER_ADDRESS",
+  );
+  const issuingBankAddr = resolveRoleAddress(
+    process.env.ISSUING_BANK_ADDRESS,
+    walletClients[3]?.account.address ?? admin.account.address,
+    "ISSUING_BANK_ADDRESS",
+  );
+  const advisingBankAddr = resolveRoleAddress(
+    process.env.ADVISING_BANK_ADDRESS,
+    walletClients[4]?.account.address ?? admin.account.address,
+    "ADVISING_BANK_ADDRESS",
+  );
+  const verifierAddr = resolveRoleAddress(
+    process.env.VERIFIER_ADDRESS,
+    walletClients[5]?.account.address ?? admin.account.address,
+    "VERIFIER_ADDRESS",
+  );
 
   console.log(
     `Deploying TradeChain contracts to network '${networkName}' (chainId=${chainId})...`,

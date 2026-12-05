@@ -79,7 +79,7 @@ const STATE_NAMES: Record<number, keyof typeof LCState> = {
   8: "EXPIRED",
 };
 
-const ERROR_CODE_TO_SOLIDITY_ERROR: Record<string, string> = {
+const ERROR_CODE_TO_SOLIDITY_ERROR = {
   FUNDING_AMOUNT_MISMATCH: "FundingAmountMismatch",
   UNAUTHORIZED_ROLE: "UnauthorizedRole",
   INVALID_STATE: "InvalidState",
@@ -88,7 +88,10 @@ const ERROR_CODE_TO_SOLIDITY_ERROR: Record<string, string> = {
   NOT_EXPIRED: "NotExpired",
   LC_EXPIRED: "LCExpired",
   MISSING_AMENDMENT_CONSENT: "MissingAmendmentConsent",
-};
+} as const satisfies Record<string, string>;
+
+type MappedErrorName =
+  (typeof ERROR_CODE_TO_SOLIDITY_ERROR)[keyof typeof ERROR_CODE_TO_SOLIDITY_ERROR];
 
 function parseIsoSeconds(iso: string): bigint {
   return BigInt(Math.floor(new Date(iso).getTime() / 1000));
@@ -361,21 +364,27 @@ describe("TradeChain — Official Dataset Lifecycle Fixtures (LIFE-001..LIFE-016
         if (item.expected.accepted) {
           await executeStepAction();
         } else {
-          const expectedErrorName =
-            ERROR_CODE_TO_SOLIDITY_ERROR[item.expected.error_code!];
+          const expectedErrorName: MappedErrorName | undefined =
+            ERROR_CODE_TO_SOLIDITY_ERROR[
+              item.expected.error_code as keyof typeof ERROR_CODE_TO_SOLIDITY_ERROR
+            ];
           assert.ok(
             expectedErrorName,
             `Unmapped error_code: ${item.expected.error_code}`,
           );
-          const errorSourceContract =
-            expectedErrorName === "MissingAmendmentConsent"
-              ? documentVault
-              : tradeChainLC;
-          await viem.assertions.revertWithCustomError(
-            executeStepAction(),
-            errorSourceContract,
-            expectedErrorName,
-          );
+          if (expectedErrorName === "MissingAmendmentConsent") {
+            await viem.assertions.revertWithCustomError(
+              executeStepAction(),
+              documentVault,
+              expectedErrorName,
+            );
+          } else {
+            await viem.assertions.revertWithCustomError(
+              executeStepAction(),
+              tradeChainLC,
+              expectedErrorName,
+            );
+          }
         }
 
         const ovAfter = await tradeChainLC.read.getLCOverview([fixture.lc_id]);

@@ -1,87 +1,96 @@
-import { useEffect, useState } from 'react'
+import { CheckCircle2, Clock, ExternalLink, Loader2, ShieldAlert, X } from 'lucide-react'
 import { useApp } from '../context'
-import { useData } from '../hooks'
-import { genai, indexer } from '../lib/api'
-import { LOCAL_CHAIN_ID } from '../lib/chain'
-import { formatTime } from '../lib/format'
-import { Button, inputClass } from './ui'
+import { shortHash } from '../lib/format'
 
-/** Service health plus the local demo clock (the dataset's trade dates are in 2026). */
-export function StatusBar() {
-  const { config, chain, run, busy, tick } = useApp()
-  const status = useData(() => indexer.status(), [], 5000)
-  const deps = useData(() => genai.dependencies(), [], 15000)
-  const [now, setNow] = useState(null)
-  const [target, setTarget] = useState('')
-  useEffect(() => {
-    const load = () => chain.chainTime().then(setNow).catch(() => setNow(null))
-    load()
-    const id = setInterval(load, 5000)
-    return () => clearInterval(id)
-  }, [chain, tick])
+/**
+ * Displays live 3-stage transaction confirmation status:
+ *   1. Transaction submitted
+ *   2. Confirmed on chain
+ *   3. Indexed in TradeChain
+ */
+export function TransactionBanner() {
+  const { txTracker, clearTxTracker } = useApp()
+  if (!txTracker) return null
 
-  const s = status.data
-  const d = deps.data
-  const dot = (ok) => <span className={`inline-block h-2 w-2 rounded-full ${ok ? 'bg-emerald-500' : 'bg-rose-500'}`} />
-  const advance = (seconds) =>
-    run(`advance chain clock to ${formatTime(seconds)}`, async () => {
-      await chain.advanceTo(seconds)
-      setNow(await chain.chainTime())
-    })
+  const { label, stage, hash, blockNumber, error } = txTracker
+  const isError = stage === 'error'
+  const stages = [
+    { key: 'submitted', title: '1. Submitted' },
+    { key: 'confirmed', title: '2. Confirmed on-chain' },
+    { key: 'indexed', title: '3. Indexed in TradeChain' },
+  ]
+  const activeIdx =
+    stage === 'submitting' ? -1 : stage === 'submitted' ? 0 : stage === 'confirmed' ? 1 : stage === 'indexed' ? 2 : -1
+
   return (
-    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-200">
-      <span>
-        {dot(!status.error)} indexer {s ? `block ${s.cursor_block ?? '—'}` : status.error ? 'down' : '…'}
-      </span>
-      <span>
-        {dot(d?.ipfs)} IPFS
-      </span>
-      <span>
-        {dot(d?.llm?.available)} LLM {d?.llm?.model || (d?.llm?.enabled === false ? 'disabled' : '')}
-      </span>
-      <span>
-        {dot(d?.chain?.deployed)} chain {config.chainId}
-      </span>
-      <span className="font-mono">chain time {now ? formatTime(now) : '—'}</span>
-      {config.chainId === LOCAL_CHAIN_ID && now && (
-        <span className="flex items-center gap-1">
-          <Button variant="secondary" busy={busy} onClick={() => advance(now + 86_400)}>
-            +1 day
-          </Button>
-          <input
-            type="date"
-            className={`${inputClass} w-36 text-slate-900`}
-            value={target}
-            onChange={(e) => setTarget(e.target.value)}
-          />
-          <Button
-            variant="secondary"
-            busy={busy}
-            disabled={!target}
-            onClick={() => advance(Date.parse(`${target}T10:00:00Z`) / 1000)}
-          >
-            Set date
-          </Button>
-        </span>
+    <div
+      role="status"
+      aria-live="polite"
+      className={`mb-4 rounded-xl border px-4 py-3 shadow-xs ${
+        isError
+          ? 'border-rose-200 bg-rose-50 text-rose-900'
+          : stage === 'indexed'
+            ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
+            : 'border-blue-200 bg-blue-50 text-blue-950'
+      }`}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2 text-sm font-medium">
+          {isError ? (
+            <ShieldAlert className="h-4 w-4 text-rose-600" />
+          ) : stage === 'indexed' ? (
+            <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+          ) : (
+            <Loader2 className="h-4 w-4 animate-spin text-blue-700" />
+          )}
+          <span>{label}</span>
+          {hash && (
+            <span className="inline-flex items-center gap-1 rounded bg-white/80 px-2 py-0.5 font-mono text-xs text-slate-700">
+              {shortHash(hash)}
+              {blockNumber ? ` · block #${blockNumber}` : ''}
+              <ExternalLink className="h-3 w-3 text-slate-400" aria-hidden="true" />
+            </span>
+          )}
+        </div>
+        <button
+          type="button"
+          onClick={clearTxTracker}
+          aria-label="Dismiss transaction status"
+          className="rounded p-1 text-slate-500 hover:bg-white/60 hover:text-slate-800"
+        >
+          <X className="h-4 w-4" />
+        </button>
+      </div>
+
+      {isError ? (
+        <p className="mt-1.5 text-xs text-rose-800">{error}</p>
+      ) : (
+        <div className="mt-2.5 grid grid-cols-3 gap-2">
+          {stages.map((s, idx) => {
+            const done = idx <= activeIdx
+            const active = idx === activeIdx && stage !== 'indexed'
+            return (
+              <div
+                key={s.key}
+                className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs ${
+                  done
+                    ? 'border-emerald-300 bg-white font-medium text-emerald-900'
+                    : active
+                      ? 'border-blue-300 bg-white text-blue-900'
+                      : 'border-slate-200/80 bg-white/50 text-slate-500'
+                }`}
+              >
+                {done ? (
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                ) : (
+                  <Clock className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                )}
+                <span className="truncate">{s.title}</span>
+              </div>
+            )
+          })}
+        </div>
       )}
-    </div>
-  )
-}
-
-export function ActivityLog() {
-  const { log, busy } = useApp()
-  return (
-    <div className="rounded-lg border border-slate-200 bg-white p-3 text-xs shadow-sm">
-      <h3 className="mb-1 font-semibold uppercase tracking-wide text-slate-600">Activity</h3>
-      {busy && <p className="text-sky-800">Running: {busy}…</p>}
-      {log.length === 0 && !busy && <p className="italic text-slate-500">No actions yet.</p>}
-      <ul className="max-h-40 space-y-0.5 overflow-auto">
-        {log.map((entry, i) => (
-          <li key={i} className={entry.ok ? 'text-emerald-800' : 'text-rose-700'}>
-            [{entry.at}] {entry.ok ? '✓' : '✗'} {entry.label} {entry.detail && <span className="break-all text-slate-600">— {entry.detail}</span>}
-          </li>
-        ))}
-      </ul>
     </div>
   )
 }

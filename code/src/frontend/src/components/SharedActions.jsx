@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useApp } from '../context'
 import { genai, indexer } from '../lib/api'
 import { useData } from '../hooks'
+import { logger } from '../lib/logger'
 import { Button, Card, Empty, ErrorText, Field, inputClass } from './ui'
 
 const AMENDABLE = ['ISSUED', 'FUNDED', 'DISPUTED']
@@ -25,8 +26,9 @@ export function AmendmentActions({ lc, role }) {
       partial: !!t.shipment?.partialShipmentsAllowed,
     })
   const propose = () =>
-    run(`propose amendment ${lc.lc_id}`, () =>
-      chain.write(role, {
+    run(`propose amendment ${lc.lc_id}`, () => {
+      logger.info(role, `Proposing LC amendment for ${lc.lc_id}`, { rationale: form.rationale })
+      return chain.write(role, {
         functionName: 'proposeAmendment',
         args: [
           lc.lc_id,
@@ -41,8 +43,8 @@ export function AmendmentActions({ lc, role }) {
             rationale: form.rationale || 'Amendment proposed',
           },
         ],
-      }),
-    ).then((r) => r && setForm(null))
+      })
+    }).then((r) => r && setForm(null))
   const pending = (data?.items || []).filter((a) => !a.executed)
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value })
   return (
@@ -62,9 +64,10 @@ export function AmendmentActions({ lc, role }) {
                   variant="secondary"
                   busy={busy}
                   onClick={() =>
-                    run(`consent amendment #${a.amendment_id}`, () =>
-                      chain.write(role, { functionName: 'consentAmendment', args: [lc.lc_id, a.amendment_id] }),
-                    )
+                    run(`consent amendment #${a.amendment_id}`, () => {
+                      logger.info(role, `Consenting to amendment #${a.amendment_id} on ${lc.lc_id}`)
+                      return chain.write(role, { functionName: 'consentAmendment', args: [lc.lc_id, a.amendment_id] })
+                    })
                   }
                 >
                   Consent

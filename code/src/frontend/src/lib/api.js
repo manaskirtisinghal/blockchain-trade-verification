@@ -1,19 +1,38 @@
-// Thin fetch wrappers for the indexer (/api) and GenAI service (/genai).
+// Thin, logged fetch wrappers for the Go indexer (/api) and Python verification service (/genai).
+import { logger } from './logger'
 
 async function request(url, options = {}) {
-  const response = await fetch(url, options)
-  const text = await response.text()
-  let body
+  const started = performance.now()
+  const method = options.method || 'GET'
   try {
-    body = text ? JSON.parse(text) : null
-  } catch {
-    body = { detail: text }
+    const response = await fetch(url, options)
+    const text = await response.text()
+    let body
+    try {
+      body = text ? JSON.parse(text) : null
+    } catch {
+      body = { detail: text }
+    }
+    if (!response.ok) {
+      const detail = body?.detail || body?.error || body?.message || response.statusText
+      const msg = `${response.status}: ${typeof detail === 'string' ? detail : JSON.stringify(detail)}`
+      logger.warn('API', `${method} ${url} failed`, {
+        status: response.status,
+        durationMs: Math.round(performance.now() - started),
+        detail: msg,
+      })
+      throw new Error(msg)
+    }
+    return body
+  } catch (err) {
+    if (!String(err?.message || '').match(/^\d{3}:/)) {
+      logger.error('API', `${method} ${url} network error`, {
+        durationMs: Math.round(performance.now() - started),
+        error: err?.message || String(err),
+      })
+    }
+    throw err
   }
-  if (!response.ok) {
-    const detail = body?.detail || body?.error || body?.message || response.statusText
-    throw new Error(`${response.status}: ${typeof detail === 'string' ? detail : JSON.stringify(detail)}`)
-  }
-  return body
 }
 
 const enc = encodeURIComponent
@@ -22,8 +41,8 @@ export const indexer = {
   config: () => request('/api/config'),
   status: () => request('/api/indexer/status'),
   stats: () => request('/api/stats'),
-  lcs: ({ address, state } = {}) => {
-    const q = new URLSearchParams({ limit: '100' })
+  lcs: ({ address, state, limit = 100, offset = 0 } = {}) => {
+    const q = new URLSearchParams({ limit: String(limit), offset: String(offset) })
     if (address) q.set('address', address)
     if (state) q.set('state', state)
     return request(`/api/lcs?${q}`)

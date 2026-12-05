@@ -1,4 +1,4 @@
-"""Local LLM access through Ollama (offline, open-source models).
+"""LLM access through OpenAI or Ollama, with deterministic offline fallback.
 
 The client implements the ``generate(system_prompt, user_prompt) -> str``
 protocol used by ``extraction.field_extractor`` so the same object serves
@@ -17,6 +17,8 @@ import httpx
 
 logger = logging.getLogger(__name__)
 
+_PLACEHOLDER_PREFIXES = ("your-", "sk-placeholder", "replace-with")
+
 
 class LLMClient(Protocol):
     model: str
@@ -26,6 +28,81 @@ class LLMClient(Protocol):
 
 class LLMUnavailable(RuntimeError):
     """Raised when the configured model cannot be reached or answers badly."""
+
+
+def _is_placeholder_key(api_key: str) -> bool:
+    cleaned = api_key.strip()
+    if not cleaned:
+        return True
+    lower = cleaned.lower()
+    return any(lower.startswith(prefix) for prefix in _PLACEHOLDER_PREFIXES)
+
+
+class OpenAIClient:
+    """Minimal OpenAI /v1/chat/completions client requesting JSON output."""
+
+    def __init__(
+        self,
+        api_key: str,
+        model: str = "gpt-4o-mini",
+        base_url: str = "https://api.openai.com/v1",
+        timeout_seconds: float = 60.0,
+        transport: httpx.BaseTransport | None = None,
+    ):
+        self.api_key = api_key.strip()
+        self.model = model
+        self.base_url = base_url.rstrip("/")
+        self._client = httpx.Client(timeout=timeout_seconds, transport=transport)
+
+    @classmethod
+    def from_environment(cls) -> "OpenAIClient":
+        timeout = float(os.getenv("LLM_TIMEOUT_SECONDS", "60"))
+        if not math.isfinite(timeout) or timeout <= 0:
+            raise ValueError("LLM_TIMEOUT_SECONDS must be positive")
+        return cls(
+            api_key=os.getenv("OPENAI_API_KEY", ""),
+            model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
+            base_url=os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1"),
+            timeout_seconds=timeout,
+        )
+
+    def available(self) -> bool:
+        return not _is_placeholder_key(self.api_key)
+
+    def generate(self, system_prompt: str, user_prompt: str, schema: dict[str, Any] | None = None) -> str:
+        if not self.available():
+            raise LLMUnavailable("OPENAI_API_KEY not configured")
+        response_format: dict[str, Any] = {"type": "json_object"}
+        if schema is not None:
+            response_format = {
+                "type": "json_schema",
+                "json_schema": {"name": "tradechain_output", "schema": schema, "strict": False},
+            }
+        try:
+            response = self._client.post(
+                f"{self.base_url}/chat/completions",
+                headers={
+                    "Authorization": f"Bearer {self.api_key}",
+                    "Content-Type": "application/json",
+                },
+                json={
+                    "model": self.model,
+                    "temperature": 0,
+                    "response_format": response_format,
+                    "messages": [
+                        {"role": "system", "content": system_prompt},
+                        {"role": "user", "content": user_prompt},
+                    ],
+                },
+            )
+            response.raise_for_status()
+            content = response.json()["choices"][0]["message"]["content"]
+        except (httpx.HTTPError, KeyError, IndexError, TypeError, ValueError) as exc:
+            # Never log prompts, responses, or API keys.
+            raise LLMUnavailable(type(exc).__name__) from exc
+        if not isinstance(content, str) or not content.strip():
+            raise LLMUnavailable("empty response")
+        return content
 
 
 class OllamaClient:
@@ -38,10 +115,13 @@ class OllamaClient:
         self._client = httpx.Client(timeout=timeout_seconds, transport=transport)
 
     @classmethod
-    def from_environment(cls) -> "OllamaClient | None":
-        """Build the client from env; LLM_PROVIDER=none disables the LLM."""
-        if os.getenv("LLM_PROVIDER", "ollama").strip().lower() in {"none", "off", "disabled"}:
+    def from_environment(cls) -> "OllamaClient | OpenAIClient | None":
+        """Build the configured LLM client from env; LLM_PROVIDER=none disables it."""
+        provider = os.getenv("LLM_PROVIDER", "ollama").strip().lower()
+        if provider in {"none", "off", "disabled"}:
             return None
+        if provider == "openai":
+            return OpenAIClient.from_environment()
         timeout = float(os.getenv("LLM_TIMEOUT_SECONDS", "180"))
         if not math.isfinite(timeout) or timeout <= 0:
             raise ValueError("LLM_TIMEOUT_SECONDS must be positive")

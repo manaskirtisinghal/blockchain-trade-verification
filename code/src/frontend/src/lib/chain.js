@@ -7,6 +7,7 @@ import { createPublicClient, createWalletClient, defineChain, getAddress, http }
 import { mnemonicToAccount } from 'viem/accounts'
 import lcAbiJson from '../abi/TradeChainLC.json'
 import tokenAbiJson from '../abi/TradeStablecoin.json'
+import { logger } from './logger'
 
 export const lcAbi = lcAbiJson.abi
 export const tokenAbi = tokenAbiJson.abi
@@ -15,13 +16,14 @@ const HARDHAT_MNEMONIC = 'test test test test test test test test test test test
 export const ROLE_ACCOUNT_INDEX = { IMPORTER: 1, EXPORTER: 2, ISSUING_BANK: 3, ADVISING_BANK: 4 }
 
 export function createChain(config) {
+  const rpcUrl = `${window.location.origin}/rpc`
   const chain = defineChain({
     id: config.chainId,
     name: config.network || 'TradeChain local',
     nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
-    rpcUrls: { default: { http: [`${window.location.origin}/rpc`] } },
+    rpcUrls: { default: { http: [rpcUrl] } },
   })
-  const transport = http(`${window.location.origin}/rpc`)
+  const transport = http(rpcUrl)
   const publicClient = createPublicClient({ chain, transport })
   const lcAddress = getAddress(config.contracts.TradeChainLC)
 
@@ -38,16 +40,32 @@ export function createChain(config) {
     return acct
   }
 
-  async function write(role, { address = lcAddress, abi = lcAbi, functionName, args }) {
+  /**
+   * Execute a state-changing contract write with lifecycle callbacks:
+   *   1. onSubmitted(hash)
+   *   2. onConfirmed(receipt)
+   * Never claims confirmation before receipt.status === 'success'.
+   */
+  async function write(role, { address = lcAddress, abi = lcAbi, functionName, args, onSubmitted, onConfirmed }) {
     const acct = account(role)
     const wallet = createWalletClient({ account: acct, chain, transport })
-    // Simulate first: reverts surface as decoded custom errors (e.g. InvalidState).
+    logger.info('CHAIN', `Simulating ${functionName}`, { role, address, account: acct.address })
     const { request } = await publicClient.simulateContract({ account: acct, address, abi, functionName, args })
     const estimate = await publicClient.estimateContractGas({ account: acct, address, abi, functionName, args })
-    // Local node estimates have proven exact to the unit for cross-contract writes; add headroom.
     const hash = await wallet.writeContract({ ...request, gas: (estimate * 13n) / 10n + 50_000n })
+    logger.info('CHAIN', `Submitted ${functionName}`, { role, hash })
+    if (onSubmitted) onSubmitted(hash)
     const receipt = await publicClient.waitForTransactionReceipt({ hash })
-    if (receipt.status !== 'success') throw new Error(`Transaction ${hash} reverted`)
+    if (receipt.status !== 'success') {
+      logger.error('CHAIN', `Transaction reverted for ${functionName}`, { hash, status: receipt.status })
+      throw new Error(`Transaction ${hash} reverted`)
+    }
+    logger.info('CHAIN', `Confirmed ${functionName}`, {
+      hash,
+      blockNumber: Number(receipt.blockNumber),
+      gasUsed: receipt.gasUsed?.toString(),
+    })
+    if (onConfirmed) onConfirmed(receipt)
     return receipt
   }
 
@@ -59,6 +77,11 @@ export function createChain(config) {
     return Number(block.timestamp)
   }
 
+  async function blockNumber() {
+    const block = await publicClient.getBlock({ blockTag: 'latest' })
+    return Number(block.number)
+  }
+
   // Demo clock (local chain only): the synthetic dataset's trade dates are in 2026.
   async function advanceTo(unixSeconds) {
     if (config.chainId !== LOCAL_CHAIN_ID) throw new Error('Clock control is local-only')
@@ -66,14 +89,14 @@ export function createChain(config) {
     if (unixSeconds <= now) throw new Error('Chain time only moves forward')
     await publicClient.request({ method: 'evm_setNextBlockTimestamp', params: [unixSeconds] })
     await publicClient.request({ method: 'evm_mine', params: [] })
+    logger.info('CHAIN', 'Advanced local EVM clock', { to: unixSeconds })
   }
 
-  return { publicClient, lcAddress, account, write, read, chainTime, advanceTo }
+  return { publicClient, lcAddress, account, write, read, chainTime, blockNumber, advanceTo }
 }
 
 export function errorMessage(err) {
   if (!err) return ''
-  // viem: prefer the decoded custom error ("InvalidState(4)") over the long message.
   const decoded = err.cause?.data?.errorName
     ? `${err.cause.data.errorName}(${(err.cause.data.args || []).map(String).join(', ')})`
     : null

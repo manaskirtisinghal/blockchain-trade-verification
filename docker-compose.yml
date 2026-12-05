@@ -53,7 +53,9 @@ services:
       # For any other chain set VERIFIER_PRIVATE_KEY via .env and ALLOW_HARDHAT_DEV_KEYS=false.
       ALLOW_HARDHAT_DEV_KEYS: ${ALLOW_HARDHAT_DEV_KEYS:-true}
       VERIFIER_PRIVATE_KEY: ${VERIFIER_PRIVATE_KEY:-}
-      LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
+      LLM_PROVIDER: ${LLM_PROVIDER:-openai}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
       OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
       OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3:4b}
       LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-180}

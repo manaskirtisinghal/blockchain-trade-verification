@@ -7,10 +7,12 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
+    "test:unit": "node --test tests/unit.test.mjs",
     "test:e2e": "playwright test",
     "preview": "vite preview"
   },
   "dependencies": {
+    "lucide-react": "^1.88.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "viem": "^2.58.10"

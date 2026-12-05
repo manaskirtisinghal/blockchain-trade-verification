@@ -8,3 +8,5 @@ dist/
 build/
 target/
 .DS_Store
+.pytest_cache/
+.test-tmp/

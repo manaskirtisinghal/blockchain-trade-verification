@@ -96,7 +96,9 @@ def process_case(case_directory: Path) -> dict:
             if document["status"] == "SUCCESS": document["status"] = "REVIEW_REQUIRED"
         ids.add(metadata.get("document_id") if isinstance(metadata.get("document_id"), str) else None)
         digest = document["document_hash"]
-        if digest in hashes and not document["errors"]: document["warnings"].append(issue("REPEATED_HASH"))
+        if digest in hashes and not document["errors"]:
+            document["warnings"].append(issue("REPEATED_HASH"))
+            if document["status"] == "SUCCESS": document["status"] = "REVIEW_REQUIRED"
         hashes.add(digest)
         result["documents"].append(document)
     statuses = {d["status"] for d in result["documents"]}

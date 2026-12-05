@@ -28,7 +28,8 @@ def test_hash():
     assert run(data, expected_sha256=sha256(data))["integrity_status"]=="MATCH"
     assert run(data, expected_sha256="0"*64)["status"]=="ERROR"
 
-@pytest.mark.parametrize("data", [b"", b"garbage", b"%PDF-broken", b"x"*(10*1024*1024+1)])
+@pytest.mark.parametrize("data", [b"", b"garbage", b"%PDF-broken", b"x"*(10*1024*1024+1)],
+                         ids=["empty", "garbage", "broken-pdf", "oversized"])
 def test_invalid(data): assert run(data)["status"]=="ERROR"
 
 @pytest.mark.parametrize("name", ["../secret", "/secret", "C:/secret"])
@@ -127,6 +128,16 @@ def test_mime_claim():
     result=run(pdf(),mime_type="image/jpeg")
     assert result["mime_type"]=="application/pdf"
     assert result["warnings"][0]["code"]=="MIME_MISMATCH"
+
+def test_repeated_hash_with_distinct_ids_requires_review(tmp_path):
+    (tmp_path/"a.pdf").write_bytes(pdf())
+    entries = [dict(document_id=identifier, document_type="invoice", file_name="a.pdf")
+               for identifier in ("D1", "D2")]
+    (tmp_path/"input.json").write_text(json.dumps(dict(case_id="X", documents=entries)))
+    result = process_case(tmp_path)
+    assert result["status"] == "REVIEW_REQUIRED"
+    assert result["documents"][1]["status"] == "REVIEW_REQUIRED"
+    assert any(w["code"] == "REPEATED_HASH" for w in result["documents"][1]["warnings"])
 
 def test_fixtures(tmp_path):
     from ingestion.generate_test_documents import generate

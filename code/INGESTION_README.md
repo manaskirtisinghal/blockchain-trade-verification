@@ -182,7 +182,9 @@ Final test command, from repository root PowerShell:
 
 ```powershell
 $env:PYTHONPATH='code/src'
-.venv/Scripts/python.exe -m pytest code/test/test_ingestion.py -q -p no:cacheprovider --basetemp=code/test/ingestion-final-reproduce
+$env:TESSERACT_CMD='C:\Program Files\Tesseract-OCR\tesseract.exe'
+New-Item -ItemType Directory -Force .test-tmp | Out-Null
+.venv/Scripts/python.exe -m pytest -q --basetemp=(Join-Path '.test-tmp' ([guid]::NewGuid().ToString()))
 .venv/Scripts/python.exe -m ingestion.smoke_test_ingestion --case TRN-003
 ```
 
@@ -199,3 +201,20 @@ PyMuPDF AGPL/commercial licensing needs review before proprietary deployment.
 Local ignore files exclude ingestion temporary runs and caches. Stage explicit
 Member 1 source paths only; keep private documents outside the repository and
 never stage reports, fixture binaries, environments or dataset copies.
+
+Integration validation (2026-12-05): both requirements files install together
+with pytest 8.3.4; pip check passes. The available combined suite reports
+50 passed, 1 Windows symlink permission skip. Discovery includes extraction tests
+and excludes the three protected generated ingestion directories. Short IDs for
+large parameter values avoid Windows environment-variable length errors.
+Repeated hashes with distinct document IDs now set REVIEW_REQUIRED.
+
+TRN-003 ingestion processed four documents with matching hashes, including real
+OCR. Passing an ingestion document directly to Member 2 accepts its page-wise
+input, but extraction reports llm_not_configured in this environment.
+The fetched integration base 8e5aeaf does not contain Member 3's verification
+modules or entry point; those exist on origin/feature/member-3-verification.
+Full GenAI verification remains blocked until that contribution is integrated
+and model credentials are configured. No compliance approval is inferred from
+ingestion SUCCESS. The feature branch must not be pushed while these blockers
+remain, per the integration request.

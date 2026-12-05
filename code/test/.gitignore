@@ -1,0 +1,5 @@
+ingestion-tmp-*/
+ingestion-final-*/
+ingestion-ocr-*/
+fictional-fixtures-*/
+__pycache__/

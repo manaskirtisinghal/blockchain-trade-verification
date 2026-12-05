@@ -377,6 +377,29 @@ describe("TradeChain — Escrow, Documents, AI Verification, Disputes, Settlemen
       account: issuingBank.account,
     });
     const sub2 = await documentVault.read.getSubmission([lcId, 2]);
+    // A PASS without a verified invoice claim is rejected (the claim caps the approval).
+    await viem.assertions.revertWithCustomError(
+      tradeChainLC.write.recordVerification(
+        [
+          {
+            lcId,
+            submissionVersion: 2,
+            bundleHash: sub2.bundleHash,
+            outcome: VerificationOutcome.PASS,
+            invoiceClaimUnits: 0n,
+            discrepancyCodes: [],
+            reportHash: keccak256(toHex("report-v2-no-claim")),
+            reportUri: "reports/LC-VERIFY-SETTLE-01/v2-no-claim.json",
+            aiSummaryHash: keccak256(toHex("no claim")),
+            aiConfidenceBps: 9000,
+          },
+          "PASS without claim",
+        ],
+        { account: verifier.account },
+      ),
+      documentVault,
+      "InvalidVerificationOutcome",
+    );
     await tradeChainLC.write.recordVerification(
       [
         {
@@ -405,6 +428,15 @@ describe("TradeChain — Escrow, Documents, AI Verification, Disputes, Settlemen
     // Reject payout exceeding maximumClaimUnits
     await viem.assertions.revertWithCustomError(
       tradeChainLC.write.approveLC([lcId, 105_000_000_001n, "Over cap"], {
+        account: issuingBank.account,
+      }),
+      tradeChainLC,
+      "InvalidPayoutAmount",
+    );
+
+    // Reject payout above the verified invoice claim, even though it is within escrow and the LC cap
+    await viem.assertions.revertWithCustomError(
+      tradeChainLC.write.approveLC([lcId, 100_000_000_001n, "Above verified claim"], {
         account: issuingBank.account,
       }),
       tradeChainLC,

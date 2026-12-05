@@ -4,4 +4,8 @@ pydantic==2.10.4
 python-dotenv==1.0.1
 pytest==8.3.4
 httpx==0.28.1
+# TradeChain integration: multipart uploads, chain access as VERIFIER
+python-multipart==0.0.34
+web3==8.0.0
+eth-account==0.14.0
 -r requirements-ingestion.txt

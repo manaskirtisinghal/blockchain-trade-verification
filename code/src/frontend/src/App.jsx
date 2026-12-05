@@ -1,122 +1,90 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useEffect, useMemo, useState } from 'react'
+import { ActivityLog, StatusBar } from './components/StatusBar'
+import { AppProvider } from './context'
+import AdvisingBankDashboard from './dashboards/AdvisingBankDashboard'
+import ExporterDashboard from './dashboards/ExporterDashboard'
+import ImporterDashboard from './dashboards/ImporterDashboard'
+import IssuingBankDashboard from './dashboards/IssuingBankDashboard'
+import { indexer } from './lib/api'
+import { createChain } from './lib/chain'
+import { ROLE_LABELS } from './lib/format'
 
-function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+const DASHBOARDS = {
+  IMPORTER: ImporterDashboard,
+  EXPORTER: ExporterDashboard,
+  ISSUING_BANK: IssuingBankDashboard,
+  ADVISING_BANK: AdvisingBankDashboard,
 }
 
-export default App
+export default function App() {
+  const [config, setConfig] = useState(null)
+  const [error, setError] = useState(null)
+  const [role, setRole] = useState(() => localStorage.getItem('tradechain.role') || 'IMPORTER')
+
+  useEffect(() => {
+    // The deployment manifest (addresses, chain id, actors) comes from the indexer,
+    // so a redeploy needs no frontend rebuild.
+    let cancelled = false
+    const load = () =>
+      indexer
+        .config()
+        .then((c) => !cancelled && setConfig(c))
+        .catch((e) => {
+          if (cancelled) return
+          setError(e.message)
+          setTimeout(load, 3000)
+        })
+    load()
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  const chain = useMemo(() => (config ? createChain(config) : null), [config])
+  const selectRole = (r) => {
+    setRole(r)
+    localStorage.setItem('tradechain.role', r)
+  }
+
+  if (!config) {
+    return (
+      <div className="p-8 text-sm text-slate-600">
+        Connecting to the TradeChain indexer… {error && <span className="text-rose-700">({error}; retrying)</span>}
+      </div>
+    )
+  }
+  const Dashboard = DASHBOARDS[role]
+  return (
+    <AppProvider config={config} chain={chain}>
+      <div className="min-h-screen bg-slate-50 text-slate-900">
+        <header className="bg-slate-900 px-4 py-3 text-white">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 className="text-lg font-semibold">TradeChain</h1>
+              <p className="text-xs text-slate-300">Letter-of-credit escrow with GenAI document verification · synthetic data only</p>
+            </div>
+            <nav className="flex flex-wrap gap-1" aria-label="Role">
+              {Object.keys(DASHBOARDS).map((r) => (
+                <button
+                  key={r}
+                  type="button"
+                  onClick={() => selectRole(r)}
+                  className={`rounded px-3 py-1.5 text-sm ${role === r ? 'bg-white font-semibold text-slate-900' : 'text-slate-200 hover:bg-slate-700'}`}
+                >
+                  {ROLE_LABELS[r]}
+                </button>
+              ))}
+            </nav>
+          </div>
+          <div className="mt-2">
+            <StatusBar />
+          </div>
+        </header>
+        <div className="space-y-4 p-4">
+          <ActivityLog />
+          <Dashboard key={role} />
+        </div>
+      </div>
+    </AppProvider>
+  )
+}

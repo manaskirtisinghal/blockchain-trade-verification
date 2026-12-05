@@ -10,3 +10,15 @@ __pycache__
 **/node_modules
 **/dist
 .DS_Store
+# Not needed by the GenAI image (separate images / local-only files)
+.claude
+mini-escrow-demo
+code/blockchain/node_modules
+code/blockchain/artifacts
+code/blockchain/cache
+code/indexer
+code/src/frontend
+artifacts
+debug.log
+*.whl
+access.local.md

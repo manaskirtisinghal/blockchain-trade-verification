@@ -1,0 +1,57 @@
+{
+  "tokenDecimals": 6,
+  "LCState": {
+    "0": "DRAFT",
+    "1": "ISSUED",
+    "2": "FUNDED",
+    "3": "DOCUMENTS_SUBMITTED",
+    "4": "UNDER_REVIEW",
+    "5": "APPROVED",
+    "6": "DISPUTED",
+    "7": "SETTLED",
+    "8": "EXPIRED"
+  },
+  "ActorRole": {
+    "0": "NONE",
+    "1": "IMPORTER",
+    "2": "EXPORTER",
+    "3": "ISSUING_BANK",
+    "4": "ADVISING_BANK",
+    "5": "VERIFIER"
+  },
+  "DocumentType": {
+    "0": "commercial_invoice",
+    "1": "packing_list",
+    "2": "bill_of_lading",
+    "3": "certificate_of_origin"
+  },
+  "VerificationOutcome": {
+    "0": "NONE",
+    "1": "PASS",
+    "2": "FAIL",
+    "3": "REVIEW"
+  },
+  "RoleHashes": {
+    "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "IMPORTER_ROLE": "0x9dd0c3bd9bb5e1c820c362d05d5cb38480246edb10ff416751bc3dcaccab86fe",
+    "EXPORTER_ROLE": "0xaf60a13a1620ed8606730e7105f2af60851db04bb2ce1a068e80262de457512a",
+    "ISSUING_BANK_ROLE": "0x0d49143a5f9940ca3162cb41c8944ad395f12ca76d9ebea0f567e338666ae0e6",
+    "ADVISING_BANK_ROLE": "0x2515f00f7991fb05142cea33108a7d4f68a0eecf9f9447d60a5227f3a62078c0",
+    "VERIFIER_ROLE": "0x0ce23c3e399818cfee81a7ab0880f714e53d7672b08df0fa62f2843416e1ea09"
+  },
+  "LifecycleActions": [
+    "create",
+    "issue",
+    "advise",
+    "fund",
+    "submit_documents",
+    "attest_documents",
+    "begin_review",
+    "record_verification",
+    "approve",
+    "dispute",
+    "amend",
+    "settle",
+    "expire"
+  ]
+}

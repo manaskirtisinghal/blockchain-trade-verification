@@ -470,16 +470,19 @@ contract TradeChainLC is ITradeChainLC, ReentrancyGuard {
         }
         uint64 nowTs = _requireNotExpired(lc.expiryTimestamp);
 
-        TradeChainTypes.VerificationOutcome currentOutcome = documentVault.getActiveOutcomeByKey(
-            lcKey
-        );
+        (TradeChainTypes.VerificationOutcome currentOutcome, uint256 verifiedClaim) = documentVault
+            .getActiveClaimByKey(lcKey);
         if (currentOutcome != TradeChainTypes.VerificationOutcome.PASS) {
             revert TradeChainErrors.VerificationNotPass(currentOutcome);
         }
 
+        // Payout can never exceed escrow, the LC claim cap, or the invoice claim the verifier confirmed.
         uint256 maxAllowed = lc.escrow.escrowUnits < lc.escrow.maximumClaimUnits
             ? lc.escrow.escrowUnits
             : lc.escrow.maximumClaimUnits;
+        if (verifiedClaim < maxAllowed) {
+            maxAllowed = verifiedClaim;
+        }
         if (payoutUnits == 0 || payoutUnits > maxAllowed) {
             revert TradeChainErrors.InvalidPayoutAmount(payoutUnits, maxAllowed);
         }

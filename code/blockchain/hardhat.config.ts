@@ -29,6 +29,15 @@ export default defineConfig({
     },
   },
   networks: {
+    // Used by `hardhat node`. CHAIN_INITIAL_DATE lets the demo chain start
+    // before the synthetic dataset's 2026 trade dates (tests use their own network).
+    node: {
+      type: "edr-simulated",
+      chainType: "l1",
+      ...(process.env.CHAIN_INITIAL_DATE
+        ? { initialDate: process.env.CHAIN_INITIAL_DATE }
+        : {}),
+    },
     hardhatMainnet: {
       type: "edr-simulated",
       chainType: "l1",

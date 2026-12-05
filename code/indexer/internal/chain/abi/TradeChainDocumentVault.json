@@ -1,0 +1,2105 @@
+{
+  "contractName": "TradeChainDocumentVault",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "admin_",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "lcId",
+          "type": "string"
+        },
+        {
+          "internalType": "uint32",
+          "name": "submissionVersion",
+          "type": "uint32"
+        }
+      ],
+      "name": "AlreadyAttested",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint32",
+          "name": "amendmentId",
+          "type": "uint32"
+        }
+      ],
+      "name": "AmendmentAlreadyExecuted",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint32",
+          "name": "amendmentId",
+          "type": "uint32"
+        }
+      ],
+      "name": "AmendmentNotFound",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "EmptyDocumentSubmission",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "field",
+          "type": "string"
+        }
+      ],
+      "name": "EmptyIdentifier",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "EmptyRequiredDocuments",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint16",
+          "name": "confidenceBps",
+          "type": "uint16"
+        }
+      ],
+      "name": "InvalidConfidenceBps",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "index",
+          "type": "uint256"
+        },
+        {
+          "internalType": "string",
+          "name": "reason",
+          "type": "string"
+        }
+      ],
+      "name": "InvalidDocumentEntry",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "partyField",
+          "type": "string"
+        },
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "InvalidPartyAddress",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "quantity",
+          "type": "uint256"
+        }
+      ],
+      "name": "InvalidQuantity",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "enum TradeChainTypes.DocumentType",
+          "name": "docType",
+          "type": "uint8"
+        }
+      ],
+      "name": "InvalidRequiredDocumentCount",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint64",
+          "name": "issueDate",
+          "type": "uint64"
+        },
+        {
+          "internalType": "uint64",
+          "name": "latestShipmentDate",
+          "type": "uint64"
+        },
+        {
+          "internalType": "uint64",
+          "name": "expiryTimestamp",
+          "type": "uint64"
+        },
+        {
+          "internalType": "uint16",
+          "name": "presentationDays",
+          "type": "uint16"
+        }
+      ],
+      "name": "InvalidTimeline",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidVerificationOutcome",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "lcId",
+          "type": "string"
+        }
+      ],
+      "name": "LCNotFound",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bool",
+          "name": "importerConsented",
+          "type": "bool"
+        },
+        {
+          "internalType": "bool",
+          "name": "exporterConsented",
+          "type": "bool"
+        }
+      ],
+      "name": "MissingAmendmentConsent",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableInvalidOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableUnauthorizedAccount",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint32",
+          "name": "expectedVersion",
+          "type": "uint32"
+        },
+        {
+          "internalType": "uint32",
+          "name": "providedVersion",
+          "type": "uint32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "expectedBundleHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "providedBundleHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "StaleSubmissionVerification",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint32",
+          "name": "requestedVersion",
+          "type": "uint32"
+        },
+        {
+          "internalType": "uint32",
+          "name": "latestVersion",
+          "type": "uint32"
+        }
+      ],
+      "name": "SubmissionVersionNotFound",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "caller",
+          "type": "address"
+        },
+        {
+          "internalType": "enum TradeChainTypes.ActorRole",
+          "name": "requiredRole",
+          "type": "uint8"
+        }
+      ],
+      "name": "UnauthorizedRole",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "controller",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "admin",
+          "type": "address"
+        }
+      ],
+      "name": "ControllerConfigured",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferred",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "MAX_BPS",
+      "outputs": [
+        {
+          "internalType": "uint16",
+          "name": "",
+          "type": "uint16"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "lcKey",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "string",
+          "name": "lcId",
+          "type": "string"
+        },
+        {
+          "internalType": "uint32",
+          "name": "submissionVersion",
+          "type": "uint32"
+        },
+        {
+          "internalType": "uint64",
+          "name": "nowTs",
+          "type": "uint64"
+        },
+        {
+          "internalType": "string",
+          "name": "notes",
+          "type": "string"
+        }
+      ],
+      "name": "attestSubmission",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "lcId",
+          "type": "string"
+        },
+        {
+          "internalType": "uint32",
+          "name": "submissionVersion",
+          "type": "uint32"
+        }
+      ],
+      "name": "checkDocumentCompleteness",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "allSatisfied",
+          "type": "bool"
+        },
+        {
+          "internalType": "uint256[]",
+          "name": "observedCounts",
+          "type": "uint256[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "string",
+              "name": "documentId",
+              "type": "string"
+            },
+            {
+              "internalType": "enum TradeChainTypes.DocumentType",
+              "name": "docType",
+              "type": "uint8"
+            },
+            {
+              "internalType": "string",
+              "name": "storageUri",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "mimeType",
+              "type": "string"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "sha256Hash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "widthPx",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "heightPx",
+              "type": "uint32"
+            }
+          ],
+          "internalType": "struct TradeChainTypes.SubmittedDocument[]",
+          "name": "documents",
+          "type": "tuple[]"
+        }
+      ],
+      "name": "computeDocumentBundleHash",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "lcKey",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "proposedBy",
+          "type": "address"
+        },
+        {
+          "internalType": "bool",
+          "name": "importerConsented",
+          "type": "bool"
+        },
+        {
+          "internalType": "bool",
+          "name": "exporterConsented",
+          "type": "bool"
+        },
+        {
+          "internalType": "uint64",
+          "name": "issueDate",
+          "type": "uint64"
+        },
+        {
+          "internalType": "uint64",
+          "name": "expiryTimestamp",
+          "type": "uint64"
+        },
+        {
+          "internalType": "uint64",
+          "name": "nowTs",
+          "type": "uint64"
+        },
+        {
+          "components": [
+            {
+              "internalType": "uint64",
+              "name": "newLatestShipmentDate",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint16",
+              "name": "newPresentationDays",
+              "type": "uint16"
+            },
+            {
+              "internalType": "string",
+              "name": "newGoodsDescription",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "newAcceptedAlias",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "newPortOfLoading",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "newPortOfDischarge",
+              "type": "string"
+            },
+            {
+              "internalType": "bool",
+              "name": "newPartialShipmentsAllowed",
+              "type": "bool"
+            },
+            {
+              "internalType": "string",
+              "name": "rationale",
+              "type": "string"
+            }
+          ],
+          "internalType": "struct TradeChainTypes.ProposeAmendmentParams",
+          "name": "params",
+          "type": "tuple"
+        }
+      ],
+      "name": "createAmendmentProposal",
+      "outputs": [
+        {
+          "internalType": "uint32",
+          "name": "amendmentId",
+          "type": "uint32"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "lcKey",
+          "type": "bytes32"
+        }
+      ],
+      "name": "getActiveClaimByKey",
+      "outputs": [
+        {
+          "internalType": "enum TradeChainTypes.VerificationOutcome",
+          "name": "outcome",
+          "type": "uint8"
+        },
+        {
+          "internalType": "uint256",
+          "name": "invoiceClaimUnits",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "lcKey",
+          "type": "bytes32"
+        }
+      ],
+      "name": "getActiveOutcomeByKey",
+      "outputs": [
+        {
+          "internalType": "enum TradeChainTypes.VerificationOutcome",
+          "name": "",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "lcId",
+          "type": "string"
+        }
+      ],
+      "name": "getActiveVerification",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint32",
+              "name": "submissionVersion",
+              "type": "uint32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "bundleHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "enum TradeChainTypes.VerificationOutcome",
+              "name": "outcome",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint256",
+              "name": "invoiceClaimUnits",
+              "type": "uint256"
+            },
+            {
+              "internalType": "string[]",
+              "name": "discrepancyCodes",
+              "type": "string[]"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "reportHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "string",
+              "name": "reportUri",
+              "type": "string"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "aiSummaryHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint16",
+              "name": "aiConfidenceBps",
+              "type": "uint16"
+            },
+            {
+              "internalType": "address",
+              "name": "verifier",
+              "type": "address"
+            },
+            {
+              "internalType": "uint64",
+              "name": "verifiedAt",
+              "type": "uint64"
+            }
+          ],
+          "internalType": "struct TradeChainTypes.VerificationRecord",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "lcId",
+          "type": "string"
+        },
+        {
+          "internalType": "uint32",
+          "name": "amendmentId",
+          "type": "uint32"
+        }
+      ],
+      "name": "getAmendment",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint32",
+              "name": "amendmentId",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "newLatestShipmentDate",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint16",
+              "name": "newPresentationDays",
+              "type": "uint16"
+            },
+            {
+              "internalType": "string",
+              "name": "newGoodsDescription",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "newAcceptedAlias",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "newPortOfLoading",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "newPortOfDischarge",
+              "type": "string"
+            },
+            {
+              "internalType": "bool",
+              "name": "newPartialShipmentsAllowed",
+              "type": "bool"
+            },
+            {
+              "internalType": "string",
+              "name": "rationale",
+              "type": "string"
+            },
+            {
+              "internalType": "address",
+              "name": "proposedBy",
+              "type": "address"
+            },
+            {
+              "internalType": "uint64",
+              "name": "proposedAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "bool",
+              "name": "importerConsented",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "exporterConsented",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "executed",
+              "type": "bool"
+            },
+            {
+              "internalType": "uint64",
+              "name": "executedAt",
+              "type": "uint64"
+            }
+          ],
+          "internalType": "struct TradeChainTypes.AmendmentView",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "lcId",
+          "type": "string"
+        }
+      ],
+      "name": "getAmendmentCount",
+      "outputs": [
+        {
+          "internalType": "uint32",
+          "name": "",
+          "type": "uint32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "lcKey",
+          "type": "bytes32"
+        }
+      ],
+      "name": "getDisputeCountByKey",
+      "outputs": [
+        {
+          "internalType": "uint32",
+          "name": "",
+          "type": "uint32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "lcId",
+          "type": "string"
+        }
+      ],
+      "name": "getDisputes",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint32",
+              "name": "submissionVersion",
+              "type": "uint32"
+            },
+            {
+              "internalType": "string[]",
+              "name": "discrepancyCodes",
+              "type": "string[]"
+            },
+            {
+              "internalType": "string",
+              "name": "rationale",
+              "type": "string"
+            },
+            {
+              "internalType": "address",
+              "name": "disputedBy",
+              "type": "address"
+            },
+            {
+              "internalType": "uint64",
+              "name": "disputedAt",
+              "type": "uint64"
+            }
+          ],
+          "internalType": "struct TradeChainTypes.DisputeRecord[]",
+          "name": "",
+          "type": "tuple[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "lcId",
+          "type": "string"
+        }
+      ],
+      "name": "getLCTerms",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "string",
+              "name": "lcId",
+              "type": "string"
+            },
+            {
+              "components": [
+                {
+                  "internalType": "address",
+                  "name": "importer",
+                  "type": "address"
+                },
+                {
+                  "internalType": "string",
+                  "name": "applicantName",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string",
+                  "name": "applicantCountry",
+                  "type": "string"
+                },
+                {
+                  "internalType": "address",
+                  "name": "exporter",
+                  "type": "address"
+                },
+                {
+                  "internalType": "string",
+                  "name": "beneficiaryName",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string",
+                  "name": "beneficiaryCountry",
+                  "type": "string"
+                },
+                {
+                  "internalType": "address",
+                  "name": "issuingBank",
+                  "type": "address"
+                },
+                {
+                  "internalType": "string",
+                  "name": "issuingBankName",
+                  "type": "string"
+                },
+                {
+                  "internalType": "address",
+                  "name": "advisingBank",
+                  "type": "address"
+                },
+                {
+                  "internalType": "string",
+                  "name": "advisingBankName",
+                  "type": "string"
+                }
+              ],
+              "internalType": "struct TradeChainTypes.Parties",
+              "name": "parties",
+              "type": "tuple"
+            },
+            {
+              "components": [
+                {
+                  "internalType": "string",
+                  "name": "currency",
+                  "type": "string"
+                },
+                {
+                  "internalType": "address",
+                  "name": "settlementToken",
+                  "type": "address"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "amountUnits",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "uint16",
+                  "name": "amountToleranceBps",
+                  "type": "uint16"
+                },
+                {
+                  "internalType": "uint16",
+                  "name": "quantityToleranceBps",
+                  "type": "uint16"
+                }
+              ],
+              "internalType": "struct TradeChainTypes.FinancialTerms",
+              "name": "financials",
+              "type": "tuple"
+            },
+            {
+              "components": [
+                {
+                  "internalType": "string",
+                  "name": "description",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string[]",
+                  "name": "acceptedAliases",
+                  "type": "string[]"
+                },
+                {
+                  "internalType": "string",
+                  "name": "hsCode",
+                  "type": "string"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "quantity",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "string",
+                  "name": "unit",
+                  "type": "string"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "unitPriceUnits",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "string",
+                  "name": "countryOfOrigin",
+                  "type": "string"
+                }
+              ],
+              "internalType": "struct TradeChainTypes.GoodsTerms",
+              "name": "goods",
+              "type": "tuple"
+            },
+            {
+              "components": [
+                {
+                  "internalType": "string",
+                  "name": "portOfLoading",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string",
+                  "name": "portOfDischarge",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string",
+                  "name": "incoterm",
+                  "type": "string"
+                },
+                {
+                  "internalType": "bool",
+                  "name": "partialShipmentsAllowed",
+                  "type": "bool"
+                },
+                {
+                  "internalType": "bool",
+                  "name": "transshipmentAllowed",
+                  "type": "bool"
+                }
+              ],
+              "internalType": "struct TradeChainTypes.ShipmentTerms",
+              "name": "shipment",
+              "type": "tuple"
+            },
+            {
+              "components": [
+                {
+                  "internalType": "uint64",
+                  "name": "issueDate",
+                  "type": "uint64"
+                },
+                {
+                  "internalType": "uint64",
+                  "name": "latestShipmentDate",
+                  "type": "uint64"
+                },
+                {
+                  "internalType": "uint64",
+                  "name": "expiryTimestamp",
+                  "type": "uint64"
+                },
+                {
+                  "internalType": "uint16",
+                  "name": "presentationDays",
+                  "type": "uint16"
+                }
+              ],
+              "internalType": "struct TradeChainTypes.TimelineTerms",
+              "name": "timeline",
+              "type": "tuple"
+            },
+            {
+              "components": [
+                {
+                  "internalType": "enum TradeChainTypes.DocumentType",
+                  "name": "docType",
+                  "type": "uint8"
+                },
+                {
+                  "internalType": "uint8",
+                  "name": "minimumCount",
+                  "type": "uint8"
+                },
+                {
+                  "internalType": "uint8",
+                  "name": "minimumOriginals",
+                  "type": "uint8"
+                }
+              ],
+              "internalType": "struct TradeChainTypes.RequiredDocumentSpec[]",
+              "name": "requiredDocuments",
+              "type": "tuple[]"
+            },
+            {
+              "internalType": "string[]",
+              "name": "specialConditions",
+              "type": "string[]"
+            }
+          ],
+          "internalType": "struct TradeChainTypes.LCTermsView",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "lcId",
+          "type": "string"
+        },
+        {
+          "internalType": "uint32",
+          "name": "submissionVersion",
+          "type": "uint32"
+        }
+      ],
+      "name": "getSubmission",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint32",
+              "name": "version",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "submittedAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "address",
+              "name": "submittedBy",
+              "type": "address"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "bundleHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint256",
+              "name": "documentCount",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bool",
+              "name": "attestedByAdvisingBank",
+              "type": "bool"
+            },
+            {
+              "internalType": "uint64",
+              "name": "attestedAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "string",
+              "name": "advisingBankNotes",
+              "type": "string"
+            }
+          ],
+          "internalType": "struct TradeChainTypes.DocumentSubmissionView",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "lcId",
+          "type": "string"
+        },
+        {
+          "internalType": "uint32",
+          "name": "submissionVersion",
+          "type": "uint32"
+        }
+      ],
+      "name": "getSubmissionDocuments",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "string",
+              "name": "documentId",
+              "type": "string"
+            },
+            {
+              "internalType": "enum TradeChainTypes.DocumentType",
+              "name": "docType",
+              "type": "uint8"
+            },
+            {
+              "internalType": "string",
+              "name": "storageUri",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "mimeType",
+              "type": "string"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "sha256Hash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "widthPx",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "heightPx",
+              "type": "uint32"
+            }
+          ],
+          "internalType": "struct TradeChainTypes.SubmittedDocument[]",
+          "name": "",
+          "type": "tuple[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "lcId",
+          "type": "string"
+        },
+        {
+          "internalType": "uint32",
+          "name": "submissionVersion",
+          "type": "uint32"
+        }
+      ],
+      "name": "getVerification",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint32",
+              "name": "submissionVersion",
+              "type": "uint32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "bundleHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "enum TradeChainTypes.VerificationOutcome",
+              "name": "outcome",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint256",
+              "name": "invoiceClaimUnits",
+              "type": "uint256"
+            },
+            {
+              "internalType": "string[]",
+              "name": "discrepancyCodes",
+              "type": "string[]"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "reportHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "string",
+              "name": "reportUri",
+              "type": "string"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "aiSummaryHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint16",
+              "name": "aiConfidenceBps",
+              "type": "uint16"
+            },
+            {
+              "internalType": "address",
+              "name": "verifier",
+              "type": "address"
+            },
+            {
+              "internalType": "uint64",
+              "name": "verifiedAt",
+              "type": "uint64"
+            }
+          ],
+          "internalType": "struct TradeChainTypes.VerificationRecord",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "lcController",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "lcKey",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint32",
+          "name": "amendmentId",
+          "type": "uint32"
+        },
+        {
+          "internalType": "uint64",
+          "name": "nowTs",
+          "type": "uint64"
+        }
+      ],
+      "name": "markAmendmentExecuted",
+      "outputs": [
+        {
+          "internalType": "uint64",
+          "name": "newLatestShipmentDate",
+          "type": "uint64"
+        },
+        {
+          "internalType": "uint16",
+          "name": "newPresentationDays",
+          "type": "uint16"
+        },
+        {
+          "internalType": "string",
+          "name": "proposalRationale",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "lcKey",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint32",
+          "name": "amendmentId",
+          "type": "uint32"
+        },
+        {
+          "internalType": "bool",
+          "name": "isImporter",
+          "type": "bool"
+        }
+      ],
+      "name": "recordAmendmentConsent",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "importerConsented",
+          "type": "bool"
+        },
+        {
+          "internalType": "bool",
+          "name": "exporterConsented",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "lcKey",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint32",
+          "name": "submissionVersion",
+          "type": "uint32"
+        },
+        {
+          "internalType": "address",
+          "name": "disputedBy",
+          "type": "address"
+        },
+        {
+          "internalType": "uint64",
+          "name": "nowTs",
+          "type": "uint64"
+        },
+        {
+          "internalType": "string[]",
+          "name": "discrepancyCodes",
+          "type": "string[]"
+        },
+        {
+          "internalType": "string",
+          "name": "rationale",
+          "type": "string"
+        }
+      ],
+      "name": "recordDispute",
+      "outputs": [
+        {
+          "internalType": "uint32",
+          "name": "disputeIndex",
+          "type": "uint32"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "lcKey",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "exporter",
+          "type": "address"
+        },
+        {
+          "internalType": "uint64",
+          "name": "nowTs",
+          "type": "uint64"
+        },
+        {
+          "components": [
+            {
+              "internalType": "string",
+              "name": "documentId",
+              "type": "string"
+            },
+            {
+              "internalType": "enum TradeChainTypes.DocumentType",
+              "name": "docType",
+              "type": "uint8"
+            },
+            {
+              "internalType": "string",
+              "name": "storageUri",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "mimeType",
+              "type": "string"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "sha256Hash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "widthPx",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "heightPx",
+              "type": "uint32"
+            }
+          ],
+          "internalType": "struct TradeChainTypes.SubmittedDocument[]",
+          "name": "documents",
+          "type": "tuple[]"
+        }
+      ],
+      "name": "recordSubmission",
+      "outputs": [
+        {
+          "internalType": "uint32",
+          "name": "submissionVersion",
+          "type": "uint32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "bundleHash",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "renounceOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "controller_",
+          "type": "address"
+        }
+      ],
+      "name": "setLCController",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "lcKey",
+          "type": "bytes32"
+        },
+        {
+          "components": [
+            {
+              "internalType": "string",
+              "name": "lcId",
+              "type": "string"
+            },
+            {
+              "components": [
+                {
+                  "internalType": "address",
+                  "name": "importer",
+                  "type": "address"
+                },
+                {
+                  "internalType": "string",
+                  "name": "applicantName",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string",
+                  "name": "applicantCountry",
+                  "type": "string"
+                },
+                {
+                  "internalType": "address",
+                  "name": "exporter",
+                  "type": "address"
+                },
+                {
+                  "internalType": "string",
+                  "name": "beneficiaryName",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string",
+                  "name": "beneficiaryCountry",
+                  "type": "string"
+                },
+                {
+                  "internalType": "address",
+                  "name": "issuingBank",
+                  "type": "address"
+                },
+                {
+                  "internalType": "string",
+                  "name": "issuingBankName",
+                  "type": "string"
+                },
+                {
+                  "internalType": "address",
+                  "name": "advisingBank",
+                  "type": "address"
+                },
+                {
+                  "internalType": "string",
+                  "name": "advisingBankName",
+                  "type": "string"
+                }
+              ],
+              "internalType": "struct TradeChainTypes.Parties",
+              "name": "parties",
+              "type": "tuple"
+            },
+            {
+              "components": [
+                {
+                  "internalType": "string",
+                  "name": "currency",
+                  "type": "string"
+                },
+                {
+                  "internalType": "address",
+                  "name": "settlementToken",
+                  "type": "address"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "amountUnits",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "uint16",
+                  "name": "amountToleranceBps",
+                  "type": "uint16"
+                },
+                {
+                  "internalType": "uint16",
+                  "name": "quantityToleranceBps",
+                  "type": "uint16"
+                }
+              ],
+              "internalType": "struct TradeChainTypes.FinancialTerms",
+              "name": "financials",
+              "type": "tuple"
+            },
+            {
+              "components": [
+                {
+                  "internalType": "string",
+                  "name": "description",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string[]",
+                  "name": "acceptedAliases",
+                  "type": "string[]"
+                },
+                {
+                  "internalType": "string",
+                  "name": "hsCode",
+                  "type": "string"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "quantity",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "string",
+                  "name": "unit",
+                  "type": "string"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "unitPriceUnits",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "string",
+                  "name": "countryOfOrigin",
+                  "type": "string"
+                }
+              ],
+              "internalType": "struct TradeChainTypes.GoodsTerms",
+              "name": "goods",
+              "type": "tuple"
+            },
+            {
+              "components": [
+                {
+                  "internalType": "string",
+                  "name": "portOfLoading",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string",
+                  "name": "portOfDischarge",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string",
+                  "name": "incoterm",
+                  "type": "string"
+                },
+                {
+                  "internalType": "bool",
+                  "name": "partialShipmentsAllowed",
+                  "type": "bool"
+                },
+                {
+                  "internalType": "bool",
+                  "name": "transshipmentAllowed",
+                  "type": "bool"
+                }
+              ],
+              "internalType": "struct TradeChainTypes.ShipmentTerms",
+              "name": "shipment",
+              "type": "tuple"
+            },
+            {
+              "components": [
+                {
+                  "internalType": "uint64",
+                  "name": "issueDate",
+                  "type": "uint64"
+                },
+                {
+                  "internalType": "uint64",
+                  "name": "latestShipmentDate",
+                  "type": "uint64"
+                },
+                {
+                  "internalType": "uint64",
+                  "name": "expiryTimestamp",
+                  "type": "uint64"
+                },
+                {
+                  "internalType": "uint16",
+                  "name": "presentationDays",
+                  "type": "uint16"
+                }
+              ],
+              "internalType": "struct TradeChainTypes.TimelineTerms",
+              "name": "timeline",
+              "type": "tuple"
+            },
+            {
+              "components": [
+                {
+                  "internalType": "enum TradeChainTypes.DocumentType",
+                  "name": "docType",
+                  "type": "uint8"
+                },
+                {
+                  "internalType": "uint8",
+                  "name": "minimumCount",
+                  "type": "uint8"
+                },
+                {
+                  "internalType": "uint8",
+                  "name": "minimumOriginals",
+                  "type": "uint8"
+                }
+              ],
+              "internalType": "struct TradeChainTypes.RequiredDocumentSpec[]",
+              "name": "requiredDocuments",
+              "type": "tuple[]"
+            },
+            {
+              "internalType": "string[]",
+              "name": "specialConditions",
+              "type": "string[]"
+            }
+          ],
+          "internalType": "struct TradeChainTypes.CreateLCParams",
+          "name": "params",
+          "type": "tuple"
+        },
+        {
+          "internalType": "address",
+          "name": "resolvedToken",
+          "type": "address"
+        }
+      ],
+      "name": "storeTerms",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "lcKey",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "verifier",
+          "type": "address"
+        },
+        {
+          "internalType": "uint64",
+          "name": "nowTs",
+          "type": "uint64"
+        },
+        {
+          "components": [
+            {
+              "internalType": "string",
+              "name": "lcId",
+              "type": "string"
+            },
+            {
+              "internalType": "uint32",
+              "name": "submissionVersion",
+              "type": "uint32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "bundleHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "enum TradeChainTypes.VerificationOutcome",
+              "name": "outcome",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint256",
+              "name": "invoiceClaimUnits",
+              "type": "uint256"
+            },
+            {
+              "internalType": "string[]",
+              "name": "discrepancyCodes",
+              "type": "string[]"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "reportHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "string",
+              "name": "reportUri",
+              "type": "string"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "aiSummaryHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint16",
+              "name": "aiConfidenceBps",
+              "type": "uint16"
+            }
+          ],
+          "internalType": "struct TradeChainTypes.RecordVerificationParams",
+          "name": "params",
+          "type": "tuple"
+        }
+      ],
+      "name": "storeVerification",
+      "outputs": [
+        {
+          "internalType": "uint32",
+          "name": "activeVersion",
+          "type": "uint32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "activeBundleHash",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "lcKey",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint64",
+          "name": "issueDate",
+          "type": "uint64"
+        }
+      ],
+      "name": "syncIssueDate",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "transferOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "lcId",
+          "type": "string"
+        }
+      ],
+      "name": "AlreadyAdvised",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "expectedBeneficiary",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "providedPayee",
+          "type": "address"
+        }
+      ],
+      "name": "BeneficiaryMismatch",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "importer",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "exporter",
+          "type": "address"
+        }
+      ],
+      "name": "DuplicateCounterparty",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "FaucetDisabled",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "expectedUnits",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "providedUnits",
+          "type": "uint256"
+        }
+      ],
+      "name": "FundingAmountMismatch",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "InvalidAmount",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "payoutUnits",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "maxAllowedUnits",
+          "type": "uint256"
+        }
+      ],
+      "name": "InvalidPayoutAmount",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "enum TradeChainTypes.LCState",
+          "name": "currentState",
+          "type": "uint8"
+        }
+      ],
+      "name": "InvalidState",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "token",
+          "type": "address"
+        },
+        {
+          "internalType": "uint8",
+          "name": "actualDecimals",
+          "type": "uint8"
+        }
+      ],
+      "name": "InvalidTokenDecimals",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint16",
+          "name": "toleranceBps",
+          "type": "uint16"
+        }
+      ],
+      "name": "InvalidTolerance",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "lcId",
+          "type": "string"
+        }
+      ],
+      "name": "LCAlreadyExists",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint64",
+          "name": "expiryTimestamp",
+          "type": "uint64"
+        },
+        {
+          "internalType": "uint64",
+          "name": "currentTimestamp",
+          "type": "uint64"
+        }
+      ],
+      "name": "LCExpired",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint64",
+          "name": "expiryTimestamp",
+          "type": "uint64"
+        },
+        {
+          "internalType": "uint64",
+          "name": "currentTimestamp",
+          "type": "uint64"
+        }
+      ],
+      "name": "NotExpired",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "currency",
+          "type": "string"
+        },
+        {
+          "internalType": "address",
+          "name": "token",
+          "type": "address"
+        }
+      ],
+      "name": "UnsupportedCurrency",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "enum TradeChainTypes.VerificationOutcome",
+          "name": "currentOutcome",
+          "type": "uint8"
+        }
+      ],
+      "name": "VerificationNotPass",
+      "type": "error"
+    }
+  ]
+}

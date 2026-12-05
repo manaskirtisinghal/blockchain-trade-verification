@@ -6,6 +6,7 @@
     "compile": "hardhat compile",
     "test": "hardhat test",
     "export-abi": "node --experimental-strip-types scripts/export-abi.ts",
+    "sync-abi": "npm run export-abi && node --experimental-strip-types scripts/sync-abi.ts",
     "node": "hardhat node",
     "deploy:sim": "hardhat run scripts/deploy.ts",
     "deploy:local": "hardhat run scripts/deploy.ts --network localhost",

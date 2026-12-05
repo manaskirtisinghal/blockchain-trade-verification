@@ -1,0 +1,445 @@
+{
+  "checks": [
+    {
+      "check": "TC2600001: documents before funding rejected (LIFE-006)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "TC2600001: underfunding rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "TC2600001: funded",
+      "passed": true,
+      "detail": 206796660000
+    },
+    {
+      "check": "TC2600003: documents before funding rejected (LIFE-006)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "TC2600003: underfunding rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "TC2600003: funded",
+      "passed": true,
+      "detail": 1225048310000
+    },
+    {
+      "check": "TC2600019: documents before funding rejected (LIFE-006)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "TC2600019: underfunding rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "TC2600019: funded",
+      "passed": true,
+      "detail": 1135686510000
+    },
+    {
+      "check": "TC2600002: documents before funding rejected (LIFE-006)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "TC2600002: underfunding rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "TC2600002: funded",
+      "passed": true,
+      "detail": 133159780000
+    },
+    {
+      "check": "documents pinned to IPFS (CIDs, no file paths)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "approval without verification rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "TRN-001 verification PASS recorded on-chain",
+      "passed": true,
+      "detail": {
+        "lc_id": "TC2600001",
+        "submission_version": 1,
+        "recommended_decision": "APPROVE",
+        "onchain_outcome": "PASS",
+        "discrepancy_codes": [],
+        "report_hash": "815f74c4a5d93a203158fc230a2a65e4940a50fa9ed7c22026ea71a44cbd8542",
+        "report_uri": "ipfs://bafkreiebl52mjjozhiqdcwh4emfcuzpesqffb6u627bcajxkogsezpmfii",
+        "transaction_hash": "0x6b37baa8e0f65bcc2eb1cce81f1c8b19f4a60dee7e516975b62e2b3e017a1cfb",
+        "recorded_on_chain": true,
+        "elapsed_seconds": 82.4,
+        "ai": [
+          "llm",
+          "No rule findings detected for LC TC2600001"
+        ],
+        "risk": [
+          "LOW",
+          11.5
+        ],
+        "duplicate_invoice": "CLEAR"
+      }
+    },
+    {
+      "check": "exporter cannot approve (role check)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "payout above verified claim rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "TRN-001 settled: exporter paid invoice, importer refunded residual",
+      "passed": true,
+      "detail": {
+        "exporter_paid_units": 196949200000,
+        "importer_refunded_units": 9847460000
+      }
+    },
+    {
+      "check": "double settlement rejected (LIFE-010)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "TRN-003 v1 verification FAIL with AMOUNT_EXCEEDS_TOLERANCE",
+      "passed": true,
+      "detail": {
+        "lc_id": "TC2600003",
+        "submission_version": 1,
+        "recommended_decision": "DISPUTE",
+        "onchain_outcome": "FAIL",
+        "discrepancy_codes": [
+          "AMOUNT_EXCEEDS_TOLERANCE"
+        ],
+        "report_hash": "448e10672c5c7c232613aae35bb6c61581031dee2d66c04c6c0486c2c73f9b5b",
+        "report_uri": "ipfs://bafkreiceryigolc4pqrsme5k4nn3nrqvqebr33rnm3aey3aeq3bmop43lm",
+        "transaction_hash": "0x723276f065b96fde1a2186aa092b6a8df564a1ada6c19609b5850446aa9effb8",
+        "recorded_on_chain": true,
+        "elapsed_seconds": 57.6,
+        "ai": [
+          "llm",
+          "The LC presentation was disputed due to the commercial invoice amount exceeding the LC's tolerance limit."
+        ],
+        "risk": [
+          "MEDIUM",
+          30.5
+        ],
+        "duplicate_invoice": "CLEAR"
+      }
+    },
+    {
+      "check": "approval with failing verification rejected (LIFE-009)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "LC disputed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "dispute assistant proposes corrected resubmission",
+      "passed": true,
+      "detail": "Issue a corrected invoice whose total does not exceed the LC claim cap. The LC amount itself cannot be amended in this prototype."
+    },
+    {
+      "check": "resubmission created version 2 and cleared old result",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "TRN-003 v2 verification PASS",
+      "passed": true,
+      "detail": {
+        "lc_id": "TC2600003",
+        "submission_version": 2,
+        "recommended_decision": "APPROVE",
+        "onchain_outcome": "PASS",
+        "discrepancy_codes": [],
+        "report_hash": "453b5227b00e23ea9cdb7109ec65cad770964e778449ab66339d5a4bda547022",
+        "report_uri": "ipfs://bafkreicfhnjcpmaoepvjzw3rbhwglswxocle454ejgvwmm45ljf5uvdqei",
+        "transaction_hash": "0xf8335f07af075e52ad1ff574a20c9c108b2c25d700bf1d50adf3aa9a4653c4f4",
+        "recorded_on_chain": true,
+        "elapsed_seconds": 36.3,
+        "ai": [
+          "llm",
+          "No rule findings detected for LC TC2600003"
+        ],
+        "risk": [
+          "LOW",
+          10.5
+        ],
+        "duplicate_invoice": "CLEAR"
+      }
+    },
+    {
+      "check": "TRN-003 settled after correction",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "reused invoice flagged as duplicate across LCs",
+      "passed": true,
+      "detail": {
+        "lc_id": "TC2600019",
+        "submission_version": 1,
+        "recommended_decision": "DISPUTE",
+        "onchain_outcome": "FAIL",
+        "discrepancy_codes": [
+          "CURRENCY_MISMATCH",
+          "QUANTITY_OUTSIDE_TOLERANCE",
+          "GOODS_DESCRIPTION_MISMATCH",
+          "BENEFICIARY_MISMATCH",
+          "APPLICANT_MISMATCH",
+          "LC_REFERENCE_MISMATCH"
+        ],
+        "report_hash": "39aa74a349889c1808ec7cbcacf17f6562e791018dcafcc18f0f4bd061714f11",
+        "report_uri": "ipfs://bafkreibzvj2kgsmitqmar3d4xswpc73fmltzcamnzl6mddypjpigc4kpce",
+        "transaction_hash": "0x7876491c0d58b178f455818e1b507db5b222f374c30b4b20a7b18d3456ae9eb5",
+        "recorded_on_chain": true,
+        "elapsed_seconds": 191.5,
+        "ai": [
+          "deterministic-template",
+          "Recommendation DISPUTE: 11 finding(s) \u2014 APPLICANT_MISMATCH; BENEFICIARY_MISMATCH; CURRENCY_MISMATCH; GOODS_DESCRIPTION_MISMATCH; INN-DUP-001; LC_REFERENCE_MISMA"
+        ],
+        "risk": [
+          "HIGH",
+          100.0
+        ],
+        "duplicate_invoice": "FLAGGED"
+      }
+    },
+    {
+      "check": "reused invoice cannot pass",
+      "passed": true,
+      "detail": [
+        "CURRENCY_MISMATCH",
+        "QUANTITY_OUTSIDE_TOLERANCE",
+        "GOODS_DESCRIPTION_MISMATCH",
+        "BENEFICIARY_MISMATCH",
+        "APPLICANT_MISMATCH",
+        "LC_REFERENCE_MISMATCH"
+      ]
+    },
+    {
+      "check": "indexer reports the same document hash under two LCs",
+      "passed": true,
+      "detail": 2
+    },
+    {
+      "check": "expiry before the expiry time rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "expired LC refunded escrow to importer",
+      "passed": true,
+      "detail": 133159780000
+    },
+    {
+      "check": "second expiry rejected (LIFE-016)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "indexer projections match chain",
+      "passed": true,
+      "detail": {
+        "TC2600002": "EXPIRED",
+        "TC2600019": "UNDER_REVIEW",
+        "TC2600003": "SETTLED",
+        "TC2600001": "SETTLED"
+      }
+    },
+    {
+      "check": "audit history preserves dispute and both reviews",
+      "passed": true,
+      "detail": [
+        "create",
+        "issue",
+        "advise",
+        "fund",
+        "submit_documents",
+        "attest_documents",
+        "begin_review",
+        "record_verification",
+        "dispute",
+        "submit_documents",
+        "attest_documents",
+        "begin_review",
+        "record_verification",
+        "approve",
+        "settle"
+      ]
+    },
+    {
+      "check": "both document versions indexed with CIDs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "v1 report retrieved from IPFS and hash-verified",
+      "passed": true,
+      "detail": "ipfs://bafkreiceryigolc4pqrsme5k4nn3nrqvqebr33rnm3aey3aeq3bmop43lm"
+    },
+    {
+      "check": "LC detail exposes escrow trail",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "scenarios": {
+    "happy_path": {
+      "lc_id": "TC2600001",
+      "verification": {
+        "lc_id": "TC2600001",
+        "submission_version": 1,
+        "recommended_decision": "APPROVE",
+        "onchain_outcome": "PASS",
+        "discrepancy_codes": [],
+        "report_hash": "815f74c4a5d93a203158fc230a2a65e4940a50fa9ed7c22026ea71a44cbd8542",
+        "report_uri": "ipfs://bafkreiebl52mjjozhiqdcwh4emfcuzpesqffb6u627bcajxkogsezpmfii",
+        "transaction_hash": "0x6b37baa8e0f65bcc2eb1cce81f1c8b19f4a60dee7e516975b62e2b3e017a1cfb",
+        "recorded_on_chain": true,
+        "elapsed_seconds": 82.4,
+        "ai": [
+          "llm",
+          "No rule findings detected for LC TC2600001"
+        ],
+        "risk": [
+          "LOW",
+          11.5
+        ],
+        "duplicate_invoice": "CLEAR"
+      },
+      "exporter_paid_units": 196949200000,
+      "importer_refunded_units": 9847460000
+    },
+    "dispute_correction": {
+      "lc_id": "TC2600003",
+      "v1": {
+        "lc_id": "TC2600003",
+        "submission_version": 1,
+        "recommended_decision": "DISPUTE",
+        "onchain_outcome": "FAIL",
+        "discrepancy_codes": [
+          "AMOUNT_EXCEEDS_TOLERANCE"
+        ],
+        "report_hash": "448e10672c5c7c232613aae35bb6c61581031dee2d66c04c6c0486c2c73f9b5b",
+        "report_uri": "ipfs://bafkreiceryigolc4pqrsme5k4nn3nrqvqebr33rnm3aey3aeq3bmop43lm",
+        "transaction_hash": "0x723276f065b96fde1a2186aa092b6a8df564a1ada6c19609b5850446aa9effb8",
+        "recorded_on_chain": true,
+        "elapsed_seconds": 57.6,
+        "ai": [
+          "llm",
+          "The LC presentation was disputed due to the commercial invoice amount exceeding the LC's tolerance limit."
+        ],
+        "risk": [
+          "MEDIUM",
+          30.5
+        ],
+        "duplicate_invoice": "CLEAR"
+      },
+      "dispute_assist": "RESUBMIT_CORRECTED_DOCUMENTS",
+      "v2": {
+        "lc_id": "TC2600003",
+        "submission_version": 2,
+        "recommended_decision": "APPROVE",
+        "onchain_outcome": "PASS",
+        "discrepancy_codes": [],
+        "report_hash": "453b5227b00e23ea9cdb7109ec65cad770964e778449ab66339d5a4bda547022",
+        "report_uri": "ipfs://bafkreicfhnjcpmaoepvjzw3rbhwglswxocle454ejgvwmm45ljf5uvdqei",
+        "transaction_hash": "0xf8335f07af075e52ad1ff574a20c9c108b2c25d700bf1d50adf3aa9a4653c4f4",
+        "recorded_on_chain": true,
+        "elapsed_seconds": 36.3,
+        "ai": [
+          "llm",
+          "No rule findings detected for LC TC2600003"
+        ],
+        "risk": [
+          "LOW",
+          10.5
+        ],
+        "duplicate_invoice": "CLEAR"
+      }
+    },
+    "duplicate_invoice": {
+      "lc_id": "TC2600019",
+      "verification": {
+        "lc_id": "TC2600019",
+        "submission_version": 1,
+        "recommended_decision": "DISPUTE",
+        "onchain_outcome": "FAIL",
+        "discrepancy_codes": [
+          "CURRENCY_MISMATCH",
+          "QUANTITY_OUTSIDE_TOLERANCE",
+          "GOODS_DESCRIPTION_MISMATCH",
+          "BENEFICIARY_MISMATCH",
+          "APPLICANT_MISMATCH",
+          "LC_REFERENCE_MISMATCH"
+        ],
+        "report_hash": "39aa74a349889c1808ec7cbcacf17f6562e791018dcafcc18f0f4bd061714f11",
+        "report_uri": "ipfs://bafkreibzvj2kgsmitqmar3d4xswpc73fmltzcamnzl6mddypjpigc4kpce",
+        "transaction_hash": "0x7876491c0d58b178f455818e1b507db5b222f374c30b4b20a7b18d3456ae9eb5",
+        "recorded_on_chain": true,
+        "elapsed_seconds": 191.5,
+        "ai": [
+          "deterministic-template",
+          "Recommendation DISPUTE: 11 finding(s) \u2014 APPLICANT_MISMATCH; BENEFICIARY_MISMATCH; CURRENCY_MISMATCH; GOODS_DESCRIPTION_MISMATCH; INN-DUP-001; LC_REFERENCE_MISMA"
+        ],
+        "risk": [
+          "HIGH",
+          100.0
+        ],
+        "duplicate_invoice": "FLAGGED"
+      }
+    },
+    "expiry": {
+      "lc_id": "TC2600002",
+      "refunded_units": 133159780000
+    }
+  },
+  "indexer": {
+    "states": {
+      "TC2600002": "EXPIRED",
+      "TC2600019": "UNDER_REVIEW",
+      "TC2600003": "SETTLED",
+      "TC2600001": "SETTLED"
+    },
+    "dispute_history": [
+      "create",
+      "issue",
+      "advise",
+      "fund",
+      "submit_documents",
+      "attest_documents",
+      "begin_review",
+      "record_verification",
+      "dispute",
+      "submit_documents",
+      "attest_documents",
+      "begin_review",
+      "record_verification",
+      "approve",
+      "settle"
+    ]
+  }
+}

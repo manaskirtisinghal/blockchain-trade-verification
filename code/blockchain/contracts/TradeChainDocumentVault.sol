@@ -195,7 +195,11 @@ contract TradeChainDocumentVault is Ownable {
         uint64 nowTs,
         TradeChainTypes.RecordVerificationParams calldata params
     ) external onlyController returns (uint32 activeVersion, bytes32 activeBundleHash) {
-        if (params.outcome == TradeChainTypes.VerificationOutcome.NONE) {
+        // A PASS must state the verified invoice claim, which later caps the bank's approval.
+        if (
+            params.outcome == TradeChainTypes.VerificationOutcome.NONE ||
+            (params.outcome == TradeChainTypes.VerificationOutcome.PASS && params.invoiceClaimUnits == 0)
+        ) {
             revert TradeChainErrors.InvalidVerificationOutcome();
         }
         if (params.aiConfidenceBps > MAX_BPS) {
@@ -401,6 +405,18 @@ contract TradeChainDocumentVault is Ownable {
             return TradeChainTypes.VerificationOutcome.NONE;
         }
         return _verifications[lcKey][latest].outcome;
+    }
+
+    /// @notice Active verification outcome plus the verified invoice claim, used to cap approvals.
+    function getActiveClaimByKey(
+        bytes32 lcKey
+    ) external view returns (TradeChainTypes.VerificationOutcome outcome, uint256 invoiceClaimUnits) {
+        uint32 latest = _latestVersion[lcKey];
+        if (latest == 0) {
+            return (TradeChainTypes.VerificationOutcome.NONE, 0);
+        }
+        TradeChainTypes.VerificationRecord storage rec = _verifications[lcKey][latest];
+        return (rec.outcome, rec.invoiceClaimUnits);
     }
 
     function getDisputeCountByKey(bytes32 lcKey) external view returns (uint32) {

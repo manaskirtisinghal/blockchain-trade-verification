@@ -1,0 +1,12 @@
+{
+  "case_id": "TRN-003-CORRECTED",
+  "description": "TRN-003 presentation with a corrected invoice (adjustment and total lowered by GBP 0.01).",
+  "synthetic_extension": true,
+  "base_case": "TRN-003",
+  "replaces": {
+    "TRN003-INV": {
+      "file_name": "commercial_invoice.pdf",
+      "sha256": "f0d1e1976da2760ee9f0ab57fb15c9b5a8f82b9d29c15a74d982296441bc31f9"
+    }
+  }
+}

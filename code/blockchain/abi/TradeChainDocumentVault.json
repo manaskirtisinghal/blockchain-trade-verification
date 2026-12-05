@@ -547,6 +547,30 @@
           "type": "bytes32"
         }
       ],
+      "name": "getActiveClaimByKey",
+      "outputs": [
+        {
+          "internalType": "enum TradeChainTypes.VerificationOutcome",
+          "name": "outcome",
+          "type": "uint8"
+        },
+        {
+          "internalType": "uint256",
+          "name": "invoiceClaimUnits",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "lcKey",
+          "type": "bytes32"
+        }
+      ],
       "name": "getActiveOutcomeByKey",
       "outputs": [
         {

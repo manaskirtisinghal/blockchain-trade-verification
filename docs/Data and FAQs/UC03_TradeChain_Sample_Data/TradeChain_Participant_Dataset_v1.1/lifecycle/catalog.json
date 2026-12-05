@@ -1,0 +1,82 @@
+[
+  {
+    "fixture_id": "LIFE-001",
+    "title": "Happy path with residual escrow refund",
+    "path": "fixtures/LIFE-001.json"
+  },
+  {
+    "fixture_id": "LIFE-002",
+    "title": "Dispute, consented amendment and new verification",
+    "path": "fixtures/LIFE-002.json"
+  },
+  {
+    "fixture_id": "LIFE-003",
+    "title": "Expiry returns funded escrow to importer",
+    "path": "fixtures/LIFE-003.json"
+  },
+  {
+    "fixture_id": "LIFE-004",
+    "title": "Underfunding is rejected",
+    "path": "fixtures/LIFE-004.json"
+  },
+  {
+    "fixture_id": "LIFE-005",
+    "title": "Exporter cannot issue an LC",
+    "path": "fixtures/LIFE-005.json"
+  },
+  {
+    "fixture_id": "LIFE-006",
+    "title": "Documents cannot be submitted before funding",
+    "path": "fixtures/LIFE-006.json"
+  },
+  {
+    "fixture_id": "LIFE-007",
+    "title": "Payment cannot settle before approval",
+    "path": "fixtures/LIFE-007.json"
+  },
+  {
+    "fixture_id": "LIFE-008",
+    "title": "Approval requires a recorded passing result",
+    "path": "fixtures/LIFE-008.json"
+  },
+  {
+    "fixture_id": "LIFE-009",
+    "title": "Review result blocks approval",
+    "path": "fixtures/LIFE-009.json"
+  },
+  {
+    "fixture_id": "LIFE-010",
+    "title": "Double settlement cannot release funds twice",
+    "path": "fixtures/LIFE-010.json"
+  },
+  {
+    "fixture_id": "LIFE-011",
+    "title": "Wrong payee is rejected",
+    "path": "fixtures/LIFE-011.json"
+  },
+  {
+    "fixture_id": "LIFE-012",
+    "title": "Expiry boundary is strict",
+    "path": "fixtures/LIFE-012.json"
+  },
+  {
+    "fixture_id": "LIFE-013",
+    "title": "Funding after expiry is rejected",
+    "path": "fixtures/LIFE-013.json"
+  },
+  {
+    "fixture_id": "LIFE-014",
+    "title": "Re-submission invalidates an old failing result",
+    "path": "fixtures/LIFE-014.json"
+  },
+  {
+    "fixture_id": "LIFE-015",
+    "title": "Amendment requires both trade parties' consent",
+    "path": "fixtures/LIFE-015.json"
+  },
+  {
+    "fixture_id": "LIFE-016",
+    "title": "Second expiry cannot refund twice",
+    "path": "fixtures/LIFE-016.json"
+  }
+]

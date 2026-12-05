@@ -1,0 +1,101 @@
+{
+  "case_id": "TRN-022",
+  "submission_date": "2026-03-08",
+  "lifecycle_state": "DOCUMENTS_SUBMITTED",
+  "lc": {
+    "lc_number": "TC2600022",
+    "issue_date": "2026-01-26",
+    "expiry_date": "2026-04-09",
+    "latest_shipment_date": "2026-03-12",
+    "presentation_days": 21,
+    "applicant": {
+      "name": "Desert Bloom Energy LLC",
+      "country": "Saudi Arabia"
+    },
+    "beneficiary": {
+      "name": "HelioNova Panels S.A.",
+      "country": "Portugal"
+    },
+    "issuing_bank": "Meridian Trade Bank N.A.",
+    "advising_bank": "Continental Commerce Bank plc",
+    "currency": "GBP",
+    "amount": 262240,
+    "amount_tolerance_pct": 5,
+    "quantity_tolerance_pct": 0,
+    "goods": {
+      "description": "Monocrystalline photovoltaic modules, 550 W",
+      "accepted_aliases": [
+        "550W mono PV modules"
+      ],
+      "hs_code": "854143",
+      "quantity": 2000,
+      "unit": "modules",
+      "unit_price": 131.12,
+      "country_of_origin": "Portugal"
+    },
+    "shipment": {
+      "port_of_loading": "Sines, Portugal",
+      "port_of_discharge": "Jeddah, Saudi Arabia",
+      "incoterm": "CFR",
+      "partial_shipments": "NOT_ALLOWED",
+      "transshipment": "ALLOWED"
+    },
+    "required_documents": [
+      {
+        "document_type": "commercial_invoice",
+        "minimum_count": 1
+      },
+      {
+        "document_type": "packing_list",
+        "minimum_count": 1
+      },
+      {
+        "document_type": "bill_of_lading",
+        "minimum_count": 1,
+        "minimum_originals": 3
+      },
+      {
+        "document_type": "certificate_of_origin",
+        "minimum_count": 1
+      }
+    ],
+    "special_conditions": [
+      "Documents must quote the LC number.",
+      "Data comparison must ignore casing and repeated whitespace."
+    ]
+  },
+  "documents": [
+    {
+      "document_id": "TRN022-INV",
+      "document_type": "commercial_invoice",
+      "file_name": "documents/commercial_invoice.pdf",
+      "mime_type": "application/pdf",
+      "sha256": "3079638343ef580d9497f0bf9a8f5ca9e2a4ab37e0b5825c27cf32817c703b00"
+    },
+    {
+      "document_id": "TRN022-PKL",
+      "document_type": "packing_list",
+      "file_name": "documents/packing_list.png",
+      "mime_type": "image/png",
+      "sha256": "9875563ccc6d3b5481458b1019617c32675f442566a8923215ad374fa66a1c4b",
+      "width_px": 1240,
+      "height_px": 1754
+    },
+    {
+      "document_id": "TRN022-BOL",
+      "document_type": "bill_of_lading",
+      "file_name": "documents/bill_of_lading.pdf",
+      "mime_type": "application/pdf",
+      "sha256": "1fe0fbf8214b9047d6c18723c4f0c6b2fde865dcd2c44f23dde3ec18503d98bb"
+    },
+    {
+      "document_id": "TRN022-COO",
+      "document_type": "certificate_of_origin",
+      "file_name": "documents/certificate_of_origin.png",
+      "mime_type": "image/png",
+      "sha256": "3f02d91d178daba9ee0160b35e2cc1114c321e5daacea8430d5f64e6a82125f1",
+      "width_px": 1240,
+      "height_px": 1754
+    }
+  ]
+}

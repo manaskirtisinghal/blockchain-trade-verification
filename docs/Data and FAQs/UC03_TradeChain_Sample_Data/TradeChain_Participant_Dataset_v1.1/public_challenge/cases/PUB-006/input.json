@@ -1,0 +1,101 @@
+{
+  "case_id": "PUB-006",
+  "submission_date": "2026-06-12",
+  "lifecycle_state": "DOCUMENTS_SUBMITTED",
+  "lc": {
+    "lc_number": "TC2600106",
+    "issue_date": "2026-04-20",
+    "expiry_date": "2026-07-14",
+    "latest_shipment_date": "2026-06-16",
+    "presentation_days": 21,
+    "applicant": {
+      "name": "Cedar Ridge Foods LLC",
+      "country": "United Arab Emirates"
+    },
+    "beneficiary": {
+      "name": "Mekong Harvest Co., Ltd.",
+      "country": "Vietnam"
+    },
+    "issuing_bank": "Meridian Trade Bank N.A.",
+    "advising_bank": "Continental Commerce Bank plc",
+    "currency": "GBP",
+    "amount": 427918.4,
+    "amount_tolerance_pct": 5,
+    "quantity_tolerance_pct": 0,
+    "goods": {
+      "description": "Food-grade jasmine rice, crop year 2026",
+      "accepted_aliases": [
+        "Jasmine rice CY2026"
+      ],
+      "hs_code": "100630",
+      "quantity": 520,
+      "unit": "metric tons",
+      "unit_price": 822.92,
+      "country_of_origin": "Vietnam"
+    },
+    "shipment": {
+      "port_of_loading": "Cat Lai, Vietnam",
+      "port_of_discharge": "Jebel Ali, United Arab Emirates",
+      "incoterm": "CFR",
+      "partial_shipments": "ALLOWED",
+      "transshipment": "ALLOWED"
+    },
+    "required_documents": [
+      {
+        "document_type": "commercial_invoice",
+        "minimum_count": 1
+      },
+      {
+        "document_type": "packing_list",
+        "minimum_count": 1
+      },
+      {
+        "document_type": "bill_of_lading",
+        "minimum_count": 1,
+        "minimum_originals": 3
+      },
+      {
+        "document_type": "certificate_of_origin",
+        "minimum_count": 1
+      }
+    ],
+    "special_conditions": [
+      "Documents must quote the LC number.",
+      "Data comparison must ignore casing and repeated whitespace."
+    ]
+  },
+  "documents": [
+    {
+      "document_id": "PUB006-INV",
+      "document_type": "commercial_invoice",
+      "file_name": "documents/commercial_invoice.pdf",
+      "mime_type": "application/pdf",
+      "sha256": "f66121ead7773044f99fa4bf0164f5d08947ecc4cb7a22ebb3a8dd203d172ad8"
+    },
+    {
+      "document_id": "PUB006-PKL",
+      "document_type": "packing_list",
+      "file_name": "documents/packing_list.png",
+      "mime_type": "image/png",
+      "sha256": "dd2d34c4aef197ae1708d2722879a435a68b3092e71b4e03623165343235982b",
+      "width_px": 1240,
+      "height_px": 1754
+    },
+    {
+      "document_id": "PUB006-BOL",
+      "document_type": "bill_of_lading",
+      "file_name": "documents/bill_of_lading.pdf",
+      "mime_type": "application/pdf",
+      "sha256": "d73a4e3debe503c1b2ed3c16007b2afa236d3aad68fbe5bee20d0ab7c9c109f8"
+    },
+    {
+      "document_id": "PUB006-COO",
+      "document_type": "certificate_of_origin",
+      "file_name": "documents/certificate_of_origin.png",
+      "mime_type": "image/png",
+      "sha256": "aee853e391871a4d825afa35ca44b26a24a846947c523dcedd4af5e9f3a9b177",
+      "width_px": 1240,
+      "height_px": 1754
+    }
+  ]
+}

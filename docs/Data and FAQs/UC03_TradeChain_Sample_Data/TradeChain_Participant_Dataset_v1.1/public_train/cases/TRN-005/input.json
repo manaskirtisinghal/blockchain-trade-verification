@@ -1,0 +1,99 @@
+{
+  "case_id": "TRN-005",
+  "submission_date": "2026-02-25",
+  "lifecycle_state": "DOCUMENTS_SUBMITTED",
+  "lc": {
+    "lc_number": "TC2600005",
+    "issue_date": "2026-01-09",
+    "expiry_date": "2026-03-24",
+    "latest_shipment_date": "2026-02-24",
+    "presentation_days": 21,
+    "applicant": {
+      "name": "MapleLine Infrastructure Inc.",
+      "country": "Canada"
+    },
+    "beneficiary": {
+      "name": "Baltic Cable Works OÜ",
+      "country": "Estonia"
+    },
+    "issuing_bank": "Meridian Trade Bank N.A.",
+    "advising_bank": "Continental Commerce Bank plc",
+    "currency": "EUR",
+    "amount": 1490820,
+    "amount_tolerance_pct": 2,
+    "quantity_tolerance_pct": 5,
+    "goods": {
+      "description": "XLPE insulated copper power cable, 11 kV",
+      "accepted_aliases": [
+        "11kV XLPE copper cable"
+      ],
+      "hs_code": "854460",
+      "quantity": 120,
+      "unit": "kilometres",
+      "unit_price": 12423.5,
+      "country_of_origin": "Estonia"
+    },
+    "shipment": {
+      "port_of_loading": "Muuga, Estonia",
+      "port_of_discharge": "Vancouver, Canada",
+      "incoterm": "CFR",
+      "partial_shipments": "NOT_ALLOWED",
+      "transshipment": "ALLOWED"
+    },
+    "required_documents": [
+      {
+        "document_type": "commercial_invoice",
+        "minimum_count": 1
+      },
+      {
+        "document_type": "packing_list",
+        "minimum_count": 1
+      },
+      {
+        "document_type": "bill_of_lading",
+        "minimum_count": 1,
+        "minimum_originals": 3
+      },
+      {
+        "document_type": "certificate_of_origin",
+        "minimum_count": 1
+      }
+    ],
+    "special_conditions": [
+      "Documents must quote the LC number.",
+      "Data comparison must ignore casing and repeated whitespace."
+    ]
+  },
+  "documents": [
+    {
+      "document_id": "TRN005-INV",
+      "document_type": "commercial_invoice",
+      "file_name": "documents/commercial_invoice.pdf",
+      "mime_type": "application/pdf",
+      "sha256": "e450a892f28baf8a3b7a5eb7e8a4ad059321c2ee1b36c3387f28cb2049be7a0a"
+    },
+    {
+      "document_id": "TRN005-PKL",
+      "document_type": "packing_list",
+      "file_name": "documents/packing_list.pdf",
+      "mime_type": "application/pdf",
+      "sha256": "c3e432aca01923ed0c225b71a4d90582a6c18c68ac3b1c0f255cb9930818af45"
+    },
+    {
+      "document_id": "TRN005-BOL",
+      "document_type": "bill_of_lading",
+      "file_name": "documents/bill_of_lading.pdf",
+      "mime_type": "application/pdf",
+      "sha256": "522a8f32929ee94a41779242b60505f21c1511aad3062570479f52fad29dae17"
+    },
+    {
+      "document_id": "TRN005-COO",
+      "document_type": "certificate_of_origin",
+      "file_name": "documents/certificate_of_origin.png",
+      "mime_type": "image/png",
+      "sha256": "f30641d261087b3349dd840737b52c6c9ac813da5627a0bbfeaf6cdeb0742f96",
+      "width_px": 1240,
+      "height_px": 1754
+    }
+  ]
+}

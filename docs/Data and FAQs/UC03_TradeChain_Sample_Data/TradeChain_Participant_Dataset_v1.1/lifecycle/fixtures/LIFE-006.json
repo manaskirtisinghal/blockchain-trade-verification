@@ -1,0 +1,51 @@
+{
+  "fixture_id": "LIFE-006",
+  "title": "Documents cannot be submitted before funding",
+  "initial_state": "DRAFT",
+  "lc_id": "LC-LIFECYCLE-001",
+  "currency_label": "USD",
+  "mock_token_decimals": 6,
+  "maximum_claim_units": "105000000000",
+  "expiry_timestamp": "2026-06-30T23:59:59Z",
+  "trace": [
+    {
+      "step": 1,
+      "action": {
+        "action": "issue",
+        "actor_role": "ISSUING_BANK",
+        "time": "2026-06-10T12:01:00Z"
+      },
+      "expected": {
+        "accepted": true,
+        "error_code": null,
+        "state": "ISSUED",
+        "escrow_units": "0",
+        "exporter_released_units": "0",
+        "importer_refunded_units": "0"
+      }
+    },
+    {
+      "step": 2,
+      "action": {
+        "action": "submit_documents",
+        "actor_role": "EXPORTER",
+        "time": "2026-06-10T12:02:00Z"
+      },
+      "expected": {
+        "accepted": false,
+        "error_code": "INVALID_STATE",
+        "state": "ISSUED",
+        "escrow_units": "0",
+        "exporter_released_units": "0",
+        "importer_refunded_units": "0"
+      }
+    }
+  ],
+  "expected_final": {
+    "state": "ISSUED",
+    "deposited_units": "0",
+    "escrow_units": "0",
+    "exporter_released_units": "0",
+    "importer_refunded_units": "0"
+  }
+}

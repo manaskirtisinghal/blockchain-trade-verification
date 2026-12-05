@@ -1,0 +1,101 @@
+{
+  "case_id": "PUB-003",
+  "submission_date": "2026-06-09",
+  "lifecycle_state": "DOCUMENTS_SUBMITTED",
+  "lc": {
+    "lc_number": "TC2600103",
+    "issue_date": "2026-04-17",
+    "expiry_date": "2026-07-08",
+    "latest_shipment_date": "2026-06-10",
+    "presentation_days": 21,
+    "applicant": {
+      "name": "Pacific Workshop Pty Ltd.",
+      "country": "Australia"
+    },
+    "beneficiary": {
+      "name": "HanRiver Tools Co., Ltd.",
+      "country": "South Korea"
+    },
+    "issuing_bank": "Meridian Trade Bank N.A.",
+    "advising_bank": "Continental Commerce Bank plc",
+    "currency": "USD",
+    "amount": 90192,
+    "amount_tolerance_pct": 5,
+    "quantity_tolerance_pct": 0,
+    "goods": {
+      "description": "Cordless brushless impact drivers, 18 V",
+      "accepted_aliases": [
+        "18V brushless impact drivers"
+      ],
+      "hs_code": "846729",
+      "quantity": 960,
+      "unit": "units",
+      "unit_price": 93.95,
+      "country_of_origin": "South Korea"
+    },
+    "shipment": {
+      "port_of_loading": "Busan, South Korea",
+      "port_of_discharge": "Melbourne, Australia",
+      "incoterm": "CFR",
+      "partial_shipments": "NOT_ALLOWED",
+      "transshipment": "ALLOWED"
+    },
+    "required_documents": [
+      {
+        "document_type": "commercial_invoice",
+        "minimum_count": 1
+      },
+      {
+        "document_type": "packing_list",
+        "minimum_count": 1
+      },
+      {
+        "document_type": "bill_of_lading",
+        "minimum_count": 1,
+        "minimum_originals": 3
+      },
+      {
+        "document_type": "certificate_of_origin",
+        "minimum_count": 1
+      }
+    ],
+    "special_conditions": [
+      "Documents must quote the LC number.",
+      "Data comparison must ignore casing and repeated whitespace."
+    ]
+  },
+  "documents": [
+    {
+      "document_id": "PUB003-INV",
+      "document_type": "commercial_invoice",
+      "file_name": "documents/commercial_invoice.pdf",
+      "mime_type": "application/pdf",
+      "sha256": "9ff95a83a9260cc5d86530b360b4bb0f70b315c758cf9414afba458b7e1f64dd"
+    },
+    {
+      "document_id": "PUB003-PKL",
+      "document_type": "packing_list",
+      "file_name": "documents/packing_list.png",
+      "mime_type": "image/png",
+      "sha256": "27163bd224bd3a772100152e3499ce038daf71594003f32c82058af26c770c89",
+      "width_px": 1240,
+      "height_px": 1754
+    },
+    {
+      "document_id": "PUB003-BOL",
+      "document_type": "bill_of_lading",
+      "file_name": "documents/bill_of_lading.pdf",
+      "mime_type": "application/pdf",
+      "sha256": "d397d39716f222b7067c239dbf69fafb61859e596f217e7a4ebb21a693aeeeb7"
+    },
+    {
+      "document_id": "PUB003-COO",
+      "document_type": "certificate_of_origin",
+      "file_name": "documents/certificate_of_origin.png",
+      "mime_type": "image/png",
+      "sha256": "db23efaed09c1af7e1e2cef461cbc505c79cf83e5248729a1fd694415670b894",
+      "width_px": 1240,
+      "height_px": 1754
+    }
+  ]
+}

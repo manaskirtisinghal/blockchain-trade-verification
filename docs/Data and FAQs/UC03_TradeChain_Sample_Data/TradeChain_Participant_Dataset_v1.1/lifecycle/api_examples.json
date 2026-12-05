@@ -1,0 +1,39 @@
+{
+  "illustrative_only": true,
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/lcs",
+      "response": {
+        "items": [
+          {
+            "lc_id": "LC-LIFECYCLE-001",
+            "state": "SETTLED"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/lcs/LC-LIFECYCLE-001",
+      "response": {
+        "lc_id": "LC-LIFECYCLE-001",
+        "state": "SETTLED",
+        "currency": "USD",
+        "exporter_released_units": "100000000000",
+        "importer_refunded_units": "5000000000"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/lcs/LC-LIFECYCLE-001/history",
+      "response_source": "indexer_events.jsonl"
+    },
+    {
+      "method": "GET",
+      "path": "/lcs/LC-LIFECYCLE-001/verification",
+      "response_source": "../sample_io/sample_output.json",
+      "note": "Use your own LC-to-document-case mapping. These example identifiers are independent."
+    }
+  ]
+}

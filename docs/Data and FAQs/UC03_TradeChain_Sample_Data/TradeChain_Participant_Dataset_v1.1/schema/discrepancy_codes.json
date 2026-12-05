@@ -1,0 +1,78 @@
+{
+  "AMOUNT_EXCEEDS_TOLERANCE": {
+    "field": "commercial_invoice.total_amount",
+    "severity": "MAJOR"
+  },
+  "CURRENCY_MISMATCH": {
+    "field": "commercial_invoice.currency",
+    "severity": "MAJOR"
+  },
+  "LATE_SHIPMENT": {
+    "field": "bill_of_lading.shipped_on_board_date",
+    "severity": "MAJOR"
+  },
+  "QUANTITY_OUTSIDE_TOLERANCE": {
+    "field": "commercial_invoice.quantity",
+    "severity": "MAJOR"
+  },
+  "GOODS_DESCRIPTION_MISMATCH": {
+    "field": "commercial_invoice.goods_description",
+    "severity": "MAJOR"
+  },
+  "PORT_OF_LOADING_MISMATCH": {
+    "field": "bill_of_lading.port_of_loading",
+    "severity": "MAJOR"
+  },
+  "PORT_OF_DISCHARGE_MISMATCH": {
+    "field": "bill_of_lading.port_of_discharge",
+    "severity": "MAJOR"
+  },
+  "MISSING_REQUIRED_DOCUMENT": {
+    "field": "documents",
+    "severity": "MAJOR"
+  },
+  "BENEFICIARY_MISMATCH": {
+    "field": "seller_or_shipper",
+    "severity": "MAJOR"
+  },
+  "APPLICANT_MISMATCH": {
+    "field": "buyer_or_consignee",
+    "severity": "MAJOR"
+  },
+  "INSUFFICIENT_BL_ORIGINALS": {
+    "field": "bill_of_lading.originals_issued",
+    "severity": "MAJOR"
+  },
+  "COUNTRY_OF_ORIGIN_MISMATCH": {
+    "field": "certificate_of_origin.country_of_origin",
+    "severity": "MAJOR"
+  },
+  "LATE_PRESENTATION": {
+    "field": "submission_date",
+    "severity": "MAJOR"
+  },
+  "LOW_DOCUMENT_QUALITY": {
+    "field": "document_quality",
+    "severity": "WARNING"
+  },
+  "DUPLICATE_DOCUMENT": {
+    "field": "document_id",
+    "severity": "WARNING"
+  },
+  "PRESENTED_AFTER_EXPIRY": {
+    "field": "submission_date",
+    "severity": "MAJOR"
+  },
+  "PARTIAL_SHIPMENT_NOT_ALLOWED": {
+    "field": "bill_of_lading.is_partial",
+    "severity": "MAJOR"
+  },
+  "LC_REFERENCE_MISMATCH": {
+    "field": "documents.lc_number",
+    "severity": "MAJOR"
+  },
+  "INVOICE_TOTAL_MISMATCH": {
+    "field": "commercial_invoice.total_amount",
+    "severity": "MAJOR"
+  }
+}

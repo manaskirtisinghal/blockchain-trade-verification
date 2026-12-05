@@ -1,0 +1,1238 @@
+{
+  "version": "1.1.0",
+  "seed": 20261125,
+  "synthetic_only": true,
+  "counts": {
+    "public_train": 30,
+    "public_challenge": 12,
+    "documents": 167,
+    "lifecycle_fixtures": 16
+  },
+  "files": [
+    {
+      "path": "How_To_Use_Data.md",
+      "bytes": 11064,
+      "sha256": "f7978a180f5649c571c5a426899cc342269a0499fb812af454deb09c334a9a3a"
+    },
+    {
+      "path": "Problem_Statement.md",
+      "bytes": 3743,
+      "sha256": "3657e197211d294f0a0ad622ab8be0975bfe5494e6242220106a3b0fe3318619"
+    },
+    {
+      "path": "README.md",
+      "bytes": 891,
+      "sha256": "9bef4f721eaf7d9e55875e88931cc8164a547a0fa926b586313f5e60c328d0ea"
+    },
+    {
+      "path": "edge_cases.md",
+      "bytes": 710,
+      "sha256": "0b8c40891ed681b8361c6f4b7ac535a9f057276324541c8a5b5048c54e7f2994"
+    },
+    {
+      "path": "lifecycle/actors.json",
+      "bytes": 1170,
+      "sha256": "e1041077d6722dae19592be9c8b8ce99730f4f328994680642cbbebcd24b08fd"
+    },
+    {
+      "path": "lifecycle/api_examples.json",
+      "bytes": 938,
+      "sha256": "45fb600a04a6ab7e1ee66e681ca257f2ae4d1db29d03f7b73e2ff890e291e8e9"
+    },
+    {
+      "path": "lifecycle/catalog.json",
+      "bytes": 2072,
+      "sha256": "c0bc97b3592e0c48c59d03149fcc5a739cc5caff52c8101ee328274f6a671d33"
+    },
+    {
+      "path": "lifecycle/fixtures/LIFE-001.json",
+      "bytes": 3419,
+      "sha256": "32e61c232baf4c875bdb19833c37c45853f5ad75f1ab9a6df3f7a0a87f9be1b3"
+    },
+    {
+      "path": "lifecycle/fixtures/LIFE-002.json",
+      "bytes": 5527,
+      "sha256": "2d6275eaad3fb39bac77caeed33fd67256c450e766c5b977b61e6f86eeaf54de"
+    },
+    {
+      "path": "lifecycle/fixtures/LIFE-003.json",
+      "bytes": 1690,
+      "sha256": "13da3dc523de75794cc2e22a6004cae833386937f6e838e48d7a5555c6991ba7"
+    },
+    {
+      "path": "lifecycle/fixtures/LIFE-004.json",
+      "bytes": 1721,
+      "sha256": "06bd5f4e8186298493871670701949c0baf2b61009681ca4db791e0361a8d1b7"
+    },
+    {
+      "path": "lifecycle/fixtures/LIFE-005.json",
+      "bytes": 853,
+      "sha256": "190bee127670387d5694995fcde45a015baa12a31d7dfbc5c4f8fe4cf578b3b0"
+    },
+    {
+      "path": "lifecycle/fixtures/LIFE-006.json",
+      "bytes": 1257,
+      "sha256": "81df756eaeb3900419e5eedd4a3d10fd25cd1324c514fec2e1d1ed99d7117222"
+    },
+    {
+      "path": "lifecycle/fixtures/LIFE-007.json",
+      "bytes": 2558,
+      "sha256": "e0a1443420e333b84e1a7354d5fd6894ee24dd80c6b3a894e2733d93f9c27d56"
+    },
+    {
+      "path": "lifecycle/fixtures/LIFE-008.json",
+      "bytes": 2579,
+      "sha256": "70642da98cab1653df7786b4910a45ad945bc5d10dc49173157c7ff4a0553ea7"
+    },
+    {
+      "path": "lifecycle/fixtures/LIFE-009.json",
+      "bytes": 2998,
+      "sha256": "36bce4c17f136cd5892cc640807fdb1722b8a641a22f75a5abfbea3d6507c4d0"
+    },
+    {
+      "path": "lifecycle/fixtures/LIFE-010.json",
+      "bytes": 3871,
+      "sha256": "e21e3e29a14500ab1268582fb6879a60eba3eb933f18c2d56b7893869c3b5da4"
+    },
+    {
+      "path": "lifecycle/fixtures/LIFE-011.json",
+      "bytes": 3407,
+      "sha256": "2798f1aef946453bb0838cb45ac80deab96af809e1391685764cbfa97c8c6007"
+    },
+    {
+      "path": "lifecycle/fixtures/LIFE-012.json",
+      "bytes": 2071,
+      "sha256": "2c1b8f43540543adfca08ac898019bd73c211d89ffd73ef4a21a616299cfcbca"
+    },
+    {
+      "path": "lifecycle/fixtures/LIFE-013.json",
+      "bytes": 1270,
+      "sha256": "3c82ac8962aca25ccc99a07dcb7431cc18bd08f5fcc768bc55be2baba2a91043"
+    },
+    {
+      "path": "lifecycle/fixtures/LIFE-014.json",
+      "bytes": 4218,
+      "sha256": "81f61bb4d326f01e0241daa0722720912c0075eb310990144b9966969a1e4352"
+    },
+    {
+      "path": "lifecycle/fixtures/LIFE-015.json",
+      "bytes": 2998,
+      "sha256": "726de0ea7c7f437e50772328945d9c0c1d597805ba9f8f2c3e84797ca2fe9770"
+    },
+    {
+      "path": "lifecycle/fixtures/LIFE-016.json",
+      "bytes": 2082,
+      "sha256": "182e0062d0d8ca36a42edc2079d65734dfdfe2bafde0e2ed249ae62385a7aaf2"
+    },
+    {
+      "path": "lifecycle/indexer_events.jsonl",
+      "bytes": 4137,
+      "sha256": "a997f965876c670fa6392b69f259e4402b37d6cd7d7323bc150dfd22e37f8262"
+    },
+    {
+      "path": "lifecycle/indexer_test_vectors.json",
+      "bytes": 12455,
+      "sha256": "93334fd2ba3c5a533f1589523a971e97f352ee9c24908f20fca9cb07f443c3ea"
+    },
+    {
+      "path": "public_challenge/cases/PUB-001/documents/bill_of_lading.pdf",
+      "bytes": 2197,
+      "sha256": "9ceca0b6b59e1b74e43547b1b7b17f257d4503287fd44c21040b9fb4a9411884"
+    },
+    {
+      "path": "public_challenge/cases/PUB-001/documents/certificate_of_origin.png",
+      "bytes": 116746,
+      "sha256": "15b9542674cae13ceee6dff50935efa5b481a22e07f1a89916a09d4763cf040b"
+    },
+    {
+      "path": "public_challenge/cases/PUB-001/documents/commercial_invoice.pdf",
+      "bytes": 2161,
+      "sha256": "0938f5a68ed149dad8fe01a90a96a48e44f1ab1287339841b1bba04fc48d6c47"
+    },
+    {
+      "path": "public_challenge/cases/PUB-001/documents/packing_list.pdf",
+      "bytes": 1918,
+      "sha256": "c0b6d15d492f3663613654b8c3bccb9b0eac7196ceac90db7c30fe7acd3ca0d5"
+    },
+    {
+      "path": "public_challenge/cases/PUB-001/input.json",
+      "bytes": 2901,
+      "sha256": "818b06879497c426c89a8acae6490df3295927d47e19773db544b853cc0a402a"
+    },
+    {
+      "path": "public_challenge/cases/PUB-002/documents/bill_of_lading.pdf",
+      "bytes": 2204,
+      "sha256": "6382a1009c4198c350e9f98478051779700cdcc0b1853d1b4932adc3901b466d"
+    },
+    {
+      "path": "public_challenge/cases/PUB-002/documents/certificate_of_origin.png",
+      "bytes": 117351,
+      "sha256": "48ff8ab9d387e5e229126168914ca3a40d62c9c0ef9d82aaca5294be4d693a7d"
+    },
+    {
+      "path": "public_challenge/cases/PUB-002/documents/commercial_invoice.pdf",
+      "bytes": 2173,
+      "sha256": "9a6e17764014b8874ca264460cc62f8876dc133229e56f2fdc3acd9bfbfdf874"
+    },
+    {
+      "path": "public_challenge/cases/PUB-002/documents/packing_list.pdf",
+      "bytes": 1924,
+      "sha256": "6770a61d9840a5bcffa150638a28c927e729016c3aede92564c7175902061234"
+    },
+    {
+      "path": "public_challenge/cases/PUB-002/input.json",
+      "bytes": 2910,
+      "sha256": "cc8ddb455009488ce1541d8b5e02713b44804a762aeb03510b8f4e65037839de"
+    },
+    {
+      "path": "public_challenge/cases/PUB-003/documents/bill_of_lading.pdf",
+      "bytes": 2193,
+      "sha256": "d397d39716f222b7067c239dbf69fafb61859e596f217e7a4ebb21a693aeeeb7"
+    },
+    {
+      "path": "public_challenge/cases/PUB-003/documents/certificate_of_origin.png",
+      "bytes": 116102,
+      "sha256": "db23efaed09c1af7e1e2cef461cbc505c79cf83e5248729a1fd694415670b894"
+    },
+    {
+      "path": "public_challenge/cases/PUB-003/documents/commercial_invoice.pdf",
+      "bytes": 2142,
+      "sha256": "9ff95a83a9260cc5d86530b360b4bb0f70b315c758cf9414afba458b7e1f64dd"
+    },
+    {
+      "path": "public_challenge/cases/PUB-003/documents/packing_list.png",
+      "bytes": 113101,
+      "sha256": "27163bd224bd3a772100152e3499ce038daf71594003f32c82058af26c770c89"
+    },
+    {
+      "path": "public_challenge/cases/PUB-003/input.json",
+      "bytes": 2961,
+      "sha256": "be0013fcebc40126f2cf3eba4e5644cf5bd62cb3e9efb4be4b7553a7fb919905"
+    },
+    {
+      "path": "public_challenge/cases/PUB-004/documents/bill_of_lading.pdf",
+      "bytes": 2207,
+      "sha256": "719005880ed51860ff1e20ad81e7c8b3bb3be3f4197ed16201caeb9abaacdf56"
+    },
+    {
+      "path": "public_challenge/cases/PUB-004/documents/certificate_of_origin.png",
+      "bytes": 117861,
+      "sha256": "1c611c97e572194e713f19c62de2b9f093941b71c7effa8de6a18690e4e8c476"
+    },
+    {
+      "path": "public_challenge/cases/PUB-004/documents/commercial_invoice.pdf",
+      "bytes": 2180,
+      "sha256": "7aafdc5ff9607b74d918a4839268c2003846f48748b866810e8ecb7773439330"
+    },
+    {
+      "path": "public_challenge/cases/PUB-004/documents/packing_list.pdf",
+      "bytes": 1930,
+      "sha256": "cabe2a3f6ace3e3c1705d5faec981f25faa5c18858df35aa255e7e2e2c3df67a"
+    },
+    {
+      "path": "public_challenge/cases/PUB-004/input.json",
+      "bytes": 2914,
+      "sha256": "8c7bb07154de7e5fafb9ccb3135e00dfbc86aa70a0e9c1d60dc9bdf79ce1adac"
+    },
+    {
+      "path": "public_challenge/cases/PUB-005/documents/bill_of_lading.pdf",
+      "bytes": 2221,
+      "sha256": "b022564dbca5ebf79c11d8614052f2c5039c866a9367fa37f78904992dd1d15e"
+    },
+    {
+      "path": "public_challenge/cases/PUB-005/documents/commercial_invoice.pdf",
+      "bytes": 2181,
+      "sha256": "55d39d86c1356babbdc24a4d951f44d64ad438174c6f8dfe4adc6f3985e1ce7d"
+    },
+    {
+      "path": "public_challenge/cases/PUB-005/documents/packing_list.pdf",
+      "bytes": 1937,
+      "sha256": "858612020484a29f25e5f7feb4d6520a268e7fe5ef95218d42729dd137d7299c"
+    },
+    {
+      "path": "public_challenge/cases/PUB-005/input.json",
+      "bytes": 2601,
+      "sha256": "06c6f6fd47e657449add2c2fc6042f7379d924601159c73565ce4e6c58ee5cc8"
+    },
+    {
+      "path": "public_challenge/cases/PUB-006/documents/bill_of_lading.pdf",
+      "bytes": 2214,
+      "sha256": "d73a4e3debe503c1b2ed3c16007b2afa236d3aad68fbe5bee20d0ab7c9c109f8"
+    },
+    {
+      "path": "public_challenge/cases/PUB-006/documents/certificate_of_origin.png",
+      "bytes": 117563,
+      "sha256": "aee853e391871a4d825afa35ca44b26a24a846947c523dcedd4af5e9f3a9b177"
+    },
+    {
+      "path": "public_challenge/cases/PUB-006/documents/commercial_invoice.pdf",
+      "bytes": 2165,
+      "sha256": "f66121ead7773044f99fa4bf0164f5d08947ecc4cb7a22ebb3a8dd203d172ad8"
+    },
+    {
+      "path": "public_challenge/cases/PUB-006/documents/packing_list.png",
+      "bytes": 115164,
+      "sha256": "dd2d34c4aef197ae1708d2722879a435a68b3092e71b4e03623165343235982b"
+    },
+    {
+      "path": "public_challenge/cases/PUB-006/input.json",
+      "bytes": 2966,
+      "sha256": "45a32cbcca631f5aab3e6d4a81f313c6a03f6de08c3464b0c79847dbeba07e69"
+    },
+    {
+      "path": "public_challenge/cases/PUB-007/documents/bill_of_lading.pdf",
+      "bytes": 2191,
+      "sha256": "de6bff59838f6b707e39c1e9b0904c047301fa7717a797f9d6e672f337d4913b"
+    },
+    {
+      "path": "public_challenge/cases/PUB-007/documents/certificate_of_origin.png",
+      "bytes": 116973,
+      "sha256": "18b047946165224b2e9d92a7236af1bbc97c29bc67bcfa871d14f2eff072d6d3"
+    },
+    {
+      "path": "public_challenge/cases/PUB-007/documents/commercial_invoice.pdf",
+      "bytes": 2151,
+      "sha256": "0e8cd47cad50b44b1a8f3c71b0be6ce897c85d7614ec665517259de8ea70aa8d"
+    },
+    {
+      "path": "public_challenge/cases/PUB-007/documents/packing_list.pdf",
+      "bytes": 1911,
+      "sha256": "7fca8534aeeae85d26400e8d711e160ea532f993082979cde2e6c7b5bdcae11f"
+    },
+    {
+      "path": "public_challenge/cases/PUB-007/input.json",
+      "bytes": 2902,
+      "sha256": "0215bccccff03747b2d4d37e0e9b1a4429b56b17abf0e85aa272f5889fc9b2b2"
+    },
+    {
+      "path": "public_challenge/cases/PUB-008/documents/bill_of_lading.pdf",
+      "bytes": 2195,
+      "sha256": "e6be5d589f578620444985a287f5eb30979525fafd0086912be26a7f08287aa1"
+    },
+    {
+      "path": "public_challenge/cases/PUB-008/documents/certificate_of_origin.png",
+      "bytes": 117145,
+      "sha256": "2a580683396edbb6e7e993e2c0c340756485bdbffe1ff1cfc4f831b96b7a3bfe"
+    },
+    {
+      "path": "public_challenge/cases/PUB-008/documents/commercial_invoice.pdf",
+      "bytes": 2179,
+      "sha256": "5af99d805635343cb9be9c4f4fe034c0455774e2576f209103676c3f4b019514"
+    },
+    {
+      "path": "public_challenge/cases/PUB-008/documents/packing_list.pdf",
+      "bytes": 1929,
+      "sha256": "e463986fa14b7b5c6672de9c7a96a3b3e76237c28386efe9528e38accf4fdcd9"
+    },
+    {
+      "path": "public_challenge/cases/PUB-008/input.json",
+      "bytes": 2905,
+      "sha256": "48534001c25b76151565b1446a654a0ce079344bc24497563d6717d2914ad176"
+    },
+    {
+      "path": "public_challenge/cases/PUB-009/documents/bill_of_lading.pdf",
+      "bytes": 2195,
+      "sha256": "04208b68e47198025c6a0ed1ac768fade13d75b9b19802bc5def560321779c2c"
+    },
+    {
+      "path": "public_challenge/cases/PUB-009/documents/certificate_of_origin.png",
+      "bytes": 117260,
+      "sha256": "3dc411eb63d96dbc982d91467402fd1d05849c6dfe1954d19c0f629b0288ef35"
+    },
+    {
+      "path": "public_challenge/cases/PUB-009/documents/commercial_invoice.pdf",
+      "bytes": 2165,
+      "sha256": "3f686d8948c500f6d2d4d32886ed21d92d2cd5e4a193b6513ac421d8af6c2d2c"
+    },
+    {
+      "path": "public_challenge/cases/PUB-009/documents/packing_list.png",
+      "bytes": 113938,
+      "sha256": "bcdb76e6aa4883fd3df186d1952777ae94d86f2f109d5818b50d3f4b3e8db4b3"
+    },
+    {
+      "path": "public_challenge/cases/PUB-009/input.json",
+      "bytes": 2947,
+      "sha256": "1a031cb2b352afe34c2243d67c19213bd3cf720207d0f0aa4917eb8a8f8ec225"
+    },
+    {
+      "path": "public_challenge/cases/PUB-010/documents/bill_of_lading.pdf",
+      "bytes": 2205,
+      "sha256": "f61ea6a1581aeeb323bad80643eb5f5a60fcdee2d8044602c04395f04ec7c428"
+    },
+    {
+      "path": "public_challenge/cases/PUB-010/documents/certificate_of_origin.png",
+      "bytes": 117111,
+      "sha256": "51d79c62af0374ea4b127c12f662b4473293d04c15522cb134b9d1afdf1b0033"
+    },
+    {
+      "path": "public_challenge/cases/PUB-010/documents/commercial_invoice.jpg",
+      "bytes": 14526,
+      "sha256": "5d8700db66bb40d6bc1b57885e74dca5f9b05064da580cd537619c95b7b41426"
+    },
+    {
+      "path": "public_challenge/cases/PUB-010/documents/packing_list.pdf",
+      "bytes": 1927,
+      "sha256": "bc858bcd7592cbf49e50fda7a9408c97bbb710bc815cf16d2ca650c44b38851c"
+    },
+    {
+      "path": "public_challenge/cases/PUB-010/input.json",
+      "bytes": 2952,
+      "sha256": "5763f5db18dd25f8bea650fffef8d033e6262935c9268ef981489e04f38c4af8"
+    },
+    {
+      "path": "public_challenge/cases/PUB-011/documents/bill_of_lading.pdf",
+      "bytes": 2204,
+      "sha256": "a42fc80fe05dfd2f7a27cad7ed42374d28342b515756bcef8c7e413048ec9d8e"
+    },
+    {
+      "path": "public_challenge/cases/PUB-011/documents/certificate_of_origin.png",
+      "bytes": 116011,
+      "sha256": "1984a00350cbe56fda1d1325e791f7a7102f45303b14505a159da60eb99af9bf"
+    },
+    {
+      "path": "public_challenge/cases/PUB-011/documents/commercial_invoice.pdf",
+      "bytes": 2150,
+      "sha256": "65a94c8bd1ccf2c9372b0320304a052ced5a0c583c9f69ab2b467adb6a8d66e1"
+    },
+    {
+      "path": "public_challenge/cases/PUB-011/documents/packing_list.pdf",
+      "bytes": 1917,
+      "sha256": "de1edfc89ffc0ffc5048ecfbf85db781ef9ac849c2ccbf84633d5fa348b3eae5"
+    },
+    {
+      "path": "public_challenge/cases/PUB-011/input.json",
+      "bytes": 2913,
+      "sha256": "ba0b0854b4b9c55a71df2b3208bae4ec590f622ca26dbe3b98f67c4f55e2cfb3"
+    },
+    {
+      "path": "public_challenge/cases/PUB-012/documents/bill_of_lading.pdf",
+      "bytes": 2210,
+      "sha256": "7cf797d1e25a71b1343a6e488420f6c3a0b1fd2d09ccae9eedcc0e8a66c99fa6"
+    },
+    {
+      "path": "public_challenge/cases/PUB-012/documents/certificate_of_origin.png",
+      "bytes": 117791,
+      "sha256": "08d7960ae7c25baefa5ddbe04431d91ffd24daf71c87b430aafa5a556e8877b3"
+    },
+    {
+      "path": "public_challenge/cases/PUB-012/documents/commercial_invoice.pdf",
+      "bytes": 2175,
+      "sha256": "b46b23861c9a2aeb5e341cc5421d57f2c0a0fd5e462bb7b2962adebd6e44ab37"
+    },
+    {
+      "path": "public_challenge/cases/PUB-012/documents/packing_list.png",
+      "bytes": 114737,
+      "sha256": "2b22ee09d2d15601b07b4b551864244d410b6ab89c113e716bf2b5cf60e64b19"
+    },
+    {
+      "path": "public_challenge/cases/PUB-012/input.json",
+      "bytes": 2952,
+      "sha256": "d528d9dbd97680e6ec49f4c9d6c76a3124cb2c72f679e69c5fc7b5ccf5e5af77"
+    },
+    {
+      "path": "public_challenge/catalog.json",
+      "bytes": 2176,
+      "sha256": "71185a8f169d88a3afb4edcb94685d1a58ac54319c4a1b11fc686b079562e95e"
+    },
+    {
+      "path": "public_train/cases/TRN-001/documents/bill_of_lading.pdf",
+      "bytes": 2222,
+      "sha256": "c0657fc8f5a0ab193529049ec3ff54dade38b9e0928aaf716aeffb3d931456fa"
+    },
+    {
+      "path": "public_train/cases/TRN-001/documents/certificate_of_origin.png",
+      "bytes": 117384,
+      "sha256": "a4e8de9f8fd7d799fbcc91593c2897264b026d808a6c5427c35ab0fb6c4d2e20"
+    },
+    {
+      "path": "public_train/cases/TRN-001/documents/commercial_invoice.pdf",
+      "bytes": 2180,
+      "sha256": "d7baf3ecf8776469737ab33c4dd3cc2678c043a1eedb069ca6e06c03f5f942ed"
+    },
+    {
+      "path": "public_train/cases/TRN-001/documents/packing_list.png",
+      "bytes": 113883,
+      "sha256": "3750e97ce318330e7563e7e465173dfaa295c7a48d667905f9436096f94f5bdd"
+    },
+    {
+      "path": "public_train/cases/TRN-001/input.json",
+      "bytes": 2958,
+      "sha256": "7e01c4b3b7c2e1705f7be8c35de4bec616fc40225deec2cc3d4493e0ae939d8e"
+    },
+    {
+      "path": "public_train/cases/TRN-002/documents/bill_of_lading.pdf",
+      "bytes": 2211,
+      "sha256": "a5dad7a5d3908756ea15d90ec4a5c33c80aa110effb017d6601257c0b77b5ac9"
+    },
+    {
+      "path": "public_train/cases/TRN-002/documents/certificate_of_origin.png",
+      "bytes": 117246,
+      "sha256": "8d406c30381a4b833529408ab5ffdbb1aaf359965f6d3b959175a2efd06234dc"
+    },
+    {
+      "path": "public_train/cases/TRN-002/documents/commercial_invoice.pdf",
+      "bytes": 2170,
+      "sha256": "740c3bca6dd4abe3e1aaf048aa98f2d900abf2ff8618db2767dd9a34dbfbeb74"
+    },
+    {
+      "path": "public_train/cases/TRN-002/documents/packing_list.pdf",
+      "bytes": 1909,
+      "sha256": "4bcc72fc8c8733429fcf46f5e49a720f074ef99dec3ab65005db2bed865c6c64"
+    },
+    {
+      "path": "public_train/cases/TRN-002/input.json",
+      "bytes": 2927,
+      "sha256": "164c51764a3bab355d2d0fc9747bbefb21179d514aa1eb23cef34c363de34213"
+    },
+    {
+      "path": "public_train/cases/TRN-003/documents/bill_of_lading.pdf",
+      "bytes": 2193,
+      "sha256": "aeab5f0ca685c453384b1fb401129618f2cbbc88f7d30cfdcf1ebe7146f90558"
+    },
+    {
+      "path": "public_train/cases/TRN-003/documents/certificate_of_origin.png",
+      "bytes": 117293,
+      "sha256": "99a27e1b01b385f82224f04524e09434daa0dc9ee9ceb5c53ec45754e29e7f08"
+    },
+    {
+      "path": "public_train/cases/TRN-003/documents/commercial_invoice.pdf",
+      "bytes": 2163,
+      "sha256": "09aad31aad1363c3cb33018bccbc383f1a946506be0679584c18914a0d7ab13b"
+    },
+    {
+      "path": "public_train/cases/TRN-003/documents/packing_list.pdf",
+      "bytes": 1915,
+      "sha256": "66e867b0a15eb03030c362e4f895df1fba767c8013a10516de9d24c0fecfdfc0"
+    },
+    {
+      "path": "public_train/cases/TRN-003/input.json",
+      "bytes": 2904,
+      "sha256": "edd5968d11e4dba328624506cd50764ddda4c6cc630c7b9017781f92ae1e5092"
+    },
+    {
+      "path": "public_train/cases/TRN-004/documents/bill_of_lading.pdf",
+      "bytes": 2198,
+      "sha256": "3e76475678f0580ef39d3d47ebaa4db677a333a1039d4e826c7991a79ee79e85"
+    },
+    {
+      "path": "public_train/cases/TRN-004/documents/certificate_of_origin.png",
+      "bytes": 117125,
+      "sha256": "29d7c0963ac02405efe5be0aac284f5c355e05b8632495c9ce79a2680d60a6b3"
+    },
+    {
+      "path": "public_train/cases/TRN-004/documents/commercial_invoice.pdf",
+      "bytes": 2165,
+      "sha256": "de7e0d41e4c9ccb0569d6fc0581fe2130864e070266d6bee491fc89f2bed1b10"
+    },
+    {
+      "path": "public_train/cases/TRN-004/documents/packing_list.png",
+      "bytes": 115021,
+      "sha256": "e8cab6c00006567f013a9a4ec17f7268971a3d8e85214f0df9b4f1d03bb2fdbe"
+    },
+    {
+      "path": "public_train/cases/TRN-004/input.json",
+      "bytes": 2951,
+      "sha256": "8871a8ab849ae6c4f12ef07eb05cc22cdcdcf3696a76b4f2a81e3c5cf4c6c0bc"
+    },
+    {
+      "path": "public_train/cases/TRN-005/documents/bill_of_lading.pdf",
+      "bytes": 2203,
+      "sha256": "522a8f32929ee94a41779242b60505f21c1511aad3062570479f52fad29dae17"
+    },
+    {
+      "path": "public_train/cases/TRN-005/documents/certificate_of_origin.png",
+      "bytes": 117192,
+      "sha256": "f30641d261087b3349dd840737b52c6c9ac813da5627a0bbfeaf6cdeb0742f96"
+    },
+    {
+      "path": "public_train/cases/TRN-005/documents/commercial_invoice.pdf",
+      "bytes": 2161,
+      "sha256": "e450a892f28baf8a3b7a5eb7e8a4ad059321c2ee1b36c3387f28cb2049be7a0a"
+    },
+    {
+      "path": "public_train/cases/TRN-005/documents/packing_list.pdf",
+      "bytes": 1917,
+      "sha256": "c3e432aca01923ed0c225b71a4d90582a6c18c68ac3b1c0f255cb9930818af45"
+    },
+    {
+      "path": "public_train/cases/TRN-005/input.json",
+      "bytes": 2906,
+      "sha256": "a2a57eed7bff691fdcd2af43e4b599cf3e0d7c7e728472490b780442364d050c"
+    },
+    {
+      "path": "public_train/cases/TRN-006/documents/bill_of_lading.pdf",
+      "bytes": 2209,
+      "sha256": "d5821da758686b4a5a27c77fc2f878aae5f0cf91810c0cac213ed6effdc61f41"
+    },
+    {
+      "path": "public_train/cases/TRN-006/documents/certificate_of_origin.png",
+      "bytes": 117607,
+      "sha256": "887734587a9e7aaf71ca65acfce4a462f635f20e6ff67e115cae73ad7abc7d23"
+    },
+    {
+      "path": "public_train/cases/TRN-006/documents/commercial_invoice.pdf",
+      "bytes": 2157,
+      "sha256": "08073f9de420f00f6ebd6aca15b55c71782b954a17fc30cda889842251b1bcc4"
+    },
+    {
+      "path": "public_train/cases/TRN-006/documents/packing_list.pdf",
+      "bytes": 1913,
+      "sha256": "49b81c785da14a53069d64aa4618df3124bc1ec5c94c2c7220eff1344f3f70c8"
+    },
+    {
+      "path": "public_train/cases/TRN-006/input.json",
+      "bytes": 2902,
+      "sha256": "4a39a822e981993d420635407b9f57ee65f693200fddbab337c5e38ad2224288"
+    },
+    {
+      "path": "public_train/cases/TRN-007/documents/bill_of_lading.pdf",
+      "bytes": 2195,
+      "sha256": "15ee385a4caa409e80ba8e756ff811a0daffc387df4c82736ea0d185cde95592"
+    },
+    {
+      "path": "public_train/cases/TRN-007/documents/certificate_of_origin.png",
+      "bytes": 115748,
+      "sha256": "c8d7518efdd37b19b7ffe1634ce3f42ad7267758967592d2a7727fe3d57711ed"
+    },
+    {
+      "path": "public_train/cases/TRN-007/documents/commercial_invoice.pdf",
+      "bytes": 2146,
+      "sha256": "dd4ef199eeb3f75dbf6bcf32f0955bd946a3bb1cc4991806bbe3414643f7d945"
+    },
+    {
+      "path": "public_train/cases/TRN-007/documents/packing_list.png",
+      "bytes": 112590,
+      "sha256": "e304f867aedce329052c2c513816c1ba365a9d4da20a2c6edbce460e6b2871e9"
+    },
+    {
+      "path": "public_train/cases/TRN-007/input.json",
+      "bytes": 2965,
+      "sha256": "6dd869049b69ab89a53abc6411e31a381a9bba6c8ae50d581b00c8b68db4d0cb"
+    },
+    {
+      "path": "public_train/cases/TRN-008/documents/bill_of_lading.pdf",
+      "bytes": 2209,
+      "sha256": "dee27cbb3025dcfbe677a4d3625b58ece5b7d747ef8c3b39a8018f4d86875c5f"
+    },
+    {
+      "path": "public_train/cases/TRN-008/documents/certificate_of_origin.png",
+      "bytes": 118149,
+      "sha256": "c4b82abb57c9a65fd4ec0b1e588b1a75db2f9fd2f7a34cbe10ef66f1a9adcef3"
+    },
+    {
+      "path": "public_train/cases/TRN-008/documents/commercial_invoice.pdf",
+      "bytes": 2186,
+      "sha256": "8011291df1b9b32938fd4033bfdc83793c8686664e5d33d679247a5c9f6bc78d"
+    },
+    {
+      "path": "public_train/cases/TRN-008/documents/packing_list.pdf",
+      "bytes": 1924,
+      "sha256": "61f1e09c99e7df470b216fca008820bc5e8c61c06775a91ce60e8aec6e46d425"
+    },
+    {
+      "path": "public_train/cases/TRN-008/input.json",
+      "bytes": 2913,
+      "sha256": "295d99e66990969969b75c4a7d3624958ccef94b4ec66c6fffb3746f549a39d7"
+    },
+    {
+      "path": "public_train/cases/TRN-009/documents/bill_of_lading.pdf",
+      "bytes": 2223,
+      "sha256": "1e331d6cdc6eaca3db9a75b62eb9f1c7181767709b3641ca716b091b25dec5a8"
+    },
+    {
+      "path": "public_train/cases/TRN-009/documents/certificate_of_origin.png",
+      "bytes": 117906,
+      "sha256": "6fe93b5d0dd1966e9470715d02aaa5f45c634fb9c23a9cb783bb7592db594377"
+    },
+    {
+      "path": "public_train/cases/TRN-009/documents/commercial_invoice.pdf",
+      "bytes": 2173,
+      "sha256": "fb72b1662d6e61444b2bc3a39697b2704857459d54e17bb4b712e787fc67c790"
+    },
+    {
+      "path": "public_train/cases/TRN-009/documents/packing_list.pdf",
+      "bytes": 1930,
+      "sha256": "4dff1eeea1aa1531e106a5f9f515f6527157ba4249c3e616e36f9ba4e8fcda27"
+    },
+    {
+      "path": "public_train/cases/TRN-009/input.json",
+      "bytes": 2917,
+      "sha256": "de890a5b53c614b93a3cc27f974495a2b52727351bcf493f11d726611a6b9955"
+    },
+    {
+      "path": "public_train/cases/TRN-010/documents/bill_of_lading.pdf",
+      "bytes": 2209,
+      "sha256": "2c400b39160cdfef19e3f0233e712ea2a5c0699c3ed30456483aa148276d62be"
+    },
+    {
+      "path": "public_train/cases/TRN-010/documents/certificate_of_origin.png",
+      "bytes": 117441,
+      "sha256": "8967ebe398e03ce6f8f4a1ddaf86925da50b4ae72e401090804d892c036d362b"
+    },
+    {
+      "path": "public_train/cases/TRN-010/documents/commercial_invoice.pdf",
+      "bytes": 2157,
+      "sha256": "d42822266ffc3892211c8fc9ae53dea03e86f5898ff988b6cb3a06c9bc85a0f8"
+    },
+    {
+      "path": "public_train/cases/TRN-010/documents/packing_list.png",
+      "bytes": 114743,
+      "sha256": "e176d9a78794957e66ee6a5bf97f10b25e42df73755c4eb2d4eabc81fe9f374a"
+    },
+    {
+      "path": "public_train/cases/TRN-010/input.json",
+      "bytes": 2968,
+      "sha256": "eff8d83cee8f87b3f85645f142157cd95b203cdc8b3f94c4bc9cef0e2a1f69ae"
+    },
+    {
+      "path": "public_train/cases/TRN-011/documents/bill_of_lading.pdf",
+      "bytes": 2197,
+      "sha256": "64a37846c08d3dfaedd8120a174ba5192f03f423f9d809700edae3b6d4ca86e0"
+    },
+    {
+      "path": "public_train/cases/TRN-011/documents/certificate_of_origin.png",
+      "bytes": 116603,
+      "sha256": "5ff7359ae21ec722e56c06907e99ca7f6b5d896fd917fc9cb06bc20093b758ae"
+    },
+    {
+      "path": "public_train/cases/TRN-011/documents/commercial_invoice.pdf",
+      "bytes": 2170,
+      "sha256": "755d98b71581d2cac8113035ee53bdeed30e219d610416f63352a76590309af3"
+    },
+    {
+      "path": "public_train/cases/TRN-011/documents/packing_list.pdf",
+      "bytes": 1917,
+      "sha256": "9493d041177d087507457b32afbda59d89480177890258586820c4e61c8be0fa"
+    },
+    {
+      "path": "public_train/cases/TRN-011/input.json",
+      "bytes": 2899,
+      "sha256": "a9ce167f74542240efb205ad5ffa249d3c29e1a95f3c64f8d35898dee5c3a055"
+    },
+    {
+      "path": "public_train/cases/TRN-012/documents/bill_of_lading.pdf",
+      "bytes": 2201,
+      "sha256": "dd76cae90caec0171ec48f234831e94aa85eaa2243e755160f6de68240ded6a8"
+    },
+    {
+      "path": "public_train/cases/TRN-012/documents/certificate_of_origin.png",
+      "bytes": 116768,
+      "sha256": "d8ac847a8ed63ed2fdb9cebf2ae67ba1bdcad799eae89194e3722c104d7ecbd1"
+    },
+    {
+      "path": "public_train/cases/TRN-012/documents/commercial_invoice.pdf",
+      "bytes": 2172,
+      "sha256": "cf42bcfb147e92456cc91e4c3893e78cb7dedba6ac7a059c475fb29acc596867"
+    },
+    {
+      "path": "public_train/cases/TRN-012/documents/packing_list.pdf",
+      "bytes": 1921,
+      "sha256": "ca1d394524493b4a1eceadfde98c3a273d4f70ae1e06909547263ab9b480613f"
+    },
+    {
+      "path": "public_train/cases/TRN-012/input.json",
+      "bytes": 2909,
+      "sha256": "e459afeef6c21583534f5ed192f42adc086b5fb7aeda3ee03b411e7e9bade9b3"
+    },
+    {
+      "path": "public_train/cases/TRN-013/documents/bill_of_lading.pdf",
+      "bytes": 2198,
+      "sha256": "f847383de6ee86caa2af0f2a29bc9fff5649ad09c33efc7f1a04490f9f7e8a9a"
+    },
+    {
+      "path": "public_train/cases/TRN-013/documents/certificate_of_origin.png",
+      "bytes": 116728,
+      "sha256": "fb013aecf6cd0dd309e221ba4f424e05e3796419be73a9115b02183c98812cc5"
+    },
+    {
+      "path": "public_train/cases/TRN-013/documents/commercial_invoice.pdf",
+      "bytes": 2168,
+      "sha256": "6869fb988b1d5424337d2999483e1a7f64b405dbcc55c1ab917e3c9cb3211e39"
+    },
+    {
+      "path": "public_train/cases/TRN-013/documents/packing_list.png",
+      "bytes": 113546,
+      "sha256": "641f2327814d442c3e2dc2086a183bec1d2fd38ae68c3608a0963f6390b18e8c"
+    },
+    {
+      "path": "public_train/cases/TRN-013/input.json",
+      "bytes": 2946,
+      "sha256": "dc7ae32e2b03a5e210dfb5f24d53fe6c760e21062c661fcd8a711bd0013760c5"
+    },
+    {
+      "path": "public_train/cases/TRN-014/documents/bill_of_lading.pdf",
+      "bytes": 2203,
+      "sha256": "f63e2c82c14ea6590c3ebb770bf54cee2663ee260b099878acf010a6f705b2b1"
+    },
+    {
+      "path": "public_train/cases/TRN-014/documents/certificate_of_origin.png",
+      "bytes": 116767,
+      "sha256": "b75f2fd8e99284e329dd97c4acd6e6f74328e0521275be3468c4fbcb3bb6ed97"
+    },
+    {
+      "path": "public_train/cases/TRN-014/documents/commercial_invoice.pdf",
+      "bytes": 2165,
+      "sha256": "22072d7c308d5256d70102aebb48f4e0ab7016caa475971e699aaef49a5fcd17"
+    },
+    {
+      "path": "public_train/cases/TRN-014/documents/packing_list.pdf",
+      "bytes": 1917,
+      "sha256": "561be43919625ad736cd73b802e01ea259e85e20dc0dc1233e09c7dc71e926a8"
+    },
+    {
+      "path": "public_train/cases/TRN-014/input.json",
+      "bytes": 2910,
+      "sha256": "576d446aee4879d03b36c511c0cb376617790bfaafc47ac30536e098b615e7c4"
+    },
+    {
+      "path": "public_train/cases/TRN-015/documents/bill_of_lading.pdf",
+      "bytes": 2202,
+      "sha256": "a67aa553bdcb0676f9016a0511e2b0bc6cbc026ab6a55512367d2c3b41c6d99b"
+    },
+    {
+      "path": "public_train/cases/TRN-015/documents/certificate_of_origin.png",
+      "bytes": 116403,
+      "sha256": "d6ad02779b61079d352f3c0e4e57629aea856bc5f0ac51e1662623ed1fc22d60"
+    },
+    {
+      "path": "public_train/cases/TRN-015/documents/commercial_invoice.pdf",
+      "bytes": 2153,
+      "sha256": "4b2a5aa7d9e3fb3be279b269ba08458288d760b4ea595bab4c3f48edb15d98f6"
+    },
+    {
+      "path": "public_train/cases/TRN-015/documents/packing_list.pdf",
+      "bytes": 1918,
+      "sha256": "32433faa56ad2670ffcef4e182936c5a171b04c5110eca951c15c6fa8de2d3fd"
+    },
+    {
+      "path": "public_train/cases/TRN-015/input.json",
+      "bytes": 2918,
+      "sha256": "4f4f94ba6cbe3bb35e379953772c72e1599d4ef9f35c3a30f2eebaa6cc018865"
+    },
+    {
+      "path": "public_train/cases/TRN-016/documents/bill_of_lading.pdf",
+      "bytes": 2210,
+      "sha256": "e11de06adc102bf0ac5fca51946cf2161ee8125786cf0a71253923e2c6716e66"
+    },
+    {
+      "path": "public_train/cases/TRN-016/documents/commercial_invoice.pdf",
+      "bytes": 2178,
+      "sha256": "85a6901f0b7f2c7614353c55d633033f0de4cb24739c51d8e836f918654e30a9"
+    },
+    {
+      "path": "public_train/cases/TRN-016/documents/packing_list.png",
+      "bytes": 115374,
+      "sha256": "9ef73d82665c898800510d81697539bd7a045e454274dff0cf9ef886bfd3b28f"
+    },
+    {
+      "path": "public_train/cases/TRN-016/input.json",
+      "bytes": 2632,
+      "sha256": "4b33bf9ad4e77df3fec47d9a3f5908146937473900aa0ddeab4fe8fe4376130a"
+    },
+    {
+      "path": "public_train/cases/TRN-017/documents/bill_of_lading.pdf",
+      "bytes": 2224,
+      "sha256": "c65fc6d3e622240c4b7a88093dc8fa682fc1d78fabccda2e1e1344535c52c0cd"
+    },
+    {
+      "path": "public_train/cases/TRN-017/documents/certificate_of_origin.png",
+      "bytes": 117599,
+      "sha256": "8a00721c24edf4f0143ae6ac10b59e9b30406ab077e26eccf98bb40fd7fffac6"
+    },
+    {
+      "path": "public_train/cases/TRN-017/documents/commercial_invoice.pdf",
+      "bytes": 2181,
+      "sha256": "e221c3c2b37ee9b78737c6493dfc85ea309a78d5f7ca9f42b80ba81671e692a3"
+    },
+    {
+      "path": "public_train/cases/TRN-017/documents/packing_list.pdf",
+      "bytes": 1935,
+      "sha256": "a4eb00211760b33deacac66db8c24f41f74405ea8799c9c9cc6b4f69aa6fb2eb"
+    },
+    {
+      "path": "public_train/cases/TRN-017/input.json",
+      "bytes": 2917,
+      "sha256": "9495d14c1b9547ee39788b8e53e7dc8949db170c7b2e82cf012f8a36c3400da7"
+    },
+    {
+      "path": "public_train/cases/TRN-018/documents/bill_of_lading.pdf",
+      "bytes": 2204,
+      "sha256": "bc6d5d395984203de68cf34166b8a09e1b30db77ac6425286e0ee15d686c3148"
+    },
+    {
+      "path": "public_train/cases/TRN-018/documents/certificate_of_origin.png",
+      "bytes": 117264,
+      "sha256": "c9dd11a77afe185a814c16a5931a2fce8a0b89bf7d844e0101aad1b65b1ab724"
+    },
+    {
+      "path": "public_train/cases/TRN-018/documents/commercial_invoice.pdf",
+      "bytes": 2161,
+      "sha256": "bec3650d52f682c78cf92477d79e1865dada2668b0faea050a1635830f402b21"
+    },
+    {
+      "path": "public_train/cases/TRN-018/documents/packing_list.pdf",
+      "bytes": 1907,
+      "sha256": "ecfb9718231f12fd590e2c9a0a4a87cc9eb25e05c5429d6386a20a71ee7c5afd"
+    },
+    {
+      "path": "public_train/cases/TRN-018/input.json",
+      "bytes": 2927,
+      "sha256": "7c415a24f31380a75e8eb68c3fd9f65799bfd896d195dda0669fbe9acfd7fe00"
+    },
+    {
+      "path": "public_train/cases/TRN-019/documents/bill_of_lading.pdf",
+      "bytes": 2195,
+      "sha256": "0205b0625350bec62593c569a99aac3772ba9a54ac607d0dec49fdd323315fcd"
+    },
+    {
+      "path": "public_train/cases/TRN-019/documents/certificate_of_origin.png",
+      "bytes": 117070,
+      "sha256": "6b6c7fcfed555361f1fcf8911df245b0ea9332889d80f4aa2c20ea14b1345be2"
+    },
+    {
+      "path": "public_train/cases/TRN-019/documents/commercial_invoice.pdf",
+      "bytes": 2160,
+      "sha256": "c4bd9b7778a27489ac921347e3e51637a5c1533e4d1551b49148d7a80bab7ef7"
+    },
+    {
+      "path": "public_train/cases/TRN-019/documents/packing_list.png",
+      "bytes": 114124,
+      "sha256": "3e4b2afc9a6eef00c864435ff26a7e56e0d3ca44b9a54ddcebd976b2bf1cb764"
+    },
+    {
+      "path": "public_train/cases/TRN-019/input.json",
+      "bytes": 2946,
+      "sha256": "17e3d701ced81900f801dc89496dc327c8230ed0a1d92ec259699f27ae7f4317"
+    },
+    {
+      "path": "public_train/cases/TRN-020/documents/bill_of_lading.pdf",
+      "bytes": 2198,
+      "sha256": "a03ef519d0b45582abf2a89f77c3bccab5ffa5bf80538db27bc661ff6ef90eac"
+    },
+    {
+      "path": "public_train/cases/TRN-020/documents/certificate_of_origin.png",
+      "bytes": 117236,
+      "sha256": "f38b42a57c6761a22a5c63e601664a9d1210a9e1ee385db6c4f268e48dc2695a"
+    },
+    {
+      "path": "public_train/cases/TRN-020/documents/commercial_invoice.pdf",
+      "bytes": 2174,
+      "sha256": "239b64becb4d7b3fa0dd481222a10cdede1f8cf022a24632441d7c2a410c3dd1"
+    },
+    {
+      "path": "public_train/cases/TRN-020/documents/packing_list.pdf",
+      "bytes": 1929,
+      "sha256": "5cb647ab55c1742813eb8ed285c670437140c3a2874920feaf9ce04b4c0ee313"
+    },
+    {
+      "path": "public_train/cases/TRN-020/input.json",
+      "bytes": 2909,
+      "sha256": "d99e0d5ade2f5019af8cd6a3bfc20553aa5391640337daaf83157100e5e22ac8"
+    },
+    {
+      "path": "public_train/cases/TRN-021/documents/bill_of_lading.pdf",
+      "bytes": 2187,
+      "sha256": "d65e5c422b6cd25422f126543af17dfbf5aa2a90579edc4cbf28607552683e4b"
+    },
+    {
+      "path": "public_train/cases/TRN-021/documents/certificate_of_origin.png",
+      "bytes": 115134,
+      "sha256": "ac88bfe503f7eb74c2085b09149cdfaf51401c67bf5d894db6bcf0e24743e9c2"
+    },
+    {
+      "path": "public_train/cases/TRN-021/documents/commercial_invoice.pdf",
+      "bytes": 2145,
+      "sha256": "b179625a0c4dd2413120d813e6688a5052dd8e2144d398c37c3871f06328ff66"
+    },
+    {
+      "path": "public_train/cases/TRN-021/documents/packing_list.pdf",
+      "bytes": 1904,
+      "sha256": "6140f7aaf8f9913de40111be31f01be68eb963ea37f98c33fa389295d4e3b651"
+    },
+    {
+      "path": "public_train/cases/TRN-021/input.json",
+      "bytes": 2903,
+      "sha256": "6452a2f6c1161b3c4a9111e424fa91a9acc5f72cb72066e4f8afa80394c8ec30"
+    },
+    {
+      "path": "public_train/cases/TRN-022/documents/bill_of_lading.pdf",
+      "bytes": 2204,
+      "sha256": "1fe0fbf8214b9047d6c18723c4f0c6b2fde865dcd2c44f23dde3ec18503d98bb"
+    },
+    {
+      "path": "public_train/cases/TRN-022/documents/certificate_of_origin.png",
+      "bytes": 117347,
+      "sha256": "3f02d91d178daba9ee0160b35e2cc1114c321e5daacea8430d5f64e6a82125f1"
+    },
+    {
+      "path": "public_train/cases/TRN-022/documents/commercial_invoice.pdf",
+      "bytes": 2161,
+      "sha256": "3079638343ef580d9497f0bf9a8f5ca9e2a4ab37e0b5825c27cf32817c703b00"
+    },
+    {
+      "path": "public_train/cases/TRN-022/documents/packing_list.png",
+      "bytes": 115304,
+      "sha256": "9875563ccc6d3b5481458b1019617c32675f442566a8923215ad374fa66a1c4b"
+    },
+    {
+      "path": "public_train/cases/TRN-022/input.json",
+      "bytes": 2951,
+      "sha256": "fc46581c0e6629031f51d326cc4cfb7404d7ccd51b5dde79c414078251079ace"
+    },
+    {
+      "path": "public_train/cases/TRN-023/documents/bill_of_lading.pdf",
+      "bytes": 2201,
+      "sha256": "890de26ee069a1c189cd372cc4325260af4310ce0287548d78b0a7f837e982f0"
+    },
+    {
+      "path": "public_train/cases/TRN-023/documents/certificate_of_origin.png",
+      "bytes": 116780,
+      "sha256": "41369b9d484ac0458c28f1e3c6ff417747092e3eb10562aa8dc5e02bab55bb59"
+    },
+    {
+      "path": "public_train/cases/TRN-023/documents/commercial_invoice.pdf",
+      "bytes": 2152,
+      "sha256": "6a784df5e3971c2cfadf4ebddcfb9acf376d8e278549e0e500aefd0e41c028e4"
+    },
+    {
+      "path": "public_train/cases/TRN-023/documents/packing_list.pdf",
+      "bytes": 1914,
+      "sha256": "c4c4af3196de32374eecd5a589baf9dde41d5b7463c10920af321efecf5fea03"
+    },
+    {
+      "path": "public_train/cases/TRN-023/input.json",
+      "bytes": 2920,
+      "sha256": "3ff61ed9a8f8161160d14954fe679671ed795df9d6478785c34d3f638fe9ffb3"
+    },
+    {
+      "path": "public_train/cases/TRN-024/documents/bill_of_lading.pdf",
+      "bytes": 2208,
+      "sha256": "d38a011ef669c12a258cffef5829bb731d8cfaeaf54482ac1b8c941386ec260d"
+    },
+    {
+      "path": "public_train/cases/TRN-024/documents/certificate_of_origin.png",
+      "bytes": 117460,
+      "sha256": "849ce6ed70ee7c29a356cbdc2d0a2465f40e6b4fa34172fd1a8af73701eb212f"
+    },
+    {
+      "path": "public_train/cases/TRN-024/documents/commercial_invoice.pdf",
+      "bytes": 2175,
+      "sha256": "dc262da29344dd4f9952280386763388135f397c311d8eb64a1640956fa55fcc"
+    },
+    {
+      "path": "public_train/cases/TRN-024/documents/packing_list.pdf",
+      "bytes": 1922,
+      "sha256": "b7184737b6fd96de355f671a0f8870554297f43a907ded78e8dfbad84750d94a"
+    },
+    {
+      "path": "public_train/cases/TRN-024/input.json",
+      "bytes": 2912,
+      "sha256": "f25b9737748234539e4332cbd58d03f3dcbf72c89314536cbb1d157e1b918638"
+    },
+    {
+      "path": "public_train/cases/TRN-025/documents/bill_of_lading.pdf",
+      "bytes": 2223,
+      "sha256": "1ef0f5ff7657e926063b10c0d43ee78d614cd4466b824bd5bee985a86d3c0608"
+    },
+    {
+      "path": "public_train/cases/TRN-025/documents/certificate_of_origin.png",
+      "bytes": 117738,
+      "sha256": "e48d2bb3a9adeff0d41c3288d0e6483c43e295e0d26c888e6af3a53afcc0a88c"
+    },
+    {
+      "path": "public_train/cases/TRN-025/documents/commercial_invoice.jpg",
+      "bytes": 14617,
+      "sha256": "eb983e12db0645e6ff5ffd000f832545a689e5db93b319e77c417155f0f7d193"
+    },
+    {
+      "path": "public_train/cases/TRN-025/documents/packing_list.png",
+      "bytes": 114917,
+      "sha256": "dfa2bc57fa38003424482a80c551918742af8a2b70315387b3a56583dc4bc6ae"
+    },
+    {
+      "path": "public_train/cases/TRN-025/input.json",
+      "bytes": 3004,
+      "sha256": "4f55efb07301b9923458b95c52c82337f8402b35be7967c1bb78af587de3bcde"
+    },
+    {
+      "path": "public_train/cases/TRN-026/documents/bill_of_lading.pdf",
+      "bytes": 2207,
+      "sha256": "f7d2e36401aacde88c50bed161f90e4fab93beef0c66cc518460eb8aa9fa112e"
+    },
+    {
+      "path": "public_train/cases/TRN-026/documents/certificate_of_origin.png",
+      "bytes": 117338,
+      "sha256": "1fd937c30618c5d802959b743c1c06792420b78b94e757f227583235059b9ecc"
+    },
+    {
+      "path": "public_train/cases/TRN-026/documents/commercial_invoice.pdf",
+      "bytes": 2172,
+      "sha256": "adf602588e324d48578dba0de5240ec19ceb6c750224e4a2ede311822744eacb"
+    },
+    {
+      "path": "public_train/cases/TRN-026/documents/packing_list.pdf",
+      "bytes": 1909,
+      "sha256": "7b55ec2f105eb99405d13df5ad679314b81d8a471fd00580e643652c812f4bb9"
+    },
+    {
+      "path": "public_train/cases/TRN-026/input.json",
+      "bytes": 2923,
+      "sha256": "127c2e84d9bdfae360b85f2383067b2334a91e8e29d2a613f1cd226336a52e95"
+    },
+    {
+      "path": "public_train/cases/TRN-027/documents/bill_of_lading.pdf",
+      "bytes": 2195,
+      "sha256": "2bcea06498ac47c9a405a786ac578826d54b8aec539285f1c184b3fcec104cf4"
+    },
+    {
+      "path": "public_train/cases/TRN-027/documents/certificate_of_origin.png",
+      "bytes": 116866,
+      "sha256": "b67dfa7cef8821d62e327a0dff80cade65db3b8ab5d204a7319010d3b2a9ba63"
+    },
+    {
+      "path": "public_train/cases/TRN-027/documents/commercial_invoice.pdf",
+      "bytes": 2155,
+      "sha256": "39584a179ce59977782e733422834b94f153277fd234312aa6648830eeb8ed3f"
+    },
+    {
+      "path": "public_train/cases/TRN-027/documents/packing_list.pdf",
+      "bytes": 1910,
+      "sha256": "7b74ed93e21cbc2fe97b2aea650fd9697557d85a2666ac9aedc25eea5edf11d5"
+    },
+    {
+      "path": "public_train/cases/TRN-027/input.json",
+      "bytes": 2902,
+      "sha256": "d1f10fc672204557124871c06f9f1e2a7547cc37b1df2ca5f2904c4fe3d92f73"
+    },
+    {
+      "path": "public_train/cases/TRN-028/documents/bill_of_lading.pdf",
+      "bytes": 2198,
+      "sha256": "89da0848249e7c9aceca9fecd19bac9eb668062112b113014da8f5f7818d0d83"
+    },
+    {
+      "path": "public_train/cases/TRN-028/documents/certificate_of_origin.png",
+      "bytes": 117102,
+      "sha256": "ee237b5baf2f698ba814bb65d0d85b789e53d99e9ce1ee627bf72532080e714b"
+    },
+    {
+      "path": "public_train/cases/TRN-028/documents/commercial_invoice.pdf",
+      "bytes": 2170,
+      "sha256": "20a0f9a80ae11b40756f08565a2a9abfec1088898a5da4a55a56bad65df66a8d"
+    },
+    {
+      "path": "public_train/cases/TRN-028/documents/commercial_invoice_copy.pdf",
+      "bytes": 2170,
+      "sha256": "20a0f9a80ae11b40756f08565a2a9abfec1088898a5da4a55a56bad65df66a8d"
+    },
+    {
+      "path": "public_train/cases/TRN-028/documents/packing_list.png",
+      "bytes": 115257,
+      "sha256": "82221abf91aa12fbeb2131954e686f4a22d7e289549badedd9b7bb46f7e204e6"
+    },
+    {
+      "path": "public_train/cases/TRN-028/input.json",
+      "bytes": 3225,
+      "sha256": "ce0074f32f8fe92f04ef12a23714a8515318035ec8d3854027c1399fb748ef57"
+    },
+    {
+      "path": "public_train/cases/TRN-029/documents/bill_of_lading.pdf",
+      "bytes": 2198,
+      "sha256": "dfc6b53b5a76ab7c4df7c23873dc9a741640ba8158bfb5c4e8500308e105feec"
+    },
+    {
+      "path": "public_train/cases/TRN-029/documents/certificate_of_origin.png",
+      "bytes": 117044,
+      "sha256": "120d51f416e296bf1f8fc54c13622b850bd03abe43a9aa6735aa2a8f31fee1cb"
+    },
+    {
+      "path": "public_train/cases/TRN-029/documents/commercial_invoice.pdf",
+      "bytes": 2166,
+      "sha256": "6f63231b034859ee142ea19e310e1fba5a3cce428a82cb574f07443dcd14e8a5"
+    },
+    {
+      "path": "public_train/cases/TRN-029/documents/packing_list.pdf",
+      "bytes": 1917,
+      "sha256": "8c965d2e8d26562e2a85b70a7b0a6bad4fc8bca0f96829f76eeb42a5bd886e73"
+    },
+    {
+      "path": "public_train/cases/TRN-029/input.json",
+      "bytes": 2903,
+      "sha256": "6a6cf9d10ef56017eda8471608acbf2e1d86a9d267cc391a51dcd57b58deb734"
+    },
+    {
+      "path": "public_train/cases/TRN-030/documents/bill_of_lading.pdf",
+      "bytes": 2205,
+      "sha256": "3a9b5abce1a8af57d545d7c3fa7a3510ef597d6e73f3e85f3177a3eb396c76ef"
+    },
+    {
+      "path": "public_train/cases/TRN-030/documents/certificate_of_origin.png",
+      "bytes": 117783,
+      "sha256": "a7982cf990b222b4001b644b7750b01a714a896f92c4b99494d37ff0263e6d47"
+    },
+    {
+      "path": "public_train/cases/TRN-030/documents/commercial_invoice.pdf",
+      "bytes": 2168,
+      "sha256": "ca9900474b8430cc1e89e8d06e1494af99a0b5f9c66db4fedf07b3221eb09faf"
+    },
+    {
+      "path": "public_train/cases/TRN-030/documents/packing_list.pdf",
+      "bytes": 1922,
+      "sha256": "204c15f6d5261eef6afd16bc7577a7981012cd141261d2921c0fbca183736109"
+    },
+    {
+      "path": "public_train/cases/TRN-030/input.json",
+      "bytes": 2910,
+      "sha256": "7ab4c775d58d7e6b81882cd2268359dc50a32d14c83ce32b57ba07b5d3e841d3"
+    },
+    {
+      "path": "public_train/catalog.json",
+      "bytes": 9548,
+      "sha256": "8034acc195859ce511f85027dc4ae7c2a4ad96225cd176536b248e59cf756bd2"
+    },
+    {
+      "path": "public_train/gold_verification.jsonl",
+      "bytes": 190645,
+      "sha256": "46c7fbb56e869fa4740500bd3f2952834e7ffcfc2dec28b679206f043f37c212"
+    },
+    {
+      "path": "sample_io/README.md",
+      "bytes": 268,
+      "sha256": "262846ff3f1001c6acde006c8c98609fb623de2aefaf1e46949a047a5a252562"
+    },
+    {
+      "path": "sample_io/sample_input.json",
+      "bytes": 2904,
+      "sha256": "edd5968d11e4dba328624506cd50764ddda4c6cc630c7b9017781f92ae1e5092"
+    },
+    {
+      "path": "sample_io/sample_output.json",
+      "bytes": 8757,
+      "sha256": "e058218cd4b5cdda3449e02b911464b2a6cbb209fbfbe978b5b174e60f56ca82"
+    },
+    {
+      "path": "schema/case_input.schema.json",
+      "bytes": 6810,
+      "sha256": "73cb110dc0bd69c2653ce8a0e653fc381b358f41a091787ddade80e7d001a10c"
+    },
+    {
+      "path": "schema/discrepancy_codes.json",
+      "bytes": 1916,
+      "sha256": "d7eb5a5df05a0aefe96eccace90074063454217f9cd2bb6e12e78d790f95db1c"
+    },
+    {
+      "path": "schema/field_dictionary.json",
+      "bytes": 19870,
+      "sha256": "83c3f8eaba1ca9c47a25dad98561f4272d8172437d412e41b93abf1ff7dfc163"
+    },
+    {
+      "path": "schema/verification_output.schema.json",
+      "bytes": 9052,
+      "sha256": "19322c9dd931732edf69521e4eb83320e663394d7741753687ffbf19514d28ef"
+    },
+    {
+      "path": "submission_template.jsonl",
+      "bytes": 1200,
+      "sha256": "5da24ee5cc815cb827de49f182d9ccd7146cfd2c217ad36bf60c484e9022e474"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "case_id": "TRN-017",
+  "submission_date": "2026-03-21",
+  "lifecycle_state": "DOCUMENTS_SUBMITTED",
+  "lc": {
+    "lc_number": "TC2600017",
+    "issue_date": "2026-01-21",
+    "expiry_date": "2026-04-17",
+    "latest_shipment_date": "2026-03-20",
+    "presentation_days": 21,
+    "applicant": {
+      "name": "BlueHarbor Retail Private Limited",
+      "country": "India"
+    },
+    "beneficiary": {
+      "name": "Nordlicht Machinery GmbH",
+      "country": "Germany"
+    },
+    "issuing_bank": "Meridian Trade Bank N.A.",
+    "advising_bank": "Continental Commerce Bank plc",
+    "currency": "GBP",
+    "amount": 280762,
+    "amount_tolerance_pct": 2,
+    "quantity_tolerance_pct": 5,
+    "goods": {
+      "description": "Industrial centrifugal water pumps, model CP-220",
+      "accepted_aliases": [
+        "Centrifugal pumps CP220"
+      ],
+      "hs_code": "841370",
+      "quantity": 200,
+      "unit": "units",
+      "unit_price": 1403.81,
+      "country_of_origin": "Germany"
+    },
+    "shipment": {
+      "port_of_loading": "Hamburg, Germany",
+      "port_of_discharge": "Nhava Sheva, India",
+      "incoterm": "FOB",
+      "partial_shipments": "NOT_ALLOWED",
+      "transshipment": "ALLOWED"
+    },
+    "required_documents": [
+      {
+        "document_type": "commercial_invoice",
+        "minimum_count": 1
+      },
+      {
+        "document_type": "packing_list",
+        "minimum_count": 1
+      },
+      {
+        "document_type": "bill_of_lading",
+        "minimum_count": 1,
+        "minimum_originals": 3
+      },
+      {
+        "document_type": "certificate_of_origin",
+        "minimum_count": 1
+      }
+    ],
+    "special_conditions": [
+      "Documents must quote the LC number.",
+      "Data comparison must ignore casing and repeated whitespace."
+    ]
+  },
+  "documents": [
+    {
+      "document_id": "TRN017-INV",
+      "document_type": "commercial_invoice",
+      "file_name": "documents/commercial_invoice.pdf",
+      "mime_type": "application/pdf",
+      "sha256": "e221c3c2b37ee9b78737c6493dfc85ea309a78d5f7ca9f42b80ba81671e692a3"
+    },
+    {
+      "document_id": "TRN017-PKL",
+      "document_type": "packing_list",
+      "file_name": "documents/packing_list.pdf",
+      "mime_type": "application/pdf",
+      "sha256": "a4eb00211760b33deacac66db8c24f41f74405ea8799c9c9cc6b4f69aa6fb2eb"
+    },
+    {
+      "document_id": "TRN017-BOL",
+      "document_type": "bill_of_lading",
+      "file_name": "documents/bill_of_lading.pdf",
+      "mime_type": "application/pdf",
+      "sha256": "c65fc6d3e622240c4b7a88093dc8fa682fc1d78fabccda2e1e1344535c52c0cd"
+    },
+    {
+      "document_id": "TRN017-COO",
+      "document_type": "certificate_of_origin",
+      "file_name": "documents/certificate_of_origin.png",
+      "mime_type": "image/png",
+      "sha256": "8a00721c24edf4f0143ae6ac10b59e9b30406ab077e26eccf98bb40fd7fffac6",
+      "width_px": 1240,
+      "height_px": 1754
+    }
+  ]
+}

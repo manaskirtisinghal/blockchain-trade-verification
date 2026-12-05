@@ -1,0 +1,101 @@
+{
+  "case_id": "PUB-012",
+  "submission_date": "2026-06-12",
+  "lifecycle_state": "DOCUMENTS_SUBMITTED",
+  "lc": {
+    "lc_number": "TC2600112",
+    "issue_date": "2026-04-26",
+    "expiry_date": "2026-07-08",
+    "latest_shipment_date": "2026-06-10",
+    "presentation_days": 21,
+    "applicant": {
+      "name": "Andes Agri Importaciones S.A.",
+      "country": "Chile"
+    },
+    "beneficiary": {
+      "name": "Tulip Seed Cooperative B.V.",
+      "country": "Netherlands"
+    },
+    "issuing_bank": "Meridian Trade Bank N.A.",
+    "advising_bank": "Continental Commerce Bank plc",
+    "currency": "GBP",
+    "amount": 83278.8,
+    "amount_tolerance_pct": 5,
+    "quantity_tolerance_pct": 0,
+    "goods": {
+      "description": "Hybrid tomato seeds, variety TR-88",
+      "accepted_aliases": [
+        "Tomato seed TR88"
+      ],
+      "hs_code": "120991",
+      "quantity": 1080,
+      "unit": "kilograms",
+      "unit_price": 77.11,
+      "country_of_origin": "Netherlands"
+    },
+    "shipment": {
+      "port_of_loading": "Rotterdam, Netherlands",
+      "port_of_discharge": "San Antonio, Chile",
+      "incoterm": "CFR",
+      "partial_shipments": "ALLOWED",
+      "transshipment": "ALLOWED"
+    },
+    "required_documents": [
+      {
+        "document_type": "commercial_invoice",
+        "minimum_count": 1
+      },
+      {
+        "document_type": "packing_list",
+        "minimum_count": 1
+      },
+      {
+        "document_type": "bill_of_lading",
+        "minimum_count": 1,
+        "minimum_originals": 3
+      },
+      {
+        "document_type": "certificate_of_origin",
+        "minimum_count": 1
+      }
+    ],
+    "special_conditions": [
+      "Documents must quote the LC number.",
+      "Data comparison must ignore casing and repeated whitespace."
+    ]
+  },
+  "documents": [
+    {
+      "document_id": "PUB012-INV",
+      "document_type": "commercial_invoice",
+      "file_name": "documents/commercial_invoice.pdf",
+      "mime_type": "application/pdf",
+      "sha256": "b46b23861c9a2aeb5e341cc5421d57f2c0a0fd5e462bb7b2962adebd6e44ab37"
+    },
+    {
+      "document_id": "PUB012-PKL",
+      "document_type": "packing_list",
+      "file_name": "documents/packing_list.png",
+      "mime_type": "image/png",
+      "sha256": "2b22ee09d2d15601b07b4b551864244d410b6ab89c113e716bf2b5cf60e64b19",
+      "width_px": 1240,
+      "height_px": 1754
+    },
+    {
+      "document_id": "PUB012-BOL",
+      "document_type": "bill_of_lading",
+      "file_name": "documents/bill_of_lading.pdf",
+      "mime_type": "application/pdf",
+      "sha256": "7cf797d1e25a71b1343a6e488420f6c3a0b1fd2d09ccae9eedcc0e8a66c99fa6"
+    },
+    {
+      "document_id": "PUB012-COO",
+      "document_type": "certificate_of_origin",
+      "file_name": "documents/certificate_of_origin.png",
+      "mime_type": "image/png",
+      "sha256": "08d7960ae7c25baefa5ddbe04431d91ffd24daf71c87b430aafa5a556e8877b3",
+      "width_px": 1240,
+      "height_px": 1754
+    }
+  ]
+}

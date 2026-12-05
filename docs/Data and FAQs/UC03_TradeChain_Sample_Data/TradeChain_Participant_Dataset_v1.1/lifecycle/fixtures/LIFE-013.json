@@ -1,0 +1,52 @@
+{
+  "fixture_id": "LIFE-013",
+  "title": "Funding after expiry is rejected",
+  "initial_state": "DRAFT",
+  "lc_id": "LC-LIFECYCLE-001",
+  "currency_label": "USD",
+  "mock_token_decimals": 6,
+  "maximum_claim_units": "105000000000",
+  "expiry_timestamp": "2026-06-30T23:59:59Z",
+  "trace": [
+    {
+      "step": 1,
+      "action": {
+        "action": "issue",
+        "actor_role": "ISSUING_BANK",
+        "time": "2026-06-10T12:01:00Z"
+      },
+      "expected": {
+        "accepted": true,
+        "error_code": null,
+        "state": "ISSUED",
+        "escrow_units": "0",
+        "exporter_released_units": "0",
+        "importer_refunded_units": "0"
+      }
+    },
+    {
+      "step": 2,
+      "action": {
+        "action": "fund",
+        "actor_role": "IMPORTER",
+        "amount_units": "105000000000",
+        "time": "2026-07-01T00:00:00Z"
+      },
+      "expected": {
+        "accepted": false,
+        "error_code": "LC_EXPIRED",
+        "state": "ISSUED",
+        "escrow_units": "0",
+        "exporter_released_units": "0",
+        "importer_refunded_units": "0"
+      }
+    }
+  ],
+  "expected_final": {
+    "state": "ISSUED",
+    "deposited_units": "0",
+    "escrow_units": "0",
+    "exporter_released_units": "0",
+    "importer_refunded_units": "0"
+  }
+}

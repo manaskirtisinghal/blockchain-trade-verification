@@ -1,0 +1,99 @@
+{
+  "case_id": "TRN-011",
+  "submission_date": "2026-03-03",
+  "lifecycle_state": "DOCUMENTS_SUBMITTED",
+  "lc": {
+    "lc_number": "TC2600011",
+    "issue_date": "2026-01-15",
+    "expiry_date": "2026-04-05",
+    "latest_shipment_date": "2026-03-08",
+    "presentation_days": 21,
+    "applicant": {
+      "name": "Atlas Medical Supplies Ltd.",
+      "country": "Kenya"
+    },
+    "beneficiary": {
+      "name": "Sakura Diagnostics K.K.",
+      "country": "Japan"
+    },
+    "issuing_bank": "Meridian Trade Bank N.A.",
+    "advising_bank": "Continental Commerce Bank plc",
+    "currency": "GBP",
+    "amount": 1107260.4,
+    "amount_tolerance_pct": 2,
+    "quantity_tolerance_pct": 5,
+    "goods": {
+      "description": "Portable ultrasound diagnostic systems, model U7",
+      "accepted_aliases": [
+        "Ultrasound systems U-7"
+      ],
+      "hs_code": "901812",
+      "quantity": 60,
+      "unit": "units",
+      "unit_price": 18454.34,
+      "country_of_origin": "Japan"
+    },
+    "shipment": {
+      "port_of_loading": "Yokohama, Japan",
+      "port_of_discharge": "Mombasa, Kenya",
+      "incoterm": "FOB",
+      "partial_shipments": "ALLOWED",
+      "transshipment": "ALLOWED"
+    },
+    "required_documents": [
+      {
+        "document_type": "commercial_invoice",
+        "minimum_count": 1
+      },
+      {
+        "document_type": "packing_list",
+        "minimum_count": 1
+      },
+      {
+        "document_type": "bill_of_lading",
+        "minimum_count": 1,
+        "minimum_originals": 3
+      },
+      {
+        "document_type": "certificate_of_origin",
+        "minimum_count": 1
+      }
+    ],
+    "special_conditions": [
+      "Documents must quote the LC number.",
+      "Data comparison must ignore casing and repeated whitespace."
+    ]
+  },
+  "documents": [
+    {
+      "document_id": "TRN011-INV",
+      "document_type": "commercial_invoice",
+      "file_name": "documents/commercial_invoice.pdf",
+      "mime_type": "application/pdf",
+      "sha256": "755d98b71581d2cac8113035ee53bdeed30e219d610416f63352a76590309af3"
+    },
+    {
+      "document_id": "TRN011-PKL",
+      "document_type": "packing_list",
+      "file_name": "documents/packing_list.pdf",
+      "mime_type": "application/pdf",
+      "sha256": "9493d041177d087507457b32afbda59d89480177890258586820c4e61c8be0fa"
+    },
+    {
+      "document_id": "TRN011-BOL",
+      "document_type": "bill_of_lading",
+      "file_name": "documents/bill_of_lading.pdf",
+      "mime_type": "application/pdf",
+      "sha256": "64a37846c08d3dfaedd8120a174ba5192f03f423f9d809700edae3b6d4ca86e0"
+    },
+    {
+      "document_id": "TRN011-COO",
+      "document_type": "certificate_of_origin",
+      "file_name": "documents/certificate_of_origin.png",
+      "mime_type": "image/png",
+      "sha256": "5ff7359ae21ec722e56c06907e99ca7f6b5d896fd917fc9cb06bc20093b758ae",
+      "width_px": 1240,
+      "height_px": 1754
+    }
+  ]
+}

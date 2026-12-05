@@ -1,0 +1,110 @@
+[
+  {
+    "case_id": "PUB-001",
+    "input_path": "cases/PUB-001/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ]
+  },
+  {
+    "case_id": "PUB-002",
+    "input_path": "cases/PUB-002/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ]
+  },
+  {
+    "case_id": "PUB-003",
+    "input_path": "cases/PUB-003/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ]
+  },
+  {
+    "case_id": "PUB-004",
+    "input_path": "cases/PUB-004/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ]
+  },
+  {
+    "case_id": "PUB-005",
+    "input_path": "cases/PUB-005/input.json",
+    "document_count": 3,
+    "document_formats": [
+      "application/pdf"
+    ]
+  },
+  {
+    "case_id": "PUB-006",
+    "input_path": "cases/PUB-006/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ]
+  },
+  {
+    "case_id": "PUB-007",
+    "input_path": "cases/PUB-007/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ]
+  },
+  {
+    "case_id": "PUB-008",
+    "input_path": "cases/PUB-008/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ]
+  },
+  {
+    "case_id": "PUB-009",
+    "input_path": "cases/PUB-009/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ]
+  },
+  {
+    "case_id": "PUB-010",
+    "input_path": "cases/PUB-010/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "image/jpeg",
+      "application/pdf",
+      "image/png"
+    ]
+  },
+  {
+    "case_id": "PUB-011",
+    "input_path": "cases/PUB-011/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ]
+  },
+  {
+    "case_id": "PUB-012",
+    "input_path": "cases/PUB-012/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ]
+  }
+]

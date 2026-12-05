@@ -1,0 +1,841 @@
+{
+  "conventions": {
+    "dates": "YYYY-MM-DD UTC calendar dates; inclusive date limits",
+    "amounts": "JSON numbers with at most two decimal places; use decimal arithmetic",
+    "normalization": "Unicode NFKC, trim, collapse whitespace and case-insensitive comparison; no fuzzy legal-entity equivalence",
+    "paths": "documents[].file_name is relative to the containing case directory"
+  },
+  "case_fields": {
+    "case_id": {
+      "type": "string",
+      "pattern": "^(TRN|PUB|HID)-[0-9]{3}$"
+    },
+    "submission_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "lifecycle_state": {
+      "const": "DOCUMENTS_SUBMITTED"
+    },
+    "lc": {
+      "type": "object",
+      "properties": {
+        "lc_number": {
+          "type": "string"
+        },
+        "issue_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "expiry_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "latest_shipment_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "presentation_days": {
+          "type": "number"
+        },
+        "applicant": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "country": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "country"
+          ],
+          "additionalProperties": false
+        },
+        "beneficiary": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "country": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "country"
+          ],
+          "additionalProperties": false
+        },
+        "issuing_bank": {
+          "type": "string"
+        },
+        "advising_bank": {
+          "type": "string"
+        },
+        "currency": {
+          "enum": [
+            "USD",
+            "EUR",
+            "GBP"
+          ]
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "amount_tolerance_pct": {
+          "type": "number",
+          "minimum": 0
+        },
+        "quantity_tolerance_pct": {
+          "type": "number",
+          "minimum": 0
+        },
+        "goods": {
+          "type": "object",
+          "properties": {
+            "description": {
+              "type": "string"
+            },
+            "accepted_aliases": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "hs_code": {
+              "type": "string"
+            },
+            "quantity": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "unit": {
+              "type": "string"
+            },
+            "unit_price": {
+              "type": "number"
+            },
+            "country_of_origin": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "description",
+            "accepted_aliases",
+            "hs_code",
+            "quantity",
+            "unit",
+            "unit_price",
+            "country_of_origin"
+          ],
+          "additionalProperties": false
+        },
+        "shipment": {
+          "type": "object",
+          "properties": {
+            "port_of_loading": {
+              "type": "string"
+            },
+            "port_of_discharge": {
+              "type": "string"
+            },
+            "incoterm": {
+              "type": "string"
+            },
+            "partial_shipments": {
+              "enum": [
+                "ALLOWED",
+                "NOT_ALLOWED"
+              ]
+            },
+            "transshipment": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "port_of_loading",
+            "port_of_discharge",
+            "incoterm",
+            "partial_shipments",
+            "transshipment"
+          ],
+          "additionalProperties": false
+        },
+        "required_documents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "document_type": {
+                "type": "string"
+              },
+              "minimum_count": {
+                "type": "number"
+              },
+              "minimum_originals": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "document_type",
+              "minimum_count"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "special_conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lc_number",
+        "issue_date",
+        "expiry_date",
+        "latest_shipment_date",
+        "presentation_days",
+        "applicant",
+        "beneficiary",
+        "issuing_bank",
+        "advising_bank",
+        "currency",
+        "amount",
+        "amount_tolerance_pct",
+        "quantity_tolerance_pct",
+        "goods",
+        "shipment",
+        "required_documents",
+        "special_conditions"
+      ],
+      "additionalProperties": false
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "document_id": {
+            "type": "string"
+          },
+          "document_type": {
+            "enum": [
+              "commercial_invoice",
+              "packing_list",
+              "bill_of_lading",
+              "certificate_of_origin"
+            ]
+          },
+          "file_name": {
+            "type": "string"
+          },
+          "mime_type": {
+            "enum": [
+              "application/pdf",
+              "image/png",
+              "image/jpeg"
+            ]
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "width_px": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "height_px": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "document_id",
+          "document_type",
+          "file_name",
+          "mime_type",
+          "sha256"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "mime_type": {
+                  "enum": [
+                    "image/png",
+                    "image/jpeg"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "width_px",
+                "height_px"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "extracted_document_fields": {
+    "commercial_invoice": {
+      "type": "object",
+      "properties": {
+        "document_id": {
+          "type": "string"
+        },
+        "lc_number": {
+          "type": "string"
+        },
+        "issue_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "invoice_number": {
+          "type": "string"
+        },
+        "seller": {
+          "type": "string"
+        },
+        "buyer": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "goods_description": {
+          "type": "string"
+        },
+        "hs_code": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "unit_price": {
+          "type": "number"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "adjustment_amount": {
+          "type": "number"
+        },
+        "total_amount": {
+          "type": "number"
+        },
+        "incoterm": {
+          "type": "string"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "packing_list": {
+      "type": "object",
+      "properties": {
+        "document_id": {
+          "type": "string"
+        },
+        "lc_number": {
+          "type": "string"
+        },
+        "issue_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "packing_list_number": {
+          "type": "string"
+        },
+        "exporter": {
+          "type": "string"
+        },
+        "consignee": {
+          "type": "string"
+        },
+        "goods_description": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "packages": {
+          "type": "number"
+        },
+        "net_weight_kg": {
+          "type": "number"
+        },
+        "gross_weight_kg": {
+          "type": "number"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "bill_of_lading": {
+      "type": "object",
+      "properties": {
+        "document_id": {
+          "type": "string"
+        },
+        "lc_number": {
+          "type": "string"
+        },
+        "issue_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "bl_number": {
+          "type": "string"
+        },
+        "carrier": {
+          "type": "string"
+        },
+        "vessel_voyage": {
+          "type": "string"
+        },
+        "shipper": {
+          "type": "string"
+        },
+        "consignee": {
+          "type": "string"
+        },
+        "port_of_loading": {
+          "type": "string"
+        },
+        "port_of_discharge": {
+          "type": "string"
+        },
+        "shipped_on_board_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "originals_issued": {
+          "type": "number"
+        },
+        "freight_terms": {
+          "type": "string"
+        },
+        "goods_description": {
+          "type": "string"
+        },
+        "is_partial": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "certificate_of_origin": {
+      "type": "object",
+      "properties": {
+        "document_id": {
+          "type": "string"
+        },
+        "lc_number": {
+          "type": "string"
+        },
+        "issue_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "certificate_number": {
+          "type": "string"
+        },
+        "exporter": {
+          "type": "string"
+        },
+        "consignee": {
+          "type": "string"
+        },
+        "country_of_origin": {
+          "type": "string"
+        },
+        "goods_description": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "issuing_authority": {
+          "type": "string"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "output_fields": {
+    "case_id": {
+      "type": "string",
+      "pattern": "^(TRN|PUB|HID)-[0-9]{3}$"
+    },
+    "recommended_decision": {
+      "enum": [
+        "APPROVE",
+        "DISPUTE",
+        "MANUAL_REVIEW"
+      ]
+    },
+    "discrepancy_codes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "AMOUNT_EXCEEDS_TOLERANCE",
+          "CURRENCY_MISMATCH",
+          "LATE_SHIPMENT",
+          "QUANTITY_OUTSIDE_TOLERANCE",
+          "GOODS_DESCRIPTION_MISMATCH",
+          "PORT_OF_LOADING_MISMATCH",
+          "PORT_OF_DISCHARGE_MISMATCH",
+          "MISSING_REQUIRED_DOCUMENT",
+          "BENEFICIARY_MISMATCH",
+          "APPLICANT_MISMATCH",
+          "INSUFFICIENT_BL_ORIGINALS",
+          "COUNTRY_OF_ORIGIN_MISMATCH",
+          "LATE_PRESENTATION",
+          "LOW_DOCUMENT_QUALITY",
+          "DUPLICATE_DOCUMENT",
+          "PRESENTED_AFTER_EXPIRY",
+          "PARTIAL_SHIPMENT_NOT_ALLOWED",
+          "LC_REFERENCE_MISMATCH",
+          "INVOICE_TOTAL_MISMATCH"
+        ]
+      }
+    },
+    "extracted_fields": {
+      "type": "object",
+      "properties": {
+        "commercial_invoice": {
+          "type": "object",
+          "properties": {
+            "document_id": {
+              "type": "string"
+            },
+            "lc_number": {
+              "type": "string"
+            },
+            "issue_date": {
+              "type": "string",
+              "format": "date"
+            },
+            "invoice_number": {
+              "type": "string"
+            },
+            "seller": {
+              "type": "string"
+            },
+            "buyer": {
+              "type": "string"
+            },
+            "currency": {
+              "type": "string"
+            },
+            "goods_description": {
+              "type": "string"
+            },
+            "hs_code": {
+              "type": "string"
+            },
+            "quantity": {
+              "type": "number"
+            },
+            "unit": {
+              "type": "string"
+            },
+            "unit_price": {
+              "type": "number"
+            },
+            "subtotal": {
+              "type": "number"
+            },
+            "adjustment_amount": {
+              "type": "number"
+            },
+            "total_amount": {
+              "type": "number"
+            },
+            "incoterm": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "packing_list": {
+          "type": "object",
+          "properties": {
+            "document_id": {
+              "type": "string"
+            },
+            "lc_number": {
+              "type": "string"
+            },
+            "issue_date": {
+              "type": "string",
+              "format": "date"
+            },
+            "packing_list_number": {
+              "type": "string"
+            },
+            "exporter": {
+              "type": "string"
+            },
+            "consignee": {
+              "type": "string"
+            },
+            "goods_description": {
+              "type": "string"
+            },
+            "quantity": {
+              "type": "number"
+            },
+            "unit": {
+              "type": "string"
+            },
+            "packages": {
+              "type": "number"
+            },
+            "net_weight_kg": {
+              "type": "number"
+            },
+            "gross_weight_kg": {
+              "type": "number"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "bill_of_lading": {
+          "type": "object",
+          "properties": {
+            "document_id": {
+              "type": "string"
+            },
+            "lc_number": {
+              "type": "string"
+            },
+            "issue_date": {
+              "type": "string",
+              "format": "date"
+            },
+            "bl_number": {
+              "type": "string"
+            },
+            "carrier": {
+              "type": "string"
+            },
+            "vessel_voyage": {
+              "type": "string"
+            },
+            "shipper": {
+              "type": "string"
+            },
+            "consignee": {
+              "type": "string"
+            },
+            "port_of_loading": {
+              "type": "string"
+            },
+            "port_of_discharge": {
+              "type": "string"
+            },
+            "shipped_on_board_date": {
+              "type": "string",
+              "format": "date"
+            },
+            "originals_issued": {
+              "type": "number"
+            },
+            "freight_terms": {
+              "type": "string"
+            },
+            "goods_description": {
+              "type": "string"
+            },
+            "is_partial": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "certificate_of_origin": {
+          "type": "object",
+          "properties": {
+            "document_id": {
+              "type": "string"
+            },
+            "lc_number": {
+              "type": "string"
+            },
+            "issue_date": {
+              "type": "string",
+              "format": "date"
+            },
+            "certificate_number": {
+              "type": "string"
+            },
+            "exporter": {
+              "type": "string"
+            },
+            "consignee": {
+              "type": "string"
+            },
+            "country_of_origin": {
+              "type": "string"
+            },
+            "goods_description": {
+              "type": "string"
+            },
+            "quantity": {
+              "type": "number"
+            },
+            "unit": {
+              "type": "string"
+            },
+            "issuing_authority": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rule_id": {
+            "type": "string"
+          },
+          "field": {
+            "type": "string"
+          },
+          "expected": {},
+          "actual": {},
+          "outcome": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "REVIEW",
+              "SKIP"
+            ]
+          },
+          "severity": {
+            "enum": [
+              "NONE",
+              "MAJOR",
+              "WARNING"
+            ]
+          },
+          "discrepancy_code": {
+            "enum": [
+              null,
+              "AMOUNT_EXCEEDS_TOLERANCE",
+              "CURRENCY_MISMATCH",
+              "LATE_SHIPMENT",
+              "QUANTITY_OUTSIDE_TOLERANCE",
+              "GOODS_DESCRIPTION_MISMATCH",
+              "PORT_OF_LOADING_MISMATCH",
+              "PORT_OF_DISCHARGE_MISMATCH",
+              "MISSING_REQUIRED_DOCUMENT",
+              "BENEFICIARY_MISMATCH",
+              "APPLICANT_MISMATCH",
+              "INSUFFICIENT_BL_ORIGINALS",
+              "COUNTRY_OF_ORIGIN_MISMATCH",
+              "LATE_PRESENTATION",
+              "LOW_DOCUMENT_QUALITY",
+              "DUPLICATE_DOCUMENT",
+              "PRESENTED_AFTER_EXPIRY",
+              "PARTIAL_SHIPMENT_NOT_ALLOWED",
+              "LC_REFERENCE_MISMATCH",
+              "INVOICE_TOTAL_MISMATCH"
+            ]
+          },
+          "explanation": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "rule_id",
+          "field",
+          "expected",
+          "actual",
+          "outcome",
+          "severity",
+          "discrepancy_code",
+          "explanation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ai_assessment": {
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "summary"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "document_id": {
+            "type": "string"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "field": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "document_id",
+          "field"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

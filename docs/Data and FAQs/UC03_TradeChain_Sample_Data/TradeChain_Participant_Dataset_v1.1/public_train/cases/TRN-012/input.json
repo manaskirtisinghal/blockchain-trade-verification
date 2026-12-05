@@ -1,0 +1,99 @@
+{
+  "case_id": "TRN-012",
+  "submission_date": "2026-03-04",
+  "lifecycle_state": "DOCUMENTS_SUBMITTED",
+  "lc": {
+    "lc_number": "TC2600012",
+    "issue_date": "2026-01-16",
+    "expiry_date": "2026-04-07",
+    "latest_shipment_date": "2026-03-10",
+    "presentation_days": 21,
+    "applicant": {
+      "name": "Orion Home Systems S.A.",
+      "country": "Spain"
+    },
+    "beneficiary": {
+      "name": "Eastern Looms Private Limited",
+      "country": "India"
+    },
+    "issuing_bank": "Meridian Trade Bank N.A.",
+    "advising_bank": "Continental Commerce Bank plc",
+    "currency": "GBP",
+    "amount": 134056.8,
+    "amount_tolerance_pct": 2,
+    "quantity_tolerance_pct": 0,
+    "goods": {
+      "description": "Organic cotton bed linen sets, 300 thread count",
+      "accepted_aliases": [
+        "Organic cotton linen sets 300TC"
+      ],
+      "hs_code": "630231",
+      "quantity": 3440,
+      "unit": "sets",
+      "unit_price": 38.97,
+      "country_of_origin": "India"
+    },
+    "shipment": {
+      "port_of_loading": "Mundra, India",
+      "port_of_discharge": "Valencia, Spain",
+      "incoterm": "FOB",
+      "partial_shipments": "NOT_ALLOWED",
+      "transshipment": "ALLOWED"
+    },
+    "required_documents": [
+      {
+        "document_type": "commercial_invoice",
+        "minimum_count": 1
+      },
+      {
+        "document_type": "packing_list",
+        "minimum_count": 1
+      },
+      {
+        "document_type": "bill_of_lading",
+        "minimum_count": 1,
+        "minimum_originals": 3
+      },
+      {
+        "document_type": "certificate_of_origin",
+        "minimum_count": 1
+      }
+    ],
+    "special_conditions": [
+      "Documents must quote the LC number.",
+      "Data comparison must ignore casing and repeated whitespace."
+    ]
+  },
+  "documents": [
+    {
+      "document_id": "TRN012-INV",
+      "document_type": "commercial_invoice",
+      "file_name": "documents/commercial_invoice.pdf",
+      "mime_type": "application/pdf",
+      "sha256": "cf42bcfb147e92456cc91e4c3893e78cb7dedba6ac7a059c475fb29acc596867"
+    },
+    {
+      "document_id": "TRN012-PKL",
+      "document_type": "packing_list",
+      "file_name": "documents/packing_list.pdf",
+      "mime_type": "application/pdf",
+      "sha256": "ca1d394524493b4a1eceadfde98c3a273d4f70ae1e06909547263ab9b480613f"
+    },
+    {
+      "document_id": "TRN012-BOL",
+      "document_type": "bill_of_lading",
+      "file_name": "documents/bill_of_lading.pdf",
+      "mime_type": "application/pdf",
+      "sha256": "dd76cae90caec0171ec48f234831e94aa85eaa2243e755160f6de68240ded6a8"
+    },
+    {
+      "document_id": "TRN012-COO",
+      "document_type": "certificate_of_origin",
+      "file_name": "documents/certificate_of_origin.png",
+      "mime_type": "image/png",
+      "sha256": "d8ac847a8ed63ed2fdb9cebf2ae67ba1bdcad799eae89194e3722c104d7ecbd1",
+      "width_px": 1240,
+      "height_px": 1754
+    }
+  ]
+}

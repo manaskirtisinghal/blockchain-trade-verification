@@ -1,0 +1,36 @@
+{
+  "chain_id": 31337,
+  "roles": [
+    {
+      "role": "IMPORTER",
+      "actor_id": "ACTOR-001",
+      "display_name": "Synthetic applicant",
+      "example_address": "0x2000000000000000000000000000000000000001"
+    },
+    {
+      "role": "EXPORTER",
+      "actor_id": "ACTOR-002",
+      "display_name": "Synthetic beneficiary",
+      "example_address": "0x2000000000000000000000000000000000000002"
+    },
+    {
+      "role": "ISSUING_BANK",
+      "actor_id": "ACTOR-003",
+      "display_name": "Synthetic issuing bank",
+      "example_address": "0x2000000000000000000000000000000000000003"
+    },
+    {
+      "role": "ADVISING_BANK",
+      "actor_id": "ACTOR-004",
+      "display_name": "Synthetic advising bank",
+      "example_address": "0x2000000000000000000000000000000000000004"
+    },
+    {
+      "role": "VERIFIER",
+      "actor_id": "ACTOR-005",
+      "display_name": "Synthetic verification service",
+      "example_address": "0x2000000000000000000000000000000000000005"
+    }
+  ],
+  "note": "Example addresses only, with no private keys. Map roles to your own local development signers. VERIFIER is a service role, separate from the four business roles."
+}

@@ -1,0 +1,397 @@
+[
+  {
+    "case_id": "TRN-001",
+    "input_path": "cases/TRN-001/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ],
+    "scenario": "PASS_EXACT",
+    "expected_decision": "APPROVE",
+    "expected_discrepancy_codes": []
+  },
+  {
+    "case_id": "TRN-002",
+    "input_path": "cases/TRN-002/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ],
+    "scenario": "PASS_AMOUNT_TOLERANCE_BOUNDARY",
+    "expected_decision": "APPROVE",
+    "expected_discrepancy_codes": []
+  },
+  {
+    "case_id": "TRN-003",
+    "input_path": "cases/TRN-003/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ],
+    "scenario": "FAIL_AMOUNT_OVER_TOLERANCE",
+    "expected_decision": "DISPUTE",
+    "expected_discrepancy_codes": [
+      "AMOUNT_EXCEEDS_TOLERANCE"
+    ]
+  },
+  {
+    "case_id": "TRN-004",
+    "input_path": "cases/TRN-004/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ],
+    "scenario": "FAIL_CURRENCY_MISMATCH",
+    "expected_decision": "DISPUTE",
+    "expected_discrepancy_codes": [
+      "CURRENCY_MISMATCH"
+    ]
+  },
+  {
+    "case_id": "TRN-005",
+    "input_path": "cases/TRN-005/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ],
+    "scenario": "PASS_TEXT_NORMALIZATION",
+    "expected_decision": "APPROVE",
+    "expected_discrepancy_codes": []
+  },
+  {
+    "case_id": "TRN-006",
+    "input_path": "cases/TRN-006/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ],
+    "scenario": "FAIL_LATE_SHIPMENT",
+    "expected_decision": "DISPUTE",
+    "expected_discrepancy_codes": [
+      "LATE_SHIPMENT"
+    ]
+  },
+  {
+    "case_id": "TRN-007",
+    "input_path": "cases/TRN-007/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ],
+    "scenario": "PASS_GOODS_ALIAS",
+    "expected_decision": "APPROVE",
+    "expected_discrepancy_codes": []
+  },
+  {
+    "case_id": "TRN-008",
+    "input_path": "cases/TRN-008/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ],
+    "scenario": "FAIL_QUANTITY_OVER_TOLERANCE",
+    "expected_decision": "DISPUTE",
+    "expected_discrepancy_codes": [
+      "QUANTITY_OUTSIDE_TOLERANCE"
+    ]
+  },
+  {
+    "case_id": "TRN-009",
+    "input_path": "cases/TRN-009/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ],
+    "scenario": "PASS_EXACT",
+    "expected_decision": "APPROVE",
+    "expected_discrepancy_codes": []
+  },
+  {
+    "case_id": "TRN-010",
+    "input_path": "cases/TRN-010/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ],
+    "scenario": "FAIL_GOODS_MISMATCH",
+    "expected_decision": "DISPUTE",
+    "expected_discrepancy_codes": [
+      "GOODS_DESCRIPTION_MISMATCH"
+    ]
+  },
+  {
+    "case_id": "TRN-011",
+    "input_path": "cases/TRN-011/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ],
+    "scenario": "PASS_QUANTITY_TOLERANCE_BOUNDARY",
+    "expected_decision": "APPROVE",
+    "expected_discrepancy_codes": []
+  },
+  {
+    "case_id": "TRN-012",
+    "input_path": "cases/TRN-012/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ],
+    "scenario": "FAIL_LOADING_PORT",
+    "expected_decision": "DISPUTE",
+    "expected_discrepancy_codes": [
+      "PORT_OF_LOADING_MISMATCH"
+    ]
+  },
+  {
+    "case_id": "TRN-013",
+    "input_path": "cases/TRN-013/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ],
+    "scenario": "PASS_PARTIAL_SHIPMENT_ALLOWED",
+    "expected_decision": "APPROVE",
+    "expected_discrepancy_codes": []
+  },
+  {
+    "case_id": "TRN-014",
+    "input_path": "cases/TRN-014/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ],
+    "scenario": "FAIL_DISCHARGE_PORT",
+    "expected_decision": "DISPUTE",
+    "expected_discrepancy_codes": [
+      "PORT_OF_DISCHARGE_MISMATCH"
+    ]
+  },
+  {
+    "case_id": "TRN-015",
+    "input_path": "cases/TRN-015/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ],
+    "scenario": "PASS_SHIPMENT_DATE_BOUNDARY",
+    "expected_decision": "APPROVE",
+    "expected_discrepancy_codes": []
+  },
+  {
+    "case_id": "TRN-016",
+    "input_path": "cases/TRN-016/input.json",
+    "document_count": 3,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ],
+    "scenario": "FAIL_MISSING_CERTIFICATE",
+    "expected_decision": "DISPUTE",
+    "expected_discrepancy_codes": [
+      "MISSING_REQUIRED_DOCUMENT"
+    ]
+  },
+  {
+    "case_id": "TRN-017",
+    "input_path": "cases/TRN-017/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ],
+    "scenario": "PASS_TEXT_NORMALIZATION",
+    "expected_decision": "APPROVE",
+    "expected_discrepancy_codes": []
+  },
+  {
+    "case_id": "TRN-018",
+    "input_path": "cases/TRN-018/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ],
+    "scenario": "FAIL_BENEFICIARY",
+    "expected_decision": "DISPUTE",
+    "expected_discrepancy_codes": [
+      "BENEFICIARY_MISMATCH"
+    ]
+  },
+  {
+    "case_id": "TRN-019",
+    "input_path": "cases/TRN-019/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ],
+    "scenario": "PASS_EXACT",
+    "expected_decision": "APPROVE",
+    "expected_discrepancy_codes": []
+  },
+  {
+    "case_id": "TRN-020",
+    "input_path": "cases/TRN-020/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ],
+    "scenario": "FAIL_APPLICANT",
+    "expected_decision": "DISPUTE",
+    "expected_discrepancy_codes": [
+      "APPLICANT_MISMATCH"
+    ]
+  },
+  {
+    "case_id": "TRN-021",
+    "input_path": "cases/TRN-021/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ],
+    "scenario": "PASS_GOODS_ALIAS",
+    "expected_decision": "APPROVE",
+    "expected_discrepancy_codes": []
+  },
+  {
+    "case_id": "TRN-022",
+    "input_path": "cases/TRN-022/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ],
+    "scenario": "FAIL_BL_ORIGINALS",
+    "expected_decision": "DISPUTE",
+    "expected_discrepancy_codes": [
+      "INSUFFICIENT_BL_ORIGINALS"
+    ]
+  },
+  {
+    "case_id": "TRN-023",
+    "input_path": "cases/TRN-023/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ],
+    "scenario": "PASS_PRESENTATION_DATE_BOUNDARY",
+    "expected_decision": "APPROVE",
+    "expected_discrepancy_codes": []
+  },
+  {
+    "case_id": "TRN-024",
+    "input_path": "cases/TRN-024/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ],
+    "scenario": "FAIL_COUNTRY_OF_ORIGIN",
+    "expected_decision": "DISPUTE",
+    "expected_discrepancy_codes": [
+      "COUNTRY_OF_ORIGIN_MISMATCH"
+    ]
+  },
+  {
+    "case_id": "TRN-025",
+    "input_path": "cases/TRN-025/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "image/jpeg",
+      "image/png",
+      "application/pdf"
+    ],
+    "scenario": "REVIEW_LOW_QUALITY_IMAGE",
+    "expected_decision": "MANUAL_REVIEW",
+    "expected_discrepancy_codes": [
+      "LOW_DOCUMENT_QUALITY"
+    ]
+  },
+  {
+    "case_id": "TRN-026",
+    "input_path": "cases/TRN-026/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ],
+    "scenario": "PASS_AMOUNT_TOLERANCE_BOUNDARY",
+    "expected_decision": "APPROVE",
+    "expected_discrepancy_codes": []
+  },
+  {
+    "case_id": "TRN-027",
+    "input_path": "cases/TRN-027/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ],
+    "scenario": "FAIL_LATE_PRESENTATION",
+    "expected_decision": "DISPUTE",
+    "expected_discrepancy_codes": [
+      "LATE_PRESENTATION"
+    ]
+  },
+  {
+    "case_id": "TRN-028",
+    "input_path": "cases/TRN-028/input.json",
+    "document_count": 5,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ],
+    "scenario": "REVIEW_DUPLICATE_INVOICE",
+    "expected_decision": "MANUAL_REVIEW",
+    "expected_discrepancy_codes": [
+      "DUPLICATE_DOCUMENT"
+    ]
+  },
+  {
+    "case_id": "TRN-029",
+    "input_path": "cases/TRN-029/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ],
+    "scenario": "PASS_PARTIAL_SHIPMENT_ALLOWED",
+    "expected_decision": "APPROVE",
+    "expected_discrepancy_codes": []
+  },
+  {
+    "case_id": "TRN-030",
+    "input_path": "cases/TRN-030/input.json",
+    "document_count": 4,
+    "document_formats": [
+      "application/pdf",
+      "image/png"
+    ],
+    "scenario": "FAIL_MULTI",
+    "expected_decision": "DISPUTE",
+    "expected_discrepancy_codes": [
+      "CURRENCY_MISMATCH",
+      "LATE_SHIPMENT",
+      "PORT_OF_DISCHARGE_MISMATCH"
+    ]
+  }
+]

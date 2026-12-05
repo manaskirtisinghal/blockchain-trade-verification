@@ -1,0 +1,218 @@
+{
+  "fixture_id": "LIFE-002",
+  "title": "Dispute, consented amendment and new verification",
+  "initial_state": "DRAFT",
+  "lc_id": "LC-LIFECYCLE-001",
+  "currency_label": "USD",
+  "mock_token_decimals": 6,
+  "maximum_claim_units": "105000000000",
+  "expiry_timestamp": "2026-06-30T23:59:59Z",
+  "trace": [
+    {
+      "step": 1,
+      "action": {
+        "action": "issue",
+        "actor_role": "ISSUING_BANK",
+        "time": "2026-06-10T12:01:00Z"
+      },
+      "expected": {
+        "accepted": true,
+        "error_code": null,
+        "state": "ISSUED",
+        "escrow_units": "0",
+        "exporter_released_units": "0",
+        "importer_refunded_units": "0"
+      }
+    },
+    {
+      "step": 2,
+      "action": {
+        "action": "fund",
+        "actor_role": "IMPORTER",
+        "amount_units": "105000000000",
+        "time": "2026-06-10T12:02:00Z"
+      },
+      "expected": {
+        "accepted": true,
+        "error_code": null,
+        "state": "FUNDED",
+        "escrow_units": "105000000000",
+        "exporter_released_units": "0",
+        "importer_refunded_units": "0"
+      }
+    },
+    {
+      "step": 3,
+      "action": {
+        "action": "submit_documents",
+        "actor_role": "EXPORTER",
+        "time": "2026-06-10T12:03:00Z"
+      },
+      "expected": {
+        "accepted": true,
+        "error_code": null,
+        "state": "DOCUMENTS_SUBMITTED",
+        "escrow_units": "105000000000",
+        "exporter_released_units": "0",
+        "importer_refunded_units": "0"
+      }
+    },
+    {
+      "step": 4,
+      "action": {
+        "action": "begin_review",
+        "actor_role": "ISSUING_BANK",
+        "time": "2026-06-10T12:04:00Z"
+      },
+      "expected": {
+        "accepted": true,
+        "error_code": null,
+        "state": "UNDER_REVIEW",
+        "escrow_units": "105000000000",
+        "exporter_released_units": "0",
+        "importer_refunded_units": "0"
+      }
+    },
+    {
+      "step": 5,
+      "action": {
+        "action": "record_verification",
+        "actor_role": "VERIFIER",
+        "result": "FAIL",
+        "time": "2026-06-10T12:05:00Z"
+      },
+      "expected": {
+        "accepted": true,
+        "error_code": null,
+        "state": "UNDER_REVIEW",
+        "escrow_units": "105000000000",
+        "exporter_released_units": "0",
+        "importer_refunded_units": "0"
+      }
+    },
+    {
+      "step": 6,
+      "action": {
+        "action": "dispute",
+        "actor_role": "ISSUING_BANK",
+        "time": "2026-06-10T12:06:00Z"
+      },
+      "expected": {
+        "accepted": true,
+        "error_code": null,
+        "state": "DISPUTED",
+        "escrow_units": "105000000000",
+        "exporter_released_units": "0",
+        "importer_refunded_units": "0"
+      }
+    },
+    {
+      "step": 7,
+      "action": {
+        "action": "amend",
+        "actor_role": "ISSUING_BANK",
+        "importer_consent": true,
+        "exporter_consent": true,
+        "time": "2026-06-10T12:07:00Z"
+      },
+      "expected": {
+        "accepted": true,
+        "error_code": null,
+        "state": "DISPUTED",
+        "escrow_units": "105000000000",
+        "exporter_released_units": "0",
+        "importer_refunded_units": "0"
+      }
+    },
+    {
+      "step": 8,
+      "action": {
+        "action": "submit_documents",
+        "actor_role": "EXPORTER",
+        "time": "2026-06-10T12:08:00Z"
+      },
+      "expected": {
+        "accepted": true,
+        "error_code": null,
+        "state": "DOCUMENTS_SUBMITTED",
+        "escrow_units": "105000000000",
+        "exporter_released_units": "0",
+        "importer_refunded_units": "0"
+      }
+    },
+    {
+      "step": 9,
+      "action": {
+        "action": "begin_review",
+        "actor_role": "ISSUING_BANK",
+        "time": "2026-06-10T12:09:00Z"
+      },
+      "expected": {
+        "accepted": true,
+        "error_code": null,
+        "state": "UNDER_REVIEW",
+        "escrow_units": "105000000000",
+        "exporter_released_units": "0",
+        "importer_refunded_units": "0"
+      }
+    },
+    {
+      "step": 10,
+      "action": {
+        "action": "record_verification",
+        "actor_role": "VERIFIER",
+        "result": "PASS",
+        "time": "2026-06-10T12:10:00Z"
+      },
+      "expected": {
+        "accepted": true,
+        "error_code": null,
+        "state": "UNDER_REVIEW",
+        "escrow_units": "105000000000",
+        "exporter_released_units": "0",
+        "importer_refunded_units": "0"
+      }
+    },
+    {
+      "step": 11,
+      "action": {
+        "action": "approve",
+        "actor_role": "ISSUING_BANK",
+        "payout_units": "100000000000",
+        "time": "2026-06-10T12:11:00Z"
+      },
+      "expected": {
+        "accepted": true,
+        "error_code": null,
+        "state": "APPROVED",
+        "escrow_units": "105000000000",
+        "exporter_released_units": "0",
+        "importer_refunded_units": "0"
+      }
+    },
+    {
+      "step": 12,
+      "action": {
+        "action": "settle",
+        "actor_role": "ISSUING_BANK",
+        "payee_role": "EXPORTER",
+        "time": "2026-06-10T12:12:00Z"
+      },
+      "expected": {
+        "accepted": true,
+        "error_code": null,
+        "state": "SETTLED",
+        "escrow_units": "0",
+        "exporter_released_units": "100000000000",
+        "importer_refunded_units": "5000000000"
+      }
+    }
+  ],
+  "expected_final": {
+    "state": "SETTLED",
+    "deposited_units": "105000000000",
+    "escrow_units": "0",
+    "exporter_released_units": "100000000000",
+    "importer_refunded_units": "5000000000"
+  }
+}

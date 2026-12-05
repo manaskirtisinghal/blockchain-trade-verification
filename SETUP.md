@@ -52,9 +52,9 @@ breaking downgrades, so review compatibility before changing versions.
 ## Python and Go services
 
 The verification service and Go indexer/API have not been implemented yet.
-`requirements.txt` contains no Python packages at present. Add the actual
-dependencies and setup commands as those components are developed. The root
-Dockerfile is a placeholder and cannot build the application yet.
+Install the Python API starter's pinned dependencies in your virtual environment
+with `python -m pip install -r requirements.txt`. The root Dockerfile is a
+placeholder and cannot build the application yet.
 
 Use synthetic data and a local EVM chain or testnet, as required by
 `docs/Data and FAQs/Problem_Statement.md`. See the FAQ and data guide there for

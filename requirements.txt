@@ -1,0 +1,4 @@
+# Python dependencies for TradeChain.
+# No Python packages have been selected yet. Add pinned dependencies here when
+# the document verification service is implemented.
+# See SETUP.md for the Go, Node.js, Docker and Solidity setup.

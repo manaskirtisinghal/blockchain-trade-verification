@@ -22,6 +22,14 @@ python -m uvicorn main:app --app-dir src --host 0.0.0.0 --port 8000
 The API provides `GET /health`, `GET /rules`, and `POST /verify`. Interactive
 API documentation is available at `http://localhost:8000/docs`.
 
+`POST /process` accepts `case` and `document_contents` (base64 bytes keyed by
+document ID). It runs ingestion, Member 2 extraction, and Member 3 verification.
+The response adds `ingestion` and `extraction` records to the existing report
+shape. Failed extraction, ingestion warnings/errors, repeated hashes, and
+ambiguous repeated document types require review and cannot yield APPROVE.
+Set `PYTHONPATH=code/src;.` from repository root so both source packages load.
+See SETUP.md for combined testing and the real dataset verification smoke test.
+
 ## Verify request
 
 `POST /verify` accepts:

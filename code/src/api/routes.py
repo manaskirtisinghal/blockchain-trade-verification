@@ -3,7 +3,7 @@ import binascii
 
 from fastapi import APIRouter, HTTPException
 
-from api.schemas import VerifyRequest
+from api.schemas import VerifyRequest, ProcessRequest
 from reports.report_builder import build_internal_report
 from reports.report_hash import hash_report
 from verification.verifier import verify_case
@@ -154,3 +154,10 @@ def verify(request: VerifyRequest):
         "internal_report": internal_report,
         "report_hash": hash_report(internal_report),
     }
+
+
+@router.post("/process")
+def process(request: ProcessRequest):
+    """Ingest supplied bytes, extract grounded fields, then run Member 3 rules."""
+    from api.processing import process_submission
+    return process_submission(request)

@@ -183,3 +183,8 @@ class VerifyRequest(StrictModel):
     evidence: list[Evidence] | None = None
     ai_assessment: AIAssessment | None = None
     document_contents: dict[str, str] | None = None
+
+
+class ProcessRequest(StrictModel):
+    case: CaseInput
+    document_contents: dict[str, str]

@@ -51,10 +51,34 @@ breaking downgrades, so review compatibility before changing versions.
 
 ## Python and Go services
 
-The verification service and Go indexer/API have not been implemented yet.
-Install the Python API starter's pinned dependencies in your virtual environment
-with `python -m pip install -r requirements.txt`. The root Dockerfile is a
-placeholder and cannot build the application yet.
+The Python service connects ingestion, grounded extraction and deterministic
+verification through `POST /process`. `POST /verify` also accepts fields already
+extracted by a caller. Both return a separate report with a required human-review
+gate; no automated recommendation releases funds.
+
+From the repository root, use the existing virtual environment:
+
+```powershell
+.venv/Scripts/python.exe -m pip install -r requirements.txt
+$env:PYTHONPATH='code/src;.'
+$env:TESSERACT_CMD='C:\Program Files\Tesseract-OCR\tesseract.exe'
+.venv/Scripts/python.exe -m pip check
+New-Item -ItemType Directory -Force .test-tmp | Out-Null
+$integrationTemp = Join-Path '.test-tmp' ([guid]::NewGuid().ToString())
+.venv/Scripts/python.exe -m pytest code/test extraction -q --basetemp $integrationTemp
+.venv/Scripts/python.exe -m smoke_test_verification --case TRN-003
+.venv/Scripts/python.exe -m uvicorn main:app --app-dir code/src --port 8000
+```
+
+Install English Tesseract separately if the executable is missing. The combined
+tests use real OCR when available; Windows may skip a symlink permission test.
+The service loads local `.env` automatically without overriding existing process
+variables. Configure `OPENAI_API_KEY` privately and ensure API credits are
+available before the live smoke test. Do not overwrite or commit `.env`.
+The smoke test returns a nonzero exit code for failed extraction, including quota
+errors. Passing with partial extraction may still require MANUAL_REVIEW and is
+not proof of financial compliance. The Go indexer/API is separate from this
+Python service.
 
 Use synthetic data and a local EVM chain or testnet, as required by
 `docs/Data and FAQs/Problem_Statement.md`. See the FAQ and data guide there for
